@@ -11,7 +11,7 @@ android {
         applicationId = "com.hashim.khudhuanni.twa"
         minSdk = 24
         targetSdk = 35
-        versionCode = 2
+        versionCode = 1
         versionName = "1.5.4"
     }
 
