@@ -1,0 +1,6 @@
+{
+  "version": "1.5.3",
+  "notesAr": "إضافة نظام إشعار التحديثات داخل التطبيق (تنبيه تلقائي عند توفر تحديث، زر التحقق اليدوي في الإعدادات وحول البرنامج، وتحديث فوري لملفات التطبيق دون إنترنت).",
+  "notesEn": "Added in-app update notifications (silent online check, manual Check for Updates button in Settings & About, and instant offline Service Worker update banner).",
+  "url": "https://github.com/hashim4120932-svg/khudhu-anni-app/releases/latest"
+}

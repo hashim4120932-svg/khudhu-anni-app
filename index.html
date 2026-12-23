@@ -395,6 +395,24 @@
       box-shadow: 0 6px 20px rgba(0,0,0,0.25);
     }
     .toast.show { display: block; }
+    .update-banner {
+      position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 24px); max-width: 480px;
+      background: linear-gradient(135deg, #0f4c3a, #176b52);
+      color: #fff; border: 1.5px solid #e0b94b; border-radius: 16px;
+      padding: 14px 16px; z-index: 130; display: none;
+      box-shadow: 0 12px 34px rgba(0,0,0,0.34);
+    }
+    .update-banner.open { display: block; animation: ubSlideUp .28s ease; }
+    @keyframes ubSlideUp { from { opacity: 0; transform: translate(-50%, 16px); } to { opacity: 1; transform: translate(-50%, 0); } }
+    .ub-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .ub-title { font-weight: 800; font-size: 0.96rem; color: #f2d179; }
+    .ub-badge { background: rgba(242,209,121,0.2); border: 1px solid rgba(242,209,121,0.55); color: #f2d179; font-size: 0.72rem; font-weight: 800; padding: 2px 8px; border-radius: 99px; }
+    .ub-notes { font-size: 0.82rem; line-height: 1.65; color: rgba(255,255,255,0.94); margin: 0 0 10px; }
+    .ub-actions { display: flex; gap: 8px; }
+    .ub-btn-primary { flex: 1; border: none; border-radius: 10px; padding: 9px 12px; background: #e0b94b; color: #16231d; font-weight: 800; font-size: 0.86rem; cursor: pointer; }
+    .ub-btn-later { border: 1px solid rgba(255,255,255,0.45); border-radius: 10px; padding: 9px 12px; background: transparent; color: #fff; font-weight: 700; font-size: 0.84rem; cursor: pointer; }
+    .update-status { font-size: 0.78rem; color: var(--text-muted); margin-top: 6px; min-height: 1em; text-align: center; }
     @media (max-width: 460px) {
       .hero-stats { grid-template-columns: repeat(4, 1fr); gap: 4px; }
       .main-duo { grid-template-columns: 1fr; }
@@ -844,7 +862,7 @@
     <button class="drawer-item" data-dnav="viewBookmarks">★ المفضلة والعلامات</button>
     <button class="drawer-item" data-dnav="viewSources">⌖ المصادر والأسئلة الشائعة</button>
     <div style="height:1px; background:var(--border); margin:10px 0;"></div>
-    <button class="drawer-item" id="btnDrawerChangelog">✦ الجديد والتحديثات (v1.5.2)</button>
+    <button class="drawer-item" id="btnDrawerChangelog">✦ الجديد والتحديثات (v1.5.3)</button>
     <button class="drawer-item" id="btnDrawerSettings">⌖ إعدادات التطبيق</button>
     <button class="drawer-item" id="btnOpenAbout">◈ حول البرنامج</button>
     <button class="drawer-item" id="btnResetProgress" style="color:var(--danger);">↺ إعادة ضبط التقدّم</button>
@@ -859,7 +877,7 @@
       </div>
       <div style="width:56px; height:56px; margin:0 auto 10px; border-radius:16px; background:linear-gradient(135deg,#0f4c3a,#176b52); color:#f2d179; display:grid; place-items:center; font-size:26px; font-weight:800;">۞</div>
       <h3 style="margin:0 0 4px; color:var(--primary);">خُذُوا عَنِّي مَنَاسِكَكُمْ</h3>
-      <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:10px;">الإصدار 1.5.0 • ثنائي اللغة (العربية / الإنجليزية)</div>
+      <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:10px;">الإصدار 1.5.3 • ثنائي اللغة (العربية / الإنجليزية)</div>
       <p style="font-size:0.88rem; line-height:1.7; margin:0 0 12px;">
         موسوعة تعليمية تفاعلية لمناسك الحج والعمرة على هدي نبينا محمد ﷺ، تجمع بين الشرح المبسّط للمبتدئين والتأصيل الموثّق لطلاب العلم والمحاكاة البصرية التفاعلية.
       </p>
@@ -868,6 +886,10 @@
         <strong style="color:var(--primary);">أبو مالك هاشم بلقصير الحضرمي</strong>
         <div>جوال / واتساب: <span dir="ltr">777759521</span></div>
         <div style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;">صدقة جارية لوجه الله تعالى — نسألكم الدعاء بظهر الغيب.</div>
+      </div>
+      <div style="margin-top:12px;">
+        <button type="button" class="small-btn gold" id="btnCheckUpdateAbout" style="width:100%;">↻ التحقق من التحديثات</button>
+        <div class="update-status" id="aboutUpdateStatus"></div>
       </div>
     </div>
   </div>
@@ -880,8 +902,15 @@
         <strong style="color:var(--primary);">✦ الجديد والتحديثات</strong>
         <button class="icon-btn" id="btnCloseChangelog">×</button>
       </div>
-            <div class="cl-item current">
-        <div class="cl-head"><span class="cl-ver">الإصدار 1.5.0</span><span class="cl-badge">الحالي</span></div>
+      <div class="cl-item current">
+        <div class="cl-head"><span class="cl-ver">الإصدار 1.5.3</span><span class="cl-badge">الحالي</span></div>
+        <ul class="cl-list">
+          <li>إضافة <strong>نظام إشعار التحديثات داخل التطبيق</strong> (شريط تنبيه أنيق عند توفر إصدار جديد أو تحديث للملفات دون اتصال).</li>
+          <li>إضافة زر <strong>التحقق من التحديثات</strong> في نافذتي «حول البرنامج» و«إعدادات التطبيق» باللغتين العربية والإنجليزية.</li>
+        </ul>
+      </div>
+      <div class="cl-item">
+        <div class="cl-head"><span class="cl-ver">الإصدار 1.5.0</span></div>
         <ul class="cl-list">
           <li>إضافة <strong>اللغة الإنجليزية الكاملة</strong> للتطبيق بالكامل (الواجهة، الدروس بمستوييها، المحاكاة، الأذكار، الأخطاء، الاختبارات، والمصادر).</li>
           <li>إضافة <strong>12 مقطعًا صوتيًا باللغة الإنجليزية</strong> لمحاكاة الطواف والسعي وأيام الحج الستة تعمل دون إنترنت.</li>
@@ -1007,10 +1036,26 @@
         <button type="button" class="switch-btn" id="setToggleAutoAdv" aria-label="الانتقال التلقائي"></button>
       </div>
 
-      <div style="display:flex; gap:8px; margin-top:14px; flex-wrap:wrap;">
+      <div style="margin-top:12px;">
+        <button type="button" class="small-btn gold" id="btnCheckUpdateSettings" style="width:100%;">↻ التحقق من التحديثات</button>
+        <div class="update-status" id="settingsUpdateStatus"></div>
+      </div>
+      <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
         <button type="button" class="small-btn" id="btnResetSettings" style="flex:1;">↺ استعادة الإعدادات</button>
         <button type="button" class="small-btn" id="btnSettingsResetData" style="flex:1; color:var(--danger); border-color:var(--danger);">✕ مسح التقدّم</button>
       </div>
+    </div>
+  </div>
+
+  <div class="update-banner" id="updateBanner" role="status" aria-live="polite">
+    <div class="ub-head">
+      <span class="ub-title" id="ubTitle">✦ يتوفر تحديث جديد</span>
+      <span class="ub-badge" id="ubBadge">v1.5.3</span>
+    </div>
+    <p class="ub-notes" id="ubNotes"></p>
+    <div class="ub-actions">
+      <button type="button" class="ub-btn-primary" id="ubActionBtn">↻ تحديث الآن</button>
+      <button type="button" class="ub-btn-later" id="ubLaterBtn">لاحقًا</button>
     </div>
   </div>
 
@@ -1437,7 +1482,7 @@ const SOURCES = {
 };
 
 /* ================= STATE ================= */
-const APP_VERSION = "1.5.1";
+const APP_VERSION = "1.5.3";
 const DEFAULT_STATE = {
   lang: "ar",
   theme: "light",
@@ -2608,10 +2653,184 @@ document.getElementById("homeSearchBtn").addEventListener("click", () => {
 });
 document.getElementById("globalSearchInput").addEventListener("input", e => renderSearch(e.target.value));
 
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("sw.js").catch(() => {});
+/* ================= v1.5.3: IN-APP UPDATE NOTIFICATION ENGINE ================= */
+const UPDATE_CONFIG = {
+  versionUrl: "version.json",
+  releasesApi: "https://api.github.com/repos/hashim4120932-svg/khudhu-anni-app/releases/latest",
+  releasesPage: "https://github.com/hashim4120932-svg/khudhu-anni-app/releases/latest",
+  dismissKey: "khudhu_anni_dismissed_ver"
+};
+let waitingSW = null;
+let pendingUpdateInfo = null;
+let swRefreshing = false;
+
+function compareSemver(a, b) {
+  const pa = String(a || "0").replace(/^v/i, "").split(".").map(n => parseInt(n, 10) || 0);
+  const pb = String(b || "0").replace(/^v/i, "").split(".").map(n => parseInt(n, 10) || 0);
+  for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+    const da = pa[i] || 0, db = pb[i] || 0;
+    if (da !== db) return da > db ? 1 : -1;
+  }
+  return 0;
+}
+
+function setUpdateStatus(msg) {
+  ["aboutUpdateStatus", "settingsUpdateStatus"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = msg;
   });
+}
+
+function showUpdateBanner(info) {
+  pendingUpdateInfo = info;
+  const en = state.lang === "en";
+  const banner = document.getElementById("updateBanner");
+  const titleEl = document.getElementById("ubTitle");
+  const badgeEl = document.getElementById("ubBadge");
+  const notesEl = document.getElementById("ubNotes");
+  const actBtn = document.getElementById("ubActionBtn");
+  const latBtn = document.getElementById("ubLaterBtn");
+  if (!banner) return;
+  if (titleEl) titleEl.textContent = en ? "✦ New update available" : "✦ يتوفر تحديث جديد للتطبيق";
+  if (badgeEl) badgeEl.textContent = "v" + String(info.version || "").replace(/^v/i, "");
+  if (notesEl) notesEl.textContent = info.notes || (en ? "A newer version with improvements is ready." : "تتوفر نسخة أحدث تتضمن تحسينات وتحديثات.");
+  if (actBtn) actBtn.textContent = info.isSW ? (en ? "↻ Update now" : "↻ تحديث الآن") : (en ? "↻ Open update page" : "↻ تحميل التحديث");
+  if (latBtn) latBtn.textContent = en ? "Later" : "لاحقًا";
+  banner.classList.add("open");
+}
+
+function hideUpdateBanner(dismissVer) {
+  const banner = document.getElementById("updateBanner");
+  if (banner) banner.classList.remove("open");
+  if (dismissVer) {
+    try { localStorage.setItem(UPDATE_CONFIG.dismissKey, String(dismissVer)); } catch(e) {}
+  }
+}
+
+document.getElementById("ubActionBtn").addEventListener("click", () => {
+  if (pendingUpdateInfo && pendingUpdateInfo.isSW && waitingSW) {
+    waitingSW.postMessage({ type: "SKIP_WAITING" });
+    hideUpdateBanner(false);
+    return;
+  }
+  const url = (pendingUpdateInfo && pendingUpdateInfo.url) || UPDATE_CONFIG.releasesPage;
+  window.open(url, "_blank", "noopener");
+  hideUpdateBanner(false);
+});
+
+document.getElementById("ubLaterBtn").addEventListener("click", () => {
+  hideUpdateBanner(pendingUpdateInfo ? pendingUpdateInfo.version : null);
+});
+
+async function checkAppUpdate(manual = false) {
+  const en = state.lang === "en";
+  if (manual) setUpdateStatus(en ? "Checking for updates..." : "جارٍ التحقق من وجود تحديثات...");
+  if (!navigator.onLine) {
+    if (manual) {
+      const m = en ? "Offline — cannot check right now." : "لا يوجد اتصال بالإنترنت حاليًا.";
+      setUpdateStatus(m);
+      showToast(m);
+    }
+    return;
+  }
+  try {
+    let remote = null;
+    try {
+      const r = await fetch(UPDATE_CONFIG.versionUrl + "?t=" + Date.now(), { cache: "no-store" });
+      if (r.ok) {
+        const j = await r.json();
+        if (j && j.version) {
+          remote = {
+            version: String(j.version).replace(/^v/i, ""),
+            notes: en ? (j.notesEn || j.notesAr || "") : (j.notesAr || j.notesEn || ""),
+            url: j.url || UPDATE_CONFIG.releasesPage
+          };
+        }
+      }
+    } catch(e) {}
+
+    if (!remote && manual) {
+      try {
+        const gr = await fetch(UPDATE_CONFIG.releasesApi, { cache: "no-store" });
+        if (gr.ok) {
+          const gj = await gr.json();
+          if (gj && gj.tag_name) {
+            remote = {
+              version: String(gj.tag_name).replace(/^v/i, ""),
+              notes: (gj.name || gj.body || "").slice(0, 160),
+              url: gj.html_url || UPDATE_CONFIG.releasesPage
+            };
+          }
+        }
+      } catch(e) {}
+    }
+
+    if (remote && compareSemver(remote.version, APP_VERSION) > 0) {
+      let dismissed = "";
+      try { dismissed = localStorage.getItem(UPDATE_CONFIG.dismissKey) || ""; } catch(e) {}
+      if (manual || dismissed !== remote.version) {
+        showUpdateBanner({ ...remote, isSW: false });
+      }
+      if (manual) setUpdateStatus((en ? "Update available: v" : "يتوفر إصدار جديد: v") + remote.version);
+      return;
+    }
+    if (waitingSW) {
+      showUpdateBanner({
+        version: APP_VERSION,
+        notes: en ? "Cached files updated. Tap to reload." : "تم تنزيل ملفات أحدث للتطبيق. اضغط للتحديث الفوري.",
+        isSW: true
+      });
+      if (manual) setUpdateStatus(en ? "App update ready to apply." : "يوجد تحديث جاهز للتطبيق.");
+      return;
+    }
+    if (manual) {
+      const m = en ? ("You are on the latest version (v" + APP_VERSION + ").") : ("أنت تستخدم أحدث إصدار (v" + APP_VERSION + ").");
+      setUpdateStatus(m);
+      showToast(m);
+    }
+  } catch(err) {
+    if (manual) setUpdateStatus(en ? "Could not check right now." : "تعذّر التحقق الآن، حاول لاحقًا.");
+  }
+}
+
+document.getElementById("btnCheckUpdateAbout").addEventListener("click", () => checkAppUpdate(true));
+document.getElementById("btnCheckUpdateSettings").addEventListener("click", () => checkAppUpdate(true));
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (swRefreshing) return;
+    swRefreshing = true;
+    window.location.reload();
+  });
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").then(reg => {
+      if (reg.waiting) {
+        waitingSW = reg.waiting;
+        showUpdateBanner({
+          version: APP_VERSION,
+          notes: state.lang === "en" ? "New offline files are ready. Tap to reload." : "تتوفر ملفات محدّثة للتطبيق. اضغط للتحديث الفوري.",
+          isSW: true
+        });
+      }
+      reg.addEventListener("updatefound", () => {
+        const nw = reg.installing;
+        if (!nw) return;
+        nw.addEventListener("statechange", () => {
+          if (nw.state === "installed" && navigator.serviceWorker.controller) {
+            waitingSW = nw;
+            showUpdateBanner({
+              version: APP_VERSION,
+              notes: state.lang === "en" ? "New offline files are ready. Tap to reload." : "تتوفر ملفات محدّثة للتطبيق. اضغط للتحديث الفوري.",
+              isSW: true
+            });
+          }
+        });
+      });
+    }).catch(() => {});
+    setTimeout(() => checkAppUpdate(false), 4000);
+  });
+} else {
+  window.addEventListener("load", () => setTimeout(() => checkAppUpdate(false), 4000));
 }
 
 applyPrefs();
@@ -3252,7 +3471,7 @@ function applyLanguage() {
     viewSources: en ? "⌖ Sources & FAQ" : "⌖ المصادر والأسئلة الشائعة"
   };
   document.querySelectorAll("[data-dnav]").forEach(b => { if (dMap[b.dataset.dnav]) b.textContent = dMap[b.dataset.dnav]; });
-  setText("#btnDrawerChangelog", en ? "✦ What's New (v1.5.2)" : "✦ الجديد والتحديثات (v1.5.2)");
+  setText("#btnDrawerChangelog", en ? "✦ What's New (v1.5.3)" : "✦ الجديد والتحديثات (v1.5.3)");
   setText("#btnDrawerSettings", en ? "⌖ App Settings" : "⌖ إعدادات التطبيق");
   setText("#btnOpenAbout", en ? "◈ About App" : "◈ حول البرنامج");
   setText("#btnResetProgress", en ? "↺ Reset Progress" : "↺ إعادة ضبط التقدّم");
