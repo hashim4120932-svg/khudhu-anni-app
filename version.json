@@ -1,6 +1,6 @@
 {
   "version": "1.5.4",
-  "notesAr": "إضافة نظام إشعار التحديثات داخل التطبيق (تنبيه تلقائي عند توفر تحديث، زر التحقق اليدوي في الإعدادات وحول البرنامج، وتحديث فوري لملفات التطبيق دون إنترنت).",
-  "notesEn": "Added in-app update notifications (silent online check, manual Check for Updates button in Settings & About, and instant offline Service Worker update banner).",
+  "notesAr": "إضافة قسم الأدعية الجامعة من القرآن الكريم والسنة الصحيحة، وتوحيد رقم الإصدار إلى 1.5.4 في جميع نوافذ التطبيق ونظام فحص التحديثات.",
+  "notesEn": "Added comprehensive supplications from the Quran and authentic Sunnah, and unified the version number to 1.5.4 across About, Changelog, and Update Checker.",
   "url": "https://github.com/hashim4120932-svg/khudhu-anni-app/releases/latest"
 }
