@@ -94,7 +94,7 @@ class MainActivity : AppCompatActivity() {
                     val body = conn.inputStream.bufferedReader().use { it.readText() }
                     val json = JSONObject(body)
                     val latestTag = json.optString("tag_name", "").trim()
-                    if (latestTag.isNotEmpty() && isNewerTag(latestTag, "v1.5.2")) {
+                    if (latestTag.isNotEmpty() && isNewerTag(latestTag, "v1.3.2")) {
                         val assets = json.optJSONArray("assets")
                         var downloadUrl = "https://github.com/hashim4120932-svg/khudhu-anni-app/releases/latest"
                         if (assets != null) {
@@ -126,7 +126,6 @@ class MainActivity : AppCompatActivity() {
                 }
                 conn.disconnect()
             } catch (_: Exception) {
-                // Offline or unreachable: stay silent
             }
         }.start()
     }

@@ -21,11 +21,12 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Bundle web UI, images, icons, and ALL offline audio
+      - name: Bundle web UI, images, and offline audio
         run: |
           mkdir -p android-offline/app/src/main/assets/www
           cp index.html android-offline/app/src/main/assets/www/
           cp manifest.json android-offline/app/src/main/assets/www/
+          cp sw.js android-offline/app/src/main/assets/www/
           rm -rf android-offline/app/src/main/assets/www/icons android-offline/app/src/main/assets/www/img android-offline/app/src/main/assets/www/audio
           cp -r icons android-offline/app/src/main/assets/www/icons
           cp -r img android-offline/app/src/main/assets/www/img
@@ -57,7 +58,7 @@ jobs:
             echo "SIGNED=false" >> "$GITHUB_ENV"
           fi
 
-      - name: Build Offline APK
+      - name: Build Signed Offline Release APK
         working-directory: android-offline
         env:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
@@ -66,15 +67,15 @@ jobs:
         run: |
           if [ "$SIGNED" = "true" ]; then
             gradle assembleRelease --no-daemon
-            cp app/build/outputs/apk/release/app-release.apk "../KhudhuAnni_v1.5.2.apk"
+            cp app/build/outputs/apk/release/app-release.apk "../KhudhuAnni_Manasikakum.apk"
           else
-            echo "::warning::KEYSTORE_BASE64 secret not set - building debug APK for testing"
+            echo "::warning::KEYSTORE_BASE64 secret not set - building unsigned debug APK for testing"
             gradle assembleDebug --no-daemon
-            cp app/build/outputs/apk/debug/app-debug.apk "../KhudhuAnni_v1.5.2.apk"
+            cp app/build/outputs/apk/debug/app-debug.apk "../KhudhuAnni_Manasikakum.apk"
           fi
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: KhudhuAnni-Offline-APK
-          path: KhudhuAnni_v1.5.2.apk
+          path: KhudhuAnni_Manasikakum.apk
