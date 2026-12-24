@@ -1,6 +1,6 @@
 {
-  "version": "1.6.2",
-  "notesAr": "إصلاح فحص التحديثات التلقائي للاتصال المباشر بـ GitHub Releases.",
-  "notesEn": "Fixed in-app update checker to query GitHub Releases directly.",
+  "version": "1.6.3",
+  "notesAr": "تصحيح حكم الجماع بعد التحلل الأول وفق فتوى الشيخين ابن باز وابن عثيمين رحمهما الله.",
+  "notesEn": "Corrected the ruling on marital relations after the first tahallul based on Ibn Baz and Ibn Uthaymeen.",
   "url": "https://github.com/hashim4120932-svg/khudhu-anni-app/releases/latest/download/KhudhuAnni.apk"
 }

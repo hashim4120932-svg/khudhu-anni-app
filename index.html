@@ -1011,7 +1011,7 @@
       <div id="simContent"></div>
     </section>
 
-    <!-- FIELD COUNTER (v1.6.1) -->
+    <!-- FIELD COUNTER (v1.6.3) -->
     <section id="viewCounter" class="hidden">
       <div class="sub-header">
         <button class="small-btn" data-nav="viewHome">→ الرئيسية</button>
@@ -1038,7 +1038,7 @@
       </div>
     </section>
 
-    <!-- FIDYAH & PROHIBITIONS CALCULATOR (v1.6.1) -->
+    <!-- FIDYAH & PROHIBITIONS CALCULATOR (v1.6.3) -->
     <section id="viewFidyah" class="hidden">
       <div class="sub-header">
         <button class="small-btn" data-nav="viewHome">→ الرئيسية</button>
@@ -1058,7 +1058,7 @@
       </div>
     </section>
 
-    <!-- QUICK FIELD MODE (v1.6.2) -->
+    <!-- QUICK FIELD MODE (v1.6.3) -->
     <section id="viewField" class="hidden">
       <div class="sub-header">
         <button class="small-btn" data-nav="viewHome">→ الرئيسية</button>
@@ -1069,7 +1069,7 @@
       <div id="fieldCard"></div>
     </section>
 
-    <!-- CHECKLIST (v1.6.2) -->
+    <!-- CHECKLIST (v1.6.3) -->
     <section id="viewChecklist" class="hidden">
       <div class="sub-header">
         <button class="small-btn" data-nav="viewHome">→ الرئيسية</button>
@@ -1194,7 +1194,7 @@
     <button class="drawer-item" data-dnav="viewBookmarks">★ المفضلة والعلامات</button>
     <button class="drawer-item" data-dnav="viewSources">⌖ المصادر والأسئلة الشائعة</button>
     <div style="height:1px; background:var(--border); margin:10px 0;"></div>
-    <button class="drawer-item" id="btnDrawerChangelog">✦ الجديد والتحديثات (v1.6.1)</button>
+    <button class="drawer-item" id="btnDrawerChangelog">✦ الجديد والتحديثات (v1.6.3)</button>
     <button class="drawer-item" id="btnDrawerSettings">⌖ إعدادات التطبيق</button>
     <button class="drawer-item" id="btnOpenAbout">◈ حول البرنامج</button>
     <button class="drawer-item" id="btnResetProgress" style="color:var(--danger);">↺ إعادة ضبط التقدّم</button>
@@ -2308,7 +2308,7 @@ const SOURCES = {
 };
 
 /* ================= STATE ================= */
-const APP_VERSION = "1.6.1";
+const APP_VERSION = "1.6.3";
 const DEFAULT_STATE = {
   lang: "ar",
   theme: "light",
@@ -4588,7 +4588,7 @@ function applyLanguage() {
     viewSources: en ? "⌖ Sources & FAQ" : "⌖ المصادر والأسئلة الشائعة"
   };
   document.querySelectorAll("[data-dnav]").forEach(b => { if (dMap[b.dataset.dnav]) b.textContent = dMap[b.dataset.dnav]; });
-  setText("#btnDrawerChangelog", en ? "✦ What's New (v1.6.1)" : "✦ الجديد والتحديثات (v1.6.1)");
+  setText("#btnDrawerChangelog", en ? "✦ What's New (v1.6.3)" : "✦ الجديد والتحديثات (v1.6.3)");
   setText("#btnDrawerSettings", en ? "⌖ App Settings" : "⌖ إعدادات التطبيق");
   setText("#btnOpenAbout", en ? "◈ About App" : "◈ حول البرنامج");
   setText("#btnResetProgress", en ? "↺ Reset Progress" : "↺ إعادة ضبط التقدّم");
@@ -5527,8 +5527,8 @@ function computeFidyah(item, cond) {
   }
   if (item.cat === "jima2") {
     return {
-      do: "الحج صحيح ولا يفسد لأن التحلل الأول قد حصل؛ ويلزم المتعمد فدية الأذى (شاة، أو إطعام 6 مساكين، أو صيام 3 أيام) مع التوبة.",
-      ev: "لأن معظم مناسك الحج قد تمّت بالتحلل الأول فيبقى حكم المحظورات المتبقية كمحظورات الترفّه."
+      do: "الحج صحيح ولا يفسد لأن التحلل الأول قد حصل، لكن إتيان الزوجة قبل طواف الإفاضة لا يجوز؛ وعلى المتعمد التوبة إلى الله، وذبح دم (شاة — رأس من الغنم — أو سُبع بدنة أو سُبع بقرة) يُذبح في مكة ويُتصدق به على فقراء الحرم، وعليه إتمام طواف الإفاضة. ويُشرع له عند الشيخ ابن عثيمين أن يخرج إلى الحِل ليُحرم من جديد فيطوف مُحرِمًا (وإن لم يخرج فنرجو أن يصح طوافه).",
+      ev: "سُئل الشيخ ابن عثيمين رحمه الله: رجل جامع قبل طواف الإفاضة وقد رمى وحلق، ماذا عليه؟ فأجاب: «لا شيء عليه إلا أنه يذبح فدية يتصدق بها على الفقراء ... وعليه أن يحرم من جديد من الحل ليطوف محرمًا» [لقاء الباب المفتوح 90/17]. وسُئل الشيخ ابن باز رحمه الله: رجل لم يطف طواف الإفاضة ورجع إلى بلاده وجامع أهله فماذا عليه؟ فأجاب: «عليه التوبة إلى الله سبحانه وتعالى، وعليه ذبيحة تذبح في مكة للفقراء، وعليه أن يرجع ويطوف طواف الإفاضة؛ لأن إتيانه زوجته قبل طواف الإفاضة لا يجوز وفيه دم، والصواب أنه يكفيه شاة، رأس من الغنم، أو سبع بدنة، أو سبع بقرة» [مجموع فتاوى ابن باز 17/180]. والله أعلم."
     };
   }
   if (cond === "forget") {
