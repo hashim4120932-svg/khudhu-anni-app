@@ -1,6 +1,6 @@
 {
-  "version": "1.5.4",
-  "notesAr": "إضافة قسم الأدعية الجامعة من القرآن الكريم والسنة الصحيحة، وتوحيد رقم الإصدار إلى 1.5.4 في جميع نوافذ التطبيق ونظام فحص التحديثات.",
-  "notesEn": "Added comprehensive supplications from the Quran and authentic Sunnah, and unified the version number to 1.5.4 across About, Changelog, and Update Checker.",
-  "url": "https://github.com/hashim4120932-svg/khudhu-anni-app/releases/latest"
+  "version": "1.6.2",
+  "notesAr": "إصلاح فحص التحديثات التلقائي للاتصال المباشر بـ GitHub Releases.",
+  "notesEn": "Fixed in-app update checker to query GitHub Releases directly.",
+  "url": "https://github.com/hashim4120932-svg/khudhu-anni-app/releases/latest/download/KhudhuAnni.apk"
 }

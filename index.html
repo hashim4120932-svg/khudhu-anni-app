@@ -1058,7 +1058,7 @@
       </div>
     </section>
 
-    <!-- QUICK FIELD MODE (v1.6.0) -->
+    <!-- QUICK FIELD MODE (v1.6.2) -->
     <section id="viewField" class="hidden">
       <div class="sub-header">
         <button class="small-btn" data-nav="viewHome">→ الرئيسية</button>
@@ -1069,7 +1069,7 @@
       <div id="fieldCard"></div>
     </section>
 
-    <!-- CHECKLIST (v1.6.0) -->
+    <!-- CHECKLIST (v1.6.2) -->
     <section id="viewChecklist" class="hidden">
       <div class="sub-header">
         <button class="small-btn" data-nav="viewHome">→ الرئيسية</button>
@@ -3845,30 +3845,37 @@ async function checkAppUpdate(manual = false) {
   }
   try {
     let remote = null;
+    // Check live GitHub Releases API FIRST on both manual and automatic online checks
+    // so bundled local version.json inside offline APKs never masks a newer release.
     try {
-      const r = await fetch(UPDATE_CONFIG.versionUrl + "?t=" + Date.now(), { cache: "no-store" });
-      if (r.ok) {
-        const j = await r.json();
-        if (j && j.version) {
+      const gr = await fetch(UPDATE_CONFIG.releasesApi + "?t=" + Date.now(), {
+        cache: "no-store",
+        headers: { "Accept": "application/vnd.github+json" }
+      });
+      if (gr.ok) {
+        const gj = await gr.json();
+        if (gj && gj.tag_name) {
+          const apkAsset = Array.isArray(gj.assets) ? gj.assets.find(a => a && /\.apk$/i.test(a.name || "")) : null;
           remote = {
-            version: String(j.version).replace(/^v/i, ""),
-            notes: en ? (j.notesEn || j.notesAr || "") : (j.notesAr || j.notesEn || ""),
-            url: j.url || UPDATE_CONFIG.releasesPage
+            version: String(gj.tag_name).replace(/^v/i, ""),
+            notes: (gj.name || gj.body || "").slice(0, 160),
+            url: (apkAsset && apkAsset.browser_download_url) || gj.html_url || UPDATE_CONFIG.releasesPage
           };
         }
       }
     } catch(e) {}
 
-    if (!remote && manual) {
+    // Fallback to remote version.json only if GitHub API was unreachable
+    if (!remote) {
       try {
-        const gr = await fetch(UPDATE_CONFIG.releasesApi, { cache: "no-store" });
-        if (gr.ok) {
-          const gj = await gr.json();
-          if (gj && gj.tag_name) {
+        const r = await fetch(UPDATE_CONFIG.versionUrl + "?t=" + Date.now(), { cache: "no-store" });
+        if (r.ok) {
+          const j = await r.json();
+          if (j && j.version) {
             remote = {
-              version: String(gj.tag_name).replace(/^v/i, ""),
-              notes: (gj.name || gj.body || "").slice(0, 160),
-              url: gj.html_url || UPDATE_CONFIG.releasesPage
+              version: String(j.version).replace(/^v/i, ""),
+              notes: en ? (j.notesEn || j.notesAr || "") : (j.notesAr || j.notesEn || ""),
+              url: j.url || UPDATE_CONFIG.releasesPage
             };
           }
         }
