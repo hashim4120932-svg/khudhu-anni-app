@@ -597,6 +597,192 @@
     html[dir="ltr"] .setting-meta { text-align: left; }
     html[dir="ltr"] #changelogModal ul { padding-left: 20px; padding-right: 0; }
 
+  
+    /* ===== v1.6.0 STYLES ===== */
+    .profile-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 12px 14px; margin: 12px 0;
+      box-shadow: var(--shadow);
+    }
+    .profile-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
+    .profile-label { font-size: 0.82rem; font-weight: 800; color: var(--muted); min-width: 52px; }
+    .chip-btn {
+      padding: 5px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      cursor: pointer; transition: 0.18s ease;
+    }
+    .chip-btn.active {
+      background: var(--primary); color: #fff; border-color: var(--primary);
+    }
+    .profile-tip {
+      margin-top: 10px; padding: 8px 11px; border-radius: 10px;
+      background: var(--primary-soft); color: var(--text);
+      font-size: 0.82rem; line-height: 1.65; border-right: 3px solid var(--gold);
+    }
+    .resume-card {
+      background: linear-gradient(135deg, rgba(15,76,58,0.08), rgba(212,160,23,0.10));
+      border: 1px solid rgba(15,76,58,0.22); border-radius: 14px;
+      padding: 11px 13px; margin: 10px 0 12px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .resume-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .live-sync-panel {
+      background: var(--surface); border: 1.5px solid var(--gold);
+      border-radius: 14px; padding: 10px 12px; margin-bottom: 10px;
+      box-shadow: var(--shadow);
+    }
+    .live-sync-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 6px; flex-wrap: wrap;
+    }
+    .live-sync-badge {
+      font-size: 0.78rem; font-weight: 800; color: var(--primary);
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .live-sync-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--gold);
+      display: inline-block;
+    }
+    .live-sync-dot.playing { background: #148c56; box-shadow: 0 0 0 4px rgba(20,140,86,0.22); }
+    .speed-pills { display: inline-flex; gap: 4px; }
+    .speed-pill {
+      padding: 3px 8px; font-size: 0.74rem; font-weight: 800; border-radius: 8px;
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border); cursor: pointer;
+    }
+    .speed-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .live-sync-text {
+      font-size: 0.98rem; line-height: 1.85; font-weight: 700; color: var(--text); margin: 0;
+    }
+    .live-sync-text mark.live-kw {
+      background: rgba(212,160,23,0.26); color: inherit;
+      padding: 1px 5px; border-radius: 6px;
+    }
+    .counter-wrap {
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      padding: 14px 10px 8px;
+    }
+    .counter-ring {
+      width: 224px; height: 224px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #1a7a5c, var(--primary));
+      border: 6px solid var(--gold); color: #fff;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
+      box-shadow: 0 14px 28px rgba(15,76,58,0.28);
+      transition: transform 0.1s ease;
+    }
+    .counter-ring:active { transform: scale(0.95); }
+    .counter-ring.done { background: radial-gradient(circle at 35% 30%, #d9a319, #a97a0d); }
+    .counter-num { font-size: 4rem; font-weight: 900; line-height: 1; }
+    .counter-sub { font-size: 0.92rem; opacity: 0.92; margin-top: 6px; font-weight: 700; }
+    .counter-dots { display: flex; gap: 8px; margin: 16px 0 12px; }
+    .c-dot {
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--surface-2); border: 2px solid var(--border);
+    }
+    .c-dot.filled { background: var(--primary); border-color: var(--gold); }
+    .counter-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
+    .fidyah-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+    @media (max-width: 420px) { .fidyah-grid { grid-template-columns: 1fr; } }
+    .fidyah-opt {
+      padding: 10px 12px; border-radius: 12px; text-align: right;
+      background: var(--surface); border: 1.5px solid var(--border);
+      color: var(--text); font-weight: 700; font-size: 0.88rem; cursor: pointer;
+    }
+    .fidyah-opt.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+    .fidyah-res {
+      background: var(--surface); border: 1.5px solid var(--gold); border-radius: 14px;
+      padding: 14px; margin-top: 12px; box-shadow: var(--shadow);
+    }
+
+  
+    /* ===== v1.6.0 PHASE 2 STYLES ===== */
+    html[data-senior="on"] { font-size: 118% !important; }
+    html[data-senior="on"] .small-btn,
+    html[data-senior="on"] .chip-btn,
+    html[data-senior="on"] .fidyah-opt,
+    html[data-senior="on"] .field-pill { padding: 11px 16px !important; font-weight: 800 !important; }
+    html[data-senior="on"] .card,
+    html[data-senior="on"] .dhikr-card,
+    html[data-senior="on"] .mistake-card { border-width: 2px !important; }
+
+    .field-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+    @media (max-width: 520px) { .field-grid { grid-template-columns: repeat(2, 1fr); } }
+    .field-pill {
+      padding: 12px 8px; border-radius: 13px; text-align: center; font-weight: 800; font-size: 0.92rem;
+      background: var(--surface); border: 1.5px solid var(--border); color: var(--text); cursor: pointer;
+    }
+    .field-pill.active { background: var(--primary); color: #fff; border-color: var(--gold); }
+    .field-hero {
+      background: var(--surface); border: 2px solid var(--primary); border-radius: 16px;
+      padding: 16px; box-shadow: var(--shadow);
+    }
+    .field-block { margin-top: 12px; padding: 10px 12px; border-radius: 12px; font-size: 0.96rem; line-height: 1.85; }
+    .field-do { background: rgba(15,122,88,0.10); border-right: 4px solid #0f7a58; }
+    .field-avoid { background: rgba(180,45,45,0.09); border-right: 4px solid #b42d2d; }
+    .field-dhikr { background: rgba(212,160,23,0.12); border-right: 4px solid var(--gold); }
+
+    .chk-row {
+      display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      margin-bottom: 8px; cursor: pointer;
+    }
+    .chk-row input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--primary); flex-shrink: 0; }
+    .chk-row.checked span { text-decoration: line-through; opacity: 0.65; }
+
+    .share-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.68); z-index: 9999;
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .share-backdrop.hidden { display: none !important; }
+    .share-box {
+      background: var(--surface); border: 1.5px solid var(--gold); border-radius: 18px;
+      max-width: 440px; width: 100%; padding: 14px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    }
+    .share-box img { width: 100%; border-radius: 12px; border: 1px solid var(--border); display: block; margin: 10px 0; }
+
+  
+    /* ===== v1.6.1 CINEMATIC SIMULATOR UPGRADES ===== */
+    @keyframes cinePulseAnim {
+      0% { transform: scale(0.9); opacity: 0.9; }
+      70% { transform: scale(1.65); opacity: 0.15; }
+      100% { transform: scale(1.85); opacity: 0; }
+    }
+    .cine-pulse-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: cinePulseAnim 1.8s ease-out infinite;
+      pointer-events: none;
+    }
+    .sim-fact-strip {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      background: linear-gradient(90deg, rgba(15,76,58,0.10), rgba(212,160,23,0.12));
+      border: 1px solid rgba(212,160,23,0.45); border-radius: 11px;
+      padding: 8px 11px; margin: 8px 0; font-size: 0.84rem; font-weight: 700;
+      color: var(--text); line-height: 1.6;
+    }
+    .sim-cine-bar {
+      display: flex; gap: 6px; flex-wrap: wrap; justify-content: center;
+      margin: 6px 0 8px;
+    }
+    .spot-quiz-card {
+      background: var(--surface); border: 2px solid var(--gold);
+      border-radius: 14px; padding: 12px 14px; margin: 10px 0;
+      box-shadow: var(--shadow);
+    }
+    .spot-quiz-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .spot-res-ok {
+      margin-top: 8px; padding: 8px 10px; border-radius: 10px;
+      background: rgba(15,122,88,0.14); border-right: 4px solid #0f7a58; font-size: 0.86rem; line-height: 1.7;
+    }
+    .spot-res-err {
+      margin-top: 8px; padding: 8px 10px; border-radius: 10px;
+      background: rgba(192,57,43,0.12); border-right: 4px solid #c0392b; font-size: 0.86rem; line-height: 1.7;
+    }
+    .cine-trail-glow {
+      filter: drop-shadow(0 0 6px rgba(255,217,125,0.95));
+      stroke-linecap: round; stroke-linejoin: round; pointer-events: none;
+    }
+
   </style>
 </head>
 <body>
@@ -664,6 +850,32 @@
         <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
       </div>
 
+      <div id="resumeCard" class="resume-card hidden">
+        <div style="font-size:0.86rem; font-weight:800; color:var(--primary);">◈ أكمل من حيث توقفت</div>
+        <div class="resume-actions" id="resumeActions"></div>
+      </div>
+
+      <div class="profile-card" id="profileCard">
+        <strong style="font-size:0.94rem; color:var(--primary);">◈ خصّص رحلتك (يُحفظ تلقائيًا)</strong>
+        <div class="profile-row">
+          <span class="profile-label">النسك:</span>
+          <button type="button" class="chip-btn" data-nusuk="umrah">عمرة</button>
+          <button type="button" class="chip-btn" data-nusuk="tamattu">تمتع</button>
+          <button type="button" class="chip-btn" data-nusuk="qiran">قِران</button>
+          <button type="button" class="chip-btn" data-nusuk="ifrad">إفراد</button>
+        </div>
+        <div class="profile-row">
+          <span class="profile-label">الجنس:</span>
+          <button type="button" class="chip-btn" data-gender="male">رجل</button>
+          <button type="button" class="chip-btn" data-gender="female">امرأة</button>
+        </div>
+                <div class="profile-row">
+          <span class="profile-label">العرض:</span>
+          <button type="button" class="chip-btn" id="btnSeniorToggle">وضع كبار السن (خط كبير وتباين عالٍ)</button>
+        </div>
+        <div class="profile-tip" id="profileTip"></div>
+      </div>
+
       <div class="main-duo">
         <button class="duo-card umrah" data-nav="viewUmrah">
           <div class="duo-ico">◈</div>
@@ -681,6 +893,26 @@
 
       <div class="sec-title"><span>▣ الأقسام العملية والعلمية</span></div>
       <div class="nav-grid">
+        <button class="nav-card" data-nav="viewCounter" style="border-color:rgba(212,160,23,0.55);">
+          <div class="nav-card-top"><span class="nav-ico">◎</span><span class="nav-pill">ميداني</span></div>
+          <h4>عدّاد الطواف والسعي</h4>
+          <p>عدّاد ذكي بيد واحدة مع اهتزاز خفيف، حفظ تلقائي، ومساعد «نسيت أين أنا».</p>
+        </button>
+        <button class="nav-card" data-nav="viewFidyah" style="border-color:rgba(212,160,23,0.55);">
+          <div class="nav-card-top"><span class="nav-ico">◈</span><span class="nav-pill">جديد</span></div>
+          <h4>حاسبة الفدية والمحظورات</h4>
+          <p>حدّد المخالفة وحالتك لتظهر لك الخلاصة العملية والتأصيل الفقهي فورًا.</p>
+        </button>
+        <button class="nav-card" data-nav="viewField" style="border-color:rgba(15,122,88,0.5);">
+          <div class="nav-card-top"><span class="nav-ico">⌖</span><span class="nav-pill">سريع</span></div>
+          <h4>وضع الميدان السريع</h4>
+          <p>أنا الآن في الميقات أو الطواف أو عرفة؟ اضغط لترى ماذا تفعل فورًا وبخط كبير.</p>
+        </button>
+        <button class="nav-card" data-nav="viewChecklist" style="border-color:rgba(15,122,88,0.5);">
+          <div class="nav-card-top"><span class="nav-ico">✓</span><span class="nav-pill">تجهيز</span></div>
+          <h4>قائمة الحقيبة والاستعداد</h4>
+          <p>قائمة تحقق تفاعلية قبل السفر وخلال أيام الحج تُحفظ تلقائيًا دون إنترنت.</p>
+        </button>
         <button class="nav-card" data-nav="viewSim" style="border-color:rgba(15,76,58,0.45);">
           <div class="nav-card-top"><span class="nav-ico">▣</span><span class="nav-pill">الأبرز</span></div>
           <h4>المحاكاة التفاعلية</h4>
@@ -756,7 +988,103 @@
         <button class="sim-tab" data-stab="sai">✦ السعي (7)</button>
         <button class="sim-tab" data-stab="map">◉ خريطة المشاعر</button>
       </div>
+      <div class="live-sync-panel" id="simLiveCaptionWrap">
+        <div class="live-sync-head">
+          <span class="live-sync-badge"><span class="live-sync-dot" id="simLiveDot"></span><span id="simLiveLabel">ما يُقال الآن</span></span>
+          <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">
+            <button type="button" class="speed-pill active" id="btnToggleSfx" title="نقرة صوتية اختيارية">♪ نقرة</button>
+            <button type="button" class="speed-pill active" id="btnToggleHaptics" title="اهتزاز خفيف اختياري">◎ اهتزاز</button>
+            <div class="speed-pills" id="simSpeedPills">
+              <button type="button" class="speed-pill" data-simrate="0.8">0.8×</button>
+              <button type="button" class="speed-pill" data-simrate="1">1×</button>
+              <button type="button" class="speed-pill" data-simrate="1.25">1.25×</button>
+            </div>
+          </div>
+        </div>
+        <p class="live-sync-text" id="simLiveText" style="font-size:1.06rem; min-height:2.4em;">اضغط زر التشغيل لبدء الشرح الصوتي المتزامن مع إبراز الكلمات المفتاحية.</p>
+        <div id="tawafModeRow" style="display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-top:8px; padding-top:8px; border-top:1px dashed var(--border);">
+          <button type="button" class="chip-btn active" id="btnTawafMode1">◈ شوط واحد سريع للتعلّم</button>
+          <button type="button" class="chip-btn" id="btnTawafMode7">✦ التمرين على 7 أشواط كاملة</button>
+          <span id="tawafLapBadge" style="font-size:0.8rem; font-weight:800; color:var(--primary); margin-right:auto;" class="hidden">الشوط 1 / 7</span>
+        </div>
+      </div>
       <div id="simContent"></div>
+    </section>
+
+    <!-- FIELD COUNTER (v1.6.1) -->
+    <section id="viewCounter" class="hidden">
+      <div class="sub-header">
+        <button class="small-btn" data-nav="viewHome">→ الرئيسية</button>
+        <h2>◎ عدّاد الطواف والسعي</h2>
+        <button class="small-btn gold" data-nav="viewSim">▣ محاكاة</button>
+      </div>
+      <div class="sim-tabs">
+        <button type="button" class="sim-tab" id="cntTabTawaf">◈ الطواف (7)</button>
+        <button type="button" class="sim-tab" id="cntTabSai">✦ السعي (7)</button>
+      </div>
+      <div class="card counter-wrap">
+        <button type="button" class="counter-ring" id="counterTapBtn" aria-label="اضغط لاحتساب شوط">
+          <span class="counter-num" id="counterNum">0</span>
+          <span class="counter-sub" id="counterSub">اضغط بعد إتمام الشوط</span>
+        </button>
+        <div class="counter-dots" id="counterDots"></div>
+        <div class="profile-tip" id="counterTip" style="width:100%; text-align:right; margin-top:4px;"></div>
+        <div class="counter-actions">
+          <button type="button" class="small-btn" id="counterUndo">− تراجع</button>
+          <button type="button" class="small-btn gold" id="counterForget">؟ نسيت أين أنا</button>
+          <button type="button" class="small-btn" id="counterReset">↺ تصفير</button>
+        </div>
+        <div id="counterForgetBox" class="warn-box hidden" style="width:100%; text-align:right; margin-top:10px;"></div>
+      </div>
+    </section>
+
+    <!-- FIDYAH & PROHIBITIONS CALCULATOR (v1.6.1) -->
+    <section id="viewFidyah" class="hidden">
+      <div class="sub-header">
+        <button class="small-btn" data-nav="viewHome">→ الرئيسية</button>
+        <h2>◈ حاسبة الفدية والمحظورات</h2>
+        <button class="small-btn" data-nav="viewEncyc">◈ الموسوعة</button>
+      </div>
+      <div class="card">
+        <strong style="display:block; color:var(--primary); margin-bottom:8px;">1. اختر المحظور الذي وقع فيه المُحرِم:</strong>
+        <div class="fidyah-grid" id="fidyahItems"></div>
+        <strong style="display:block; color:var(--primary); margin:10px 0 8px;">2. اختر حالة الوقوع:</strong>
+        <div class="profile-row" id="fidyahConds" style="margin-top:0;">
+          <button type="button" class="chip-btn active" data-fcond="forget">ناسيًا أو جاهلًا أو مكرهًا</button>
+          <button type="button" class="chip-btn" data-fcond="need">لحاجة أو عذر (كمرض/أذى)</button>
+          <button type="button" class="chip-btn" data-fcond="intent">متعمدًا بلا عذر</button>
+        </div>
+        <div id="fidyahResult"></div>
+      </div>
+    </section>
+
+    <!-- QUICK FIELD MODE (v1.6.0) -->
+    <section id="viewField" class="hidden">
+      <div class="sub-header">
+        <button class="small-btn" data-nav="viewHome">→ الرئيسية</button>
+        <h2>⌖ أنا الآن في الميدان</h2>
+        <button class="small-btn gold" data-nav="viewCounter">◎ العدّاد</button>
+      </div>
+      <div class="field-grid" id="fieldPills"></div>
+      <div id="fieldCard"></div>
+    </section>
+
+    <!-- CHECKLIST (v1.6.0) -->
+    <section id="viewChecklist" class="hidden">
+      <div class="sub-header">
+        <button class="small-btn" data-nav="viewHome">→ الرئيسية</button>
+        <h2>✓ قائمة الحقيبة والاستعداد</h2>
+        <button class="small-btn" id="btnChecklistReset">↺ تصفير</button>
+      </div>
+      <div class="prog-card" style="margin-top:0;">
+        <div class="prog-head">
+          <strong>◈ جاهزيتك للرحلة</strong>
+          <span id="chkProgLabel">0 / 0</span>
+        </div>
+        <div class="prog-track"><div class="prog-fill" id="chkProgFill"></div></div>
+      </div>
+      <div class="phase-pills" id="chkTabs" style="margin:10px 0;"></div>
+      <div id="chkList"></div>
     </section>
 
     <!-- ENCYCLOPEDIA & TABLES -->
@@ -854,6 +1182,10 @@
     <button class="drawer-item" data-dnav="viewUmrah">◈ قسم العمرة (10 دروس)</button>
     <button class="drawer-item" data-dnav="viewHajj">✦ قسم الحج (11 درسًا)</button>
     <button class="drawer-item" data-dnav="viewSim">▣ المحاكاة التفاعلية</button>
+    <button class="drawer-item" data-dnav="viewCounter">◎ عدّاد الطواف والسعي</button>
+    <button class="drawer-item" data-dnav="viewFidyah">◈ حاسبة الفدية والمحظورات</button>
+    <button class="drawer-item" data-dnav="viewField">⌖ وضع الميدان السريع</button>
+    <button class="drawer-item" data-dnav="viewChecklist">✓ قائمة الحقيبة والاستعداد</button>
     <button class="drawer-item" data-dnav="viewEncyc">◈ الموسوعة وجداول المقارنة</button>
     <button class="drawer-item" data-dnav="viewAdhkar">✦ الأدعية والأذكار الثابتة</button>
     <button class="drawer-item" data-dnav="viewMistakes">✕ الأخطاء الشائعة</button>
@@ -862,7 +1194,7 @@
     <button class="drawer-item" data-dnav="viewBookmarks">★ المفضلة والعلامات</button>
     <button class="drawer-item" data-dnav="viewSources">⌖ المصادر والأسئلة الشائعة</button>
     <div style="height:1px; background:var(--border); margin:10px 0;"></div>
-    <button class="drawer-item" id="btnDrawerChangelog">✦ الجديد والتحديثات (v1.5.4)</button>
+    <button class="drawer-item" id="btnDrawerChangelog">✦ الجديد والتحديثات (v1.6.1)</button>
     <button class="drawer-item" id="btnDrawerSettings">⌖ إعدادات التطبيق</button>
     <button class="drawer-item" id="btnOpenAbout">◈ حول البرنامج</button>
     <button class="drawer-item" id="btnResetProgress" style="color:var(--danger);">↺ إعادة ضبط التقدّم</button>
@@ -1068,7 +1400,23 @@
 
   <div class="toast" id="toast"></div>
 
-  <script>
+  
+
+  <div id="shareCardModal" class="share-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="share-box">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="color:var(--primary);">▣ بطاقة جاهزة للمشاركة</strong>
+        <button type="button" class="small-btn" id="btnCloseShareCard">✕ إغلاق</button>
+      </div>
+      <img id="shareCardPreviewImg" alt="بطاقة مشاركة" />
+      <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+        <button type="button" class="small-btn gold" id="btnDownloadShareCard">↓ تحميل الصورة</button>
+        <button type="button" class="small-btn" id="btnNativeShareCard">◈ مشاركة</button>
+      </div>
+    </div>
+  </div>
+
+<script>
 /* ================= DATA: UMRAH (10 LESSONS) ================= */
 const LESSONS = [
   {
@@ -1960,7 +2308,7 @@ const SOURCES = {
 };
 
 /* ================= STATE ================= */
-const APP_VERSION = "1.5.4";
+const APP_VERSION = "1.6.1";
 const DEFAULT_STATE = {
   lang: "ar",
   theme: "light",
@@ -1972,7 +2320,16 @@ const DEFAULT_STATE = {
   audioRate: 1,
   autoAdvance: true,
   seenVersion: "",
-  quizScores: {}
+  quizScores: {},
+  nusuk: "umrah",
+  gender: "male",
+  lastLessonId: null,
+  lastSimTab: "tawaf",
+  counterMode: "tawaf",
+  counterLap: 0,
+  sfxEnabled: true,
+  hapticsEnabled: true,
+  tawafPractice7: false
 };
 let state = { ...DEFAULT_STATE };
 try {
@@ -1995,7 +2352,7 @@ let quizIdx = 0;
 let quizScore = 0;
 let quizAnswered = false;
 
-const ALL_VIEWS = ["viewHome", "viewUmrah", "viewHajj", "viewLesson", "viewSim", "viewEncyc", "viewAdhkar", "viewMistakes", "viewQuiz", "viewSources", "viewSearch", "viewBookmarks"];
+const ALL_VIEWS = ["viewHome", "viewUmrah", "viewHajj", "viewLesson", "viewSim", "viewEncyc", "viewAdhkar", "viewMistakes", "viewQuiz", "viewSources", "viewSearch", "viewBookmarks", "viewCounter", "viewFidyah", "viewField", "viewChecklist"];
 
 function showToast(msg) {
   const t = document.getElementById("toast");
@@ -2481,19 +2838,191 @@ function startTawafPlaylist(fromIdx) {
   playStep(fromIdx);
 }
 
+let tw7Mode = "quick"; // "quick" | "practice7"
+let tw7Lap = 1; // 1..7
+let tw7RAF = null;
+let tw7Playing = false;
+let tw7Paused = false;
+let tw7Elapsed = 0;
+
+function stopTawafPractice() {
+  tw7Playing = false;
+  tw7Paused = false;
+  tw7Elapsed = 0;
+  if (tw7RAF) { cancelAnimationFrame(tw7RAF); tw7RAF = null; }
+  MASTER_AUDIO.onended = null;
+  MASTER_AUDIO.onerror = null;
+  try { MASTER_AUDIO.pause(); MASTER_AUDIO.currentTime = 0; } catch(e) {}
+  const dot = document.getElementById("simLiveDot");
+  if (dot) dot.classList.remove("playing");
+}
+
+function pauseTawafPractice() {
+  if (!tw7Playing) return;
+  tw7Playing = false;
+  tw7Paused = true;
+  if (tw7RAF) { cancelAnimationFrame(tw7RAF); tw7RAF = null; }
+  try { MASTER_AUDIO.pause(); } catch(e) {}
+  const playBtn = document.getElementById("tawafPracPlay");
+  if (playBtn) playBtn.textContent = "▶ متابعة من حيث توقفت";
+  const dot = document.getElementById("simLiveDot");
+  if (dot) dot.classList.remove("playing");
+}
+
+function getTawafLapAudioKey(lapNum) {
+  if (lapNum === 1) return "sim_tawaf_start";
+  if (lapNum <= 3) return "sim_tawaf_hijr";
+  if (lapNum < 7) return "tawaf_note";
+  return "sim_tawaf_end";
+}
+
+function getTawafLapInfo(lapNum) {
+  const isMale = (state.gender || "male") === "male";
+  if (lapNum <= 3) {
+    return {
+      title: `الشوط ${lapNum} من 7`,
+      text: isMale
+        ? "للرجل: اكشف كتفك الأيمن (الاضطباع) وأسرع قليلًا (الرَّمَل). ابدأ من الحجر الأسود بالتكبير، وطُف من خارج حجر إسماعيل، وامسح الركن اليماني، وقل بينه وبين الحجر: «ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار»."
+        : "للمرأة: مشي معتاد بسكينة دون اضطباع أو رَمَل. ابدئي من الحجر الأسود بالتكبير (أو الإشارة عند الزحام)، وطوفي من خارج حجر إسماعيل، وادعي بما شئتِ."
+    };
+  }
+  if (lapNum < 7) {
+    return {
+      title: `الشوط ${lapNum} من 7`,
+      text: "مشي معتاد بسكينة للجميع (لا رمل هنا)، مع استمرار الذكر والدعاء بما شئت فلا يوجد دعاء مخصّص لكل شوط، والالتزام بالطواف من خارج حجر إسماعيل، والدعاء المأثور بين الركن اليماني والحجر الأسود."
+    };
+  }
+  return {
+    title: "الشوط 7 من 7 (الأخير)",
+    text: isMale
+      ? "عند عودتك للحجر الأسود تكون أتممت السبعة أشواط. غطِّ كتفك الأيمن الآن، ثم توجّه لصلاة ركعتين خلف مقام إبراهيم (أو في أي مكان بالمسجد الحرام)، ثم انتقل إلى الصفا للسعي."
+      : "عند عودتك للحجر الأسود تكونين أتممتِ السبعة أشواط. صلّي ركعتين خلف مقام إبراهيم (أو في أي مكان بالمسجد الحرام)، ثم انتقلي إلى الصفا للسعي."
+  };
+}
+
+function updateTawafPracticeDot(u01) {
+  const deg = 76 + (-284 - 76) * u01;
+  const [x, y] = tawafPointAtAngle(deg);
+  const dot = document.getElementById("tawafSyncDot");
+  const bar = document.getElementById("tawafSyncBar");
+  const ring = document.getElementById("tawafMiqatGlow");
+  if (ring) ring.setAttribute("opacity", "0");
+  if (bar) bar.style.width = Math.round(u01 * 100) + "%";
+  if (dot) {
+    dot.setAttribute("cx", x.toFixed(1));
+    dot.setAttribute("cy", y.toFixed(1));
+    dot.setAttribute("fill", u01 < 0.08 ? "#c0392b" : (u01 > 0.72 ? "#0f7a58" : "#d9a319"));
+  }
+  const isMale = (state.gender || "male") === "male";
+  const gTag = (tw7Lap <= 3 && isMale) ? " • اضطباع ورَمَل" : " • مشي معتاد";
+  const txt = document.getElementById("simLiveText");
+  const liveDot = document.getElementById("simLiveDot");
+  if (liveDot) liveDot.classList.toggle("playing", !!tw7Playing);
+  if (txt) {
+    let msg = "";
+    if (u01 < 0.14) msg = `الشوط ${tw7Lap}/7${gTag} — عند <mark class='live-kw'>الحجر الأسود</mark>: استلمه أو أشر إليه وقل «بسم الله والله أكبر».`;
+    else if (u01 < 0.56) msg = `الشوط ${tw7Lap}/7${gTag} — مُرّ من <mark class='live-kw'>خارج حجر إسماعيل</mark> لأن الحجر جزء من الكعبة.`;
+    else if (u01 < 0.78) msg = `الشوط ${tw7Lap}/7${gTag} — عند <mark class='live-kw'>الركن اليماني</mark>: امسحه إن تيسر بلا تقبيل أو إشارة.`;
+    else msg = `الشوط ${tw7Lap}/7${gTag} — قل بين الركن اليماني والحجر: <mark class='live-kw'>«ربنا آتنا في الدنيا حسنة...»</mark>`;
+    if (txt.dataset.cur !== msg) { txt.dataset.cur = msg; txt.innerHTML = msg; }
+  }
+}
+
+function updateTawafPracticeCard() {
+  document.querySelectorAll("[data-tlap]").forEach(el => el.classList.toggle("active", Number(el.dataset.tlap) === tw7Lap));
+  const info = getTawafLapInfo(tw7Lap);
+  const ct = document.getElementById("tawafCardTitle");
+  const cx = document.getElementById("tawafCardText");
+  const st = document.getElementById("tawafSvgTitle");
+  if (ct) ct.textContent = "◎ " + info.title;
+  if (cx) cx.textContent = info.text;
+  if (st) st.textContent = info.title;
+}
+
+let tw7Progress = 0; // 0..1 within current lap
+let tw7LastTs = 0;
+
+function startTawafPracticeRAF() {
+  if (tw7RAF) { cancelAnimationFrame(tw7RAF); tw7RAF = null; }
+  tw7LastTs = performance.now();
+  const lapDurationMs = 7000; // calm readable 7s per lap at 1x speed
+  const step = (now) => {
+    if (!tw7Playing) return;
+    const dt = Math.max(0, now - tw7LastTs);
+    tw7LastTs = now;
+    const rate = state.audioRate || 1;
+    tw7Progress += (dt * rate) / lapDurationMs;
+    if (tw7Progress >= 1) {
+      updateTawafPracticeDot(1);
+      try { if (navigator.vibrate) navigator.vibrate(25); } catch(e) {}
+      if (tw7Lap < 7) {
+        tw7Lap += 1;
+        tw7Progress = 0;
+        updateTawafPracticeCard();
+      } else {
+        tw7Progress = 1;
+        tw7Playing = false;
+        tw7Paused = false;
+        tw7RAF = null;
+        const pb = document.getElementById("tawafPracPlay");
+        if (pb) pb.textContent = "▶ تشغيل الأشواط السبعة (حركة وكتابة)";
+        const liveDot = document.getElementById("simLiveDot");
+        if (liveDot) liveDot.classList.remove("playing");
+        showToast("اكتملت الأشواط السبعة كاملة ✓");
+        return;
+      }
+    }
+    updateTawafPracticeDot(tw7Progress);
+    tw7RAF = requestAnimationFrame(step);
+  };
+  tw7RAF = requestAnimationFrame(step);
+}
+
+function resumeTawafPractice() {
+  if (!tw7Paused) return;
+  tw7Paused = false;
+  tw7Playing = true;
+  const playBtn = document.getElementById("tawafPracPlay");
+  if (playBtn) playBtn.textContent = "❚❚ إيقاف مؤقت";
+  startTawafPracticeRAF();
+}
+
+function startTawafPracticeLoop() {
+  stopSyncedEngine();
+  stopTawafPractice();
+  tw7Playing = true;
+  tw7Paused = false;
+  tw7Progress = 0;
+  updateTawafPracticeCard();
+  updateTawafPracticeDot(0);
+  const playBtn = document.getElementById("tawafPracPlay");
+  if (playBtn) playBtn.textContent = "❚❚ إيقاف مؤقت";
+  startTawafPracticeRAF();
+}
+
 function renderTawafSim() {
   const lbl = state.showLabels;
+  const isPrac = tw7Mode === "practice7";
   const p = TAWAF_SYNC_PHASES[syncPhaseIdx] || TAWAF_SYNC_PHASES[0];
+  const lapInfo = getTawafLapInfo(tw7Lap);
   const box = document.getElementById("simContent");
   box.innerHTML = `
+    <div style="display:flex; gap:6px; margin-bottom:8px;">
+      <button type="button" class="chip-btn ${!isPrac ? "active" : ""}" id="twModeQuick" style="flex:1; padding:8px 10px;">◈ شوط واحد سريع للتعلّم</button>
+      <button type="button" class="chip-btn ${isPrac ? "active" : ""}" id="twModePrac7" style="flex:1; padding:8px 10px;">◎ تمرين الأشواط السبعة</button>
+    </div>
+    ${!isPrac ? `
     <div class="phase-pills">
       ${TAWAF_SYNC_PHASES.map((ph, i) => `<button type="button" class="phase-pill ${i === syncPhaseIdx ? "active" : ""}" data-tphase="${i}">${ph.label}</button>`).join("")}
-    </div>
+    </div>` : `
+    <div class="phase-pills">
+      ${[1,2,3,4,5,6,7].map(n => `<button type="button" class="phase-pill ${n === tw7Lap ? "active" : ""}" data-tlap="${n}">شوط ${n}</button>`).join("")}
+    </div>`}
     <div class="real-sim-wrap">
       <svg viewBox="0 0 1152 864" aria-label="محاكاة متزامنة مع الصوت للعمرة من الميقات إلى الطواف">
         <image href="${SIM_IMGS.mataf}" x="0" y="0" width="1152" height="864" preserveAspectRatio="xMidYMid slice" />
         <ellipse cx="576" cy="428" rx="198" ry="148" fill="none" stroke="rgba(217,163,25,0.85)" stroke-width="5" stroke-dasharray="16 10" />
-        <path id="tawafMiqatGlow" d="M 1040 770 L 625 570" fill="none" stroke="#d9a319" stroke-width="6" stroke-dasharray="14 9" opacity="${syncPhaseIdx === 0 ? "1" : "0.25"}" />
+        <path id="tawafMiqatGlow" d="M 1040 770 L 625 570" fill="none" stroke="#d9a319" stroke-width="6" stroke-dasharray="14 9" opacity="${(!isPrac && syncPhaseIdx === 0) ? "1" : "0.2"}" />
         ${lbl ? `<rect x="855" y="756" width="265" height="36" rx="10" fill="rgba(15,76,58,0.9)" />
         <text x="987" y="780" text-anchor="middle" font-size="18" font-weight="800" fill="#ffd97d">القدوم من الميقات بالإحرام</text>` : ""}
         <g style="cursor:pointer;" data-tpin="hajar">
@@ -2518,11 +3047,12 @@ function renderTawafSim() {
         </g>
         <circle id="tawafSyncDot" cx="1040" cy="770" r="16" fill="#d9a319" stroke="#fff" stroke-width="4.5" />
         ${lbl ? `<rect x="28" y="24" width="520" height="44" rx="12" fill="rgba(15,76,58,0.9)" />
-        <text id="tawafSvgTitle" x="288" y="52" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">${p.title}</text>` : ""}
+        <text id="tawafSvgTitle" x="288" y="52" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">${isPrac ? lapInfo.title : p.title}</text>` : ""}
       </svg>
     </div>
     <div class="sync-bar"><div id="tawafSyncBar"></div></div>
     ${activeLandmarkNote ? `<div class="sim-pin-popup">${activeLandmarkNote}</div>` : ""}
+    ${!isPrac ? `
     <div class="sim-controls">
       <button type="button" class="small-btn gold" id="tawafSyncPlay">▶ تشغيل الرحلة كاملة بالصوت المتزامن</button>
       <button type="button" class="small-btn" id="tawafSyncRst">↺ من البداية</button>
@@ -2530,25 +3060,59 @@ function renderTawafSim() {
     <div class="card">
       <strong id="tawafCardTitle" style="display:block; color:var(--primary); font-size:1.05rem; margin-bottom:6px;">◈ ${p.title}</strong>
       <p id="tawafCardText" style="margin:0; line-height:1.8;">${p.text}</p>
+    </div>` : `
+    <div class="sim-controls">
+      <button type="button" class="small-btn gold" id="tawafPracPlay">${tw7Playing ? "❚❚ إيقاف مؤقت" : "▶ تشغيل الأشواط السبعة (حركة وكتابة)"}</button>
+      <button type="button" class="small-btn" id="tawafPracRst">↺ من الشوط 1</button>
     </div>
+    <div class="card">
+      <strong id="tawafCardTitle" style="display:block; color:var(--primary); font-size:1.05rem; margin-bottom:6px;">◎ ${lapInfo.title}</strong>
+      <p id="tawafCardText" style="margin:0; line-height:1.8;">${lapInfo.text}</p>
+    </div>`}
   `;
-  const curRatio = (syncPaused && syncMode === "tawaf" && MASTER_AUDIO.duration > 0) ? Math.min(1, MASTER_AUDIO.currentTime / MASTER_AUDIO.duration) : 0;
-  updateTawafDot(syncPhaseIdx, curRatio);
-  updateSimPlayButtonLabel();
 
-  box.querySelectorAll("[data-tphase]").forEach(b => b.addEventListener("click", () => startTawafPlaylist(Number(b.dataset.tphase))));
+  document.getElementById("twModeQuick").addEventListener("click", () => {
+    stopTawafPractice(); tw7Mode = "quick"; renderTawafSim();
+  });
+  document.getElementById("twModePrac7").addEventListener("click", () => {
+    stopSyncedEngine(); tw7Mode = "practice7"; tw7Elapsed = 0; renderTawafSim();
+  });
+
   box.querySelectorAll("[data-tpin]").forEach(g => g.addEventListener("click", () => {
     const info = TAWAF_LANDMARKS[g.dataset.tpin];
     if (info) { activeLandmarkNote = `<strong>◈ ${info.name}:</strong> ${info.note}`; renderTawafSim(); }
   }));
-  document.getElementById("tawafSyncPlay").addEventListener("click", () => {
-    if (syncActive && syncMode === "tawaf") pauseSyncedEngine();
-    else if (syncPaused && syncMode === "tawaf") resumeSyncedEngine();
-    else startTawafPlaylist(syncPhaseIdx);
-  });
-  document.getElementById("tawafSyncRst").addEventListener("click", () => {
-    stopSyncedEngine(); syncPhaseIdx = 0; activeLandmarkNote = ""; renderTawafSim();
-  });
+
+  if (!isPrac) {
+    const curRatio = (syncPaused && syncMode === "tawaf" && MASTER_AUDIO.duration > 0) ? Math.min(1, MASTER_AUDIO.currentTime / MASTER_AUDIO.duration) : 0;
+    updateTawafDot(syncPhaseIdx, curRatio);
+    updateSimPlayButtonLabel();
+    box.querySelectorAll("[data-tphase]").forEach(b => b.addEventListener("click", () => startTawafPlaylist(Number(b.dataset.tphase))));
+    document.getElementById("tawafSyncPlay").addEventListener("click", () => {
+      if (syncActive && syncMode === "tawaf") pauseSyncedEngine();
+      else if (syncPaused && syncMode === "tawaf") resumeSyncedEngine();
+      else startTawafPlaylist(syncPhaseIdx);
+    });
+    document.getElementById("tawafSyncRst").addEventListener("click", () => {
+      stopSyncedEngine(); syncPhaseIdx = 0; activeLandmarkNote = ""; renderTawafSim();
+    });
+  } else {
+    updateTawafPracticeDot(0);
+    box.querySelectorAll("[data-tlap]").forEach(b => b.addEventListener("click", () => {
+      stopTawafPractice(); tw7Lap = Number(b.dataset.tlap); tw7Elapsed = 0; renderTawafSim();
+    }));
+    document.getElementById("tawafPracPlay").addEventListener("click", () => {
+      if (tw7Playing) {
+        stopTawafPractice();
+        document.getElementById("tawafPracPlay").textContent = "▶ متابعة الأشواط";
+      } else {
+        startTawafPracticeLoop();
+      }
+    });
+    document.getElementById("tawafPracRst").addEventListener("click", () => {
+      stopTawafPractice(); tw7Lap = 1; tw7Elapsed = 0; renderTawafSim();
+    });
+  }
 }
 
 function updateSaiDot(phaseIdx, t01) {
@@ -2960,6 +3524,7 @@ function renderAdhkar() {
           <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
             ${a.audioKey ? `<button type="button" class="small-btn gold" data-dhikr-audio="${a.audioKey}" data-audio-btn="1">▶ استماع</button>` : ""}
             <button type="button" class="small-btn" data-dhikr-copy="${idx}">⧉ نسخ</button>
+            <button type="button" class="small-btn" data-dhikr-share="${idx}">▣ بطاقة</button>
           </div>
         </div>
         <div class="dhikr-ar">${a.text}</div>
@@ -2976,6 +3541,12 @@ function renderAdhkar() {
   });
   box.querySelectorAll("[data-dhikr-audio]").forEach(btn => {
     btn.addEventListener("click", () => playManasikAudio(btn.dataset.dhikrAudio, btn));
+  });
+  box.querySelectorAll("[data-dhikr-share]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const item = pool[Number(btn.dataset.dhikrShare)];
+      if (item) openShareCard(item.pos, item.text, item.grade, "dhikr");
+    });
   });
   box.querySelectorAll("[data-dhikr-copy]").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -3004,8 +3575,15 @@ function renderMistakes() {
       <div class="m-bad">✕ الخطأ الشائع: ${m.bad}</div>
       <div class="m-good">✓ الصفة الصحيحة: ${m.good}</div>
       <div class="m-ev">◈ التوضيح: ${m.ev}</div>
+      <div style="margin-top:8px; text-align:left;"><button type="button" class="small-btn" data-mistake-share="${i}">▣ مشاركة كبطاقة</button></div>
     </div>
   `).join("");
+  document.querySelectorAll("[data-mistake-share]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const m = MISTAKES[Number(btn.dataset.mistakeShare)];
+      if (m) openShareCard("احذر من هذا الخطأ الشائع", "الخطأ: " + m.bad + "\nالصحيح: " + m.good, m.ev, "mistake");
+    });
+  });
 }
 
 function renderQuiz() {
@@ -4003,7 +4581,7 @@ function applyLanguage() {
     viewSources: en ? "⌖ Sources & FAQ" : "⌖ المصادر والأسئلة الشائعة"
   };
   document.querySelectorAll("[data-dnav]").forEach(b => { if (dMap[b.dataset.dnav]) b.textContent = dMap[b.dataset.dnav]; });
-  setText("#btnDrawerChangelog", en ? "✦ What's New (v1.5.4)" : "✦ الجديد والتحديثات (v1.5.4)");
+  setText("#btnDrawerChangelog", en ? "✦ What's New (v1.6.1)" : "✦ الجديد والتحديثات (v1.6.1)");
   setText("#btnDrawerSettings", en ? "⌖ App Settings" : "⌖ إعدادات التطبيق");
   setText("#btnOpenAbout", en ? "◈ About App" : "◈ حول البرنامج");
   setText("#btnResetProgress", en ? "↺ Reset Progress" : "↺ إعادة ضبط التقدّم");
@@ -4649,36 +5227,1528 @@ renderMapSim = function() {
   document.getElementById("mapSyncRst").addEventListener("click", () => { stopSyncedEngine(); mapDayIdx = 0; renderMapSim(); });
   box.querySelectorAll("[data-mday]").forEach(b => b.addEventListener("click", () => startMapPlaylist(Number(b.dataset.mday))));
   box.querySelectorAll("[data-site-click]").forEach(g => g.addEventListener("click", () => {
-    const found = days.findIndex(x => x.activeSite === g.dataset.siteClick);
+    const found = MAP_DAYS.findIndex(x => x.activeSite === g.dataset.siteClick);
     if (found !== -1) startMapPlaylist(found);
   }));
-};
-
-function setLanguage(lang) {
-  stopSyncedEngine();
-  if (typeof closeDrawer === "function") closeDrawer();
-  state.lang = lang === "en" ? "en" : "ar";
-  saveState();
-  applyLanguage();
-  syncSettingsUI();
-  showToast(state.lang === "en" ? "Language switched to English ✓" : "تم التبديل إلى اللغة العربية ✓");
 }
 
-document.getElementById("btnLang")?.addEventListener("click", () => setLanguage(isEn() ? "ar" : "en"));
-document.getElementById("setLangAr")?.addEventListener("click", () => setLanguage("ar"));
-document.getElementById("setLangEn")?.addEventListener("click", () => setLanguage("en"));
+/* ================= v1.6.1: FIXED PROFILE, RESUME, COUNTER, FIDYAH, LIVE SYNC, 7-LAP PRACTICE & SFX ================= */
+const NUSUK_INFO = {
+  umrah: { name: "العمرة", tip: "تُحرم من الميقات بالعمرة، ثم طواف 7 أشواط وسعي 7 أشواط والحلق أو التقصير — وبذلك تتحلل تمامًا." },
+  tamattu: { name: "حج التمتّع", tip: "عمرة كاملة في أشهر الحج مع تحلل، ثم إحرام بالحج يوم 8 من مكة. عليك هدي (ذبح شاة) وسعيان (للعمرة وللحج)." },
+  qiran: { name: "حج القِران", tip: "تُحرم بالعمرة والحج معًا وتبقى على إحرامك حتى يوم النحر. عليك هدي ويكفيك طواف وسعي واحد للحج والعمرة." },
+  ifrad: { name: "حج الإفراد", tip: "تُحرم بالحج وحده وتبقى على إحرامك حتى يوم النحر. لا هدي عليك، ويكفيك سعي واحد بعد طواف القدوم أو الإفاضة." }
+};
 
-// Apply saved language on boot
-applyLanguage();
+/* --- Gentle Optional WebAudio Chime & Haptics --- */
+let _sfxCtx = null;
+function playSoftFeedback(kind) {
+  if (state.hapticsEnabled !== false) {
+    try {
+      if (navigator.vibrate) {
+        if (kind === "complete") navigator.vibrate([35, 55, 75]);
+        else if (kind === "stage") navigator.vibrate([22, 30, 22]);
+        else navigator.vibrate(18);
+      }
+    } catch (e) {}
+  }
+  if (state.sfxEnabled !== false) {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!_sfxCtx) _sfxCtx = new AC();
+      if (_sfxCtx.state === "suspended") _sfxCtx.resume().catch(() => {});
+      const now = _sfxCtx.currentTime;
+      const osc = _sfxCtx.createOscillator();
+      const gain = _sfxCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(kind === "complete" ? 660 : (kind === "stage" ? 520 : 440), now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.07, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + (kind === "complete" ? 0.24 : 0.11));
+      osc.connect(gain); gain.connect(_sfxCtx.destination);
+      osc.start(now); osc.stop(now + (kind === "complete" ? 0.26 : 0.12));
+    } catch (e) {}
+  }
+}
+
+function syncFeedbackPills() {
+  document.getElementById("btnToggleSfx")?.classList.toggle("active", state.sfxEnabled !== false);
+  document.getElementById("btnToggleHaptics")?.classList.toggle("active", state.hapticsEnabled !== false);
+}
+document.getElementById("btnToggleSfx")?.addEventListener("click", () => {
+  state.sfxEnabled = !(state.sfxEnabled !== false);
+  saveState(); syncFeedbackPills();
+  if (state.sfxEnabled) playSoftFeedback("tap");
+  showToast(state.sfxEnabled ? "تم تفعيل النقرة الصوتية" : "تم كتم النقرة الصوتية");
+});
+document.getElementById("btnToggleHaptics")?.addEventListener("click", () => {
+  state.hapticsEnabled = !(state.hapticsEnabled !== false);
+  saveState(); syncFeedbackPills();
+  if (state.hapticsEnabled) playSoftFeedback("tap");
+  showToast(state.hapticsEnabled ? "تم تفعيل الاهتزاز الخفيف" : "تم إيقاف الاهتزاز");
+});
+
+/* --- Tawaf 1-Circuit Quick Learn vs Full 7-Circuits Practice --- */
+let tawafPracticeLap = 1;
+function syncTawafModeUI() {
+  const row = document.getElementById("tawafModeRow");
+  if (row) row.classList.toggle("hidden", simTab !== "tawaf");
+  const is7 = !!state.tawafPractice7;
+  document.getElementById("btnTawafMode1")?.classList.toggle("active", !is7);
+  document.getElementById("btnTawafMode7")?.classList.toggle("active", is7);
+  const badge = document.getElementById("tawafLapBadge");
+  if (badge) {
+    badge.classList.toggle("hidden", !is7);
+    if (is7) {
+      const raml = (tawafPracticeLap <= 3 && (state.gender || "male") === "male") ? " • رَمَل واضطباع" : "";
+      badge.textContent = `الشوط ${tawafPracticeLap} / 7${raml}`;
+    }
+  }
+}
+document.getElementById("btnTawafMode1")?.addEventListener("click", () => {
+  state.tawafPractice7 = false; tawafPracticeLap = 1; saveState();
+  syncTawafModeUI(); playSoftFeedback("tap");
+  showToast("وضع شوط واحد سريع للتعلّم");
+});
+document.getElementById("btnTawafMode7")?.addEventListener("click", () => {
+  state.tawafPractice7 = true; tawafPracticeLap = 1; saveState();
+  syncTawafModeUI(); playSoftFeedback("stage");
+  showToast("وضع التمرين على الأشواط السبعة كاملة");
+});
+
+/* --- Profile Customization & Resume Card --- */
+function renderProfileUI() {
+  const n = state.nusuk || "umrah";
+  const g = state.gender || "male";
+  document.querySelectorAll("[data-nusuk]").forEach(b => b.classList.toggle("active", b.dataset.nusuk === n));
+  document.querySelectorAll("[data-gender]").forEach(b => b.classList.toggle("active", b.dataset.gender === g));
+  const tipEl = document.getElementById("profileTip");
+  if (tipEl) {
+    const info = NUSUK_INFO[n] || NUSUK_INFO.umrah;
+    const gNote = g === "male"
+      ? "للرجل: يُسن الاضطباع والرمل في الأشواط 1–3 من طواف القدوم/العمرة، والهرولة بين العلمين الأخضرين."
+      : "للمرأة: لا اضطباع ولا رمل ولا هرولة، وتقصّر قدر أنملة فقط، وتُعفى الحائض والنفساء من طواف الوداع.";
+    tipEl.innerHTML = `<strong>◈ ${info.name}:</strong> ${info.tip}<br><strong>✦ تنبيه:</strong> ${gNote}`;
+  }
+  renderResumeCard();
+}
+
+function renderResumeCard() {
+  const wrap = document.getElementById("resumeCard");
+  const act = document.getElementById("resumeActions");
+  if (!wrap || !act) return;
+  const btns = [];
+  if (state.lastLessonId && typeof ALL_LESSONS !== "undefined") {
+    const l = ALL_LESSONS.find(x => x.id === state.lastLessonId);
+    if (l) btns.push(`<button type="button" class="small-btn" id="resLessonBtn">◈ درس: ${l.title.slice(0, 22)}</button>`);
+  }
+  const st = state.lastSimTab || "tawaf";
+  const sName = st === "sai" ? "السعي" : (st === "map" ? "خريطة المشاعر" : "الطواف");
+  btns.push(`<button type="button" class="small-btn gold" id="resSimBtn">▣ محاكاة ${sName}</button>`);
+  act.innerHTML = btns.join("");
+  wrap.classList.remove("hidden");
+  document.getElementById("resLessonBtn")?.addEventListener("click", () => { playSoftFeedback("tap"); openLesson(state.lastLessonId); });
+  document.getElementById("resSimBtn")?.addEventListener("click", () => { playSoftFeedback("tap"); simTab = st; navTo("viewSim"); });
+}
+
+document.querySelectorAll("[data-nusuk]").forEach(b => b.addEventListener("click", () => {
+  state.nusuk = b.dataset.nusuk; saveState(); renderProfileUI(); playSoftFeedback("tap");
+  showToast("تم تخصيص النسك: " + (NUSUK_INFO[state.nusuk]?.name || ""));
+}));
+document.querySelectorAll("[data-gender]").forEach(b => b.addEventListener("click", () => {
+  state.gender = b.dataset.gender; saveState(); renderProfileUI(); playSoftFeedback("tap");
+  renderCounter(); syncTawafModeUI();
+  showToast(state.gender === "male" ? "تم الضبط: رجل" : "تم الضبط: امرأة");
+}));
+
+// Hook openLesson safely
+if (typeof openLesson === "function") {
+  const _v161OrigOpenLesson = openLesson;
+  openLesson = function(id) {
+    state.lastLessonId = id; saveState();
+    _v161OrigOpenLesson(id);
+    renderResumeCard();
+  };
+}
+
+// Hook navTo safely (THE ACTUAL ROUTER!)
+if (typeof navTo === "function") {
+  const _v161OrigNavTo = navTo;
+  navTo = function(viewId) {
+    _v161OrigNavTo(viewId);
+    if (viewId === "viewHome") renderProfileUI();
+    if (viewId === "viewCounter") renderCounter();
+    if (viewId === "viewFidyah") renderFidyah();
+    if (viewId === "viewSim") {
+      state.lastSimTab = simTab; saveState();
+      syncSimSpeedPills(); syncFeedbackPills(); syncTawafModeUI();
+      updateLiveCaption(simTab, simTab === "tawaf" ? syncPhaseIdx : (simTab === "sai" ? saiPhaseIdx : mapDayIdx), 0);
+    }
+  };
+}
+
+// Also hook simulator tab switches so Live Caption & Tawaf mode toggle immediately
+document.querySelectorAll("[data-stab]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    setTimeout(() => {
+      state.lastSimTab = simTab; saveState();
+      syncTawafModeUI();
+      playSoftFeedback("tap");
+      updateLiveCaption(simTab, simTab === "tawaf" ? syncPhaseIdx : (simTab === "sai" ? saiPhaseIdx : mapDayIdx), 0);
+    }, 10);
+  });
+});
+
+/* --- Field Counter --- */
+function renderCounter() {
+  const mode = state.counterMode || "tawaf";
+  const lap = Math.max(0, Math.min(7, Number(state.counterLap) || 0));
+  document.getElementById("cntTabTawaf")?.classList.toggle("active", mode === "tawaf");
+  document.getElementById("cntTabSai")?.classList.toggle("active", mode === "sai");
+  const num = document.getElementById("counterNum");
+  const sub = document.getElementById("counterSub");
+  const ring = document.getElementById("counterTapBtn");
+  const dots = document.getElementById("counterDots");
+  const tip = document.getElementById("counterTip");
+  if (num) num.textContent = String(lap);
+  if (ring) ring.classList.toggle("done", lap >= 7);
+  if (sub) {
+    if (lap >= 7) sub.textContent = mode === "tawaf" ? "اكتملت 7 أشواط ✓" : "اكتمل السعي (7) ✓";
+    else sub.textContent = mode === "tawaf"
+      ? `اضغط عند محاذاة الحجر الأسود (${lap + 1}/7)`
+      : `اضغط عند الوصول ل${lap % 2 === 0 ? "لمروة" : "لصفا"} (${lap + 1}/7)`;
+  }
+  if (dots) {
+    dots.innerHTML = Array.from({ length: 7 }, (_, i) => `<span class="c-dot ${i < lap ? "filled" : ""}"></span>`).join("");
+  }
+  if (tip) {
+    const isMale = (state.gender || "male") === "male";
+    if (mode === "tawaf") {
+      if (lap < 3 && isMale) tip.innerHTML = "<strong>◈ شوط " + (lap + 1) + " (للرجل):</strong> يُسنّ الاضطباع والرَّمَل (الإسراع الخفيف)، والطواف من خارج حجر إسماعيل.";
+      else if (lap < 7) tip.innerHTML = "<strong>◈ شوط " + (lap + 1) + ":</strong> مشي معتاد مع الذكر والدعاء بما شئت، ومن خارج حجر إسماعيل.";
+      else tip.innerHTML = "<strong>✓ اكتمل الطواف:</strong> غطِّ كتفك الأيمن (للرجل)، ثم صلِّ ركعتين خلف مقام إبراهيم أو في أي مكان بالحرم.";
+    } else {
+      if (lap < 7) {
+        const dest = lap % 2 === 0 ? "المروة" : "الصفا";
+        tip.innerHTML = `<strong>✦ شوط ${lap + 1} نحو ${dest}:</strong> ${isMale ? "يُسن الهرولة بين العلمين الأخضرين للرجل." : "امشي بسكينة ووقار دون هرولة."}`;
+      } else {
+        tip.innerHTML = "<strong>✓ اكتمل السعي عند المروة:</strong> توجّه الآن للحلق (أفضل للرجل) أو التقصير من جميع الرأس (والمرأة تقص قدر أنملة).";
+      }
+    }
+  }
+}
+
+document.getElementById("cntTabTawaf")?.addEventListener("click", () => {
+  state.counterMode = "tawaf"; state.counterLap = 0; saveState();
+  document.getElementById("counterForgetBox")?.classList.add("hidden");
+  playSoftFeedback("tap"); renderCounter();
+});
+document.getElementById("cntTabSai")?.addEventListener("click", () => {
+  state.counterMode = "sai"; state.counterLap = 0; saveState();
+  document.getElementById("counterForgetBox")?.classList.add("hidden");
+  playSoftFeedback("tap"); renderCounter();
+});
+document.getElementById("counterTapBtn")?.addEventListener("click", () => {
+  if ((state.counterLap || 0) < 7) {
+    state.counterLap = (state.counterLap || 0) + 1;
+    saveState();
+    playSoftFeedback(state.counterLap === 7 ? "complete" : "tap");
+    renderCounter();
+    if (state.counterLap === 7) showToast("اكتملت الأشواط السبعة — تقبّل الله منك ✓");
+  } else {
+    showToast("اكتملت الأشواط السبعة — اضغط تصفير لبدء جديد");
+  }
+});
+document.getElementById("counterUndo")?.addEventListener("click", () => {
+  if ((state.counterLap || 0) > 0) {
+    state.counterLap -= 1; saveState(); playSoftFeedback("tap"); renderCounter();
+  }
+});
+document.getElementById("counterReset")?.addEventListener("click", () => {
+  state.counterLap = 0; saveState();
+  document.getElementById("counterForgetBox")?.classList.add("hidden");
+  playSoftFeedback("stage"); renderCounter(); showToast("تم تصفير العدّاد");
+});
+document.getElementById("counterForget")?.addEventListener("click", () => {
+  const box = document.getElementById("counterForgetBox");
+  if (!box) return;
+  const lap = state.counterLap || 0;
+  const low = Math.max(0, lap - 1);
+  playSoftFeedback("tap");
+  box.innerHTML = `<strong>؟ القاعدة الشرعية عند الشك:</strong> ابنِ على اليقين وهو العدد الأقل. إن ترددت مثلًا بين <strong>${lap}</strong> و<strong>${low}</strong>، فخذ بالأقل (<strong>${low}</strong>) وأكمل.<div style="margin-top:8px;"><button type="button" class="small-btn gold" id="applyLessLap">اعتماد ${low} وإكمال الأشواط</button></div>`;
+  box.classList.remove("hidden");
+  document.getElementById("applyLessLap")?.addEventListener("click", () => {
+    state.counterLap = low; saveState(); playSoftFeedback("tap"); renderCounter(); box.classList.add("hidden");
+    showToast(`تم الضبط على اليقين: ${low}`);
+  });
+});
+
+/* --- Fidyah & Prohibitions Calculator --- */
+const FIDYAH_DATA = [
+  { id: "head", label: "تغطية الرأس (للرجل)", cat: "tarafuh" },
+  { id: "sewn", label: "لبس المخيط (للرجل)", cat: "tarafuh" },
+  { id: "hair", label: "حلق الشعر أو قص الأظافر", cat: "aza" },
+  { id: "perfume", label: "استعمال الطيب", cat: "tarafuh" },
+  { id: "niqab", label: "النقاب أو القفازين (للمرأة)", cat: "tarafuh" },
+  { id: "hunting", label: "قتل صيد البر", cat: "hunting" },
+  { id: "contract", label: "خطبة أو عقد نكاح", cat: "contract" },
+  { id: "jima1", label: "الجماع قبل التحلل الأول", cat: "jima1" },
+  { id: "jima2", label: "الجماع بعد التحلل الأول", cat: "jima2" }
+];
+let selFidyahId = "head";
+let selFidyahCond = "forget";
+
+function computeFidyah(item, cond) {
+  if (item.cat === "contract") {
+    return {
+      do: "عقد النكاح أو الخطبة حال الإحرام غير صحيح ولا ينعقد، وليس فيه فدية مالية؛ وعليك التوبة وإعادة العقد بعد التحلل.",
+      ev: "أجمع العلماء على منع المُحرِم من النكاح أو إنكاح غيره، والأصل فيه نهيه ﷺ عن ذلك (صحيح مسلم)."
+    };
+  }
+  if (item.cat === "hunting") {
+    return {
+      do: "في حال العمد: جزاء المِثل من النَّعَم يُذبح ويوزّع على فقراء الحرم، أو إطعام مساكين بقيمته، أو صيام يوم عن كل مُدّ. وفي حال النسيان أو الجهل: يسقط الإثم وتجب الفدية عند الجمهور، وقيل يعذر بالجهل والنسيان.",
+      ev: "لقوله تعالى: ﴿يَا أَيُّهَا الَّذِينَ آمَنُوا لَا تَقْتُلُوا الصَّيْدَ وَأَنْتُمْ حُرُمٌ...﴾ [المائدة: 95]."
+    };
+  }
+  if (item.cat === "jima1") {
+    return {
+      do: "إن كان متعمدًا عالمًا قبل التحلل الأول: يفسد الحج (أو العمرة)، ويجب إتمام النسك الفاسد، ثم القضاء من العام القادم، مع بدنة (ناقة أو بقرة) تُوزّع على فقراء الحرم. وإن كان ناسيًا أو جاهلًا: يعذر ولا يفسد نسكه على القول الراجح.",
+      ev: "أُفتي به عن الصحابة في إفساد الحج بالجماع قبل التحلل الأول ووجوب البدنة والقضاء، وبعموم قوله تعالى: ﴿رَبَّنَا لَا تُؤَاخِذْنَا إِنْ نَسِينَا أَوْ أَخْطَأْنَا﴾."
+    };
+  }
+  if (item.cat === "jima2") {
+    return {
+      do: "الحج صحيح ولا يفسد لأن التحلل الأول قد حصل؛ ويلزم المتعمد فدية الأذى (شاة، أو إطعام 6 مساكين، أو صيام 3 أيام) مع التوبة.",
+      ev: "لأن معظم مناسك الحج قد تمّت بالتحلل الأول فيبقى حكم المحظورات المتبقية كمحظورات الترفّه."
+    };
+  }
+  if (cond === "forget") {
+    return {
+      do: "انزع المحظور أو أزله فور تذكرك أو علمك؛ ولا فدية ولا إثم عليك إن شاء الله.",
+      ev: "لقوله تعالى: ﴿وَلَيْسَ عَلَيْكُمْ جُنَاحٌ فِيمَا أَخْطَأْتُمْ بِهِ وَلَكِنْ مَا تَعَمَّدَتْ قُلُوبُكُمْ﴾ [الأحزاب: 5]، وهو اختيار الشيخ ابن عثيمين رحمه الله في محظورات الإحرام."
+    };
+  }
+  return {
+    do: "عليك فدية الأذى على التخيير: (1) صيام 3 أيام، أو (2) إطعام 6 مساكين لكل مسكين نصف صاع من طعام، أو (3) ذبح شاة وتوزيعها على فقراء الحرم." + (cond === "intent" ? " مع التوبة والاستغفار." : " ولا إثم عليك لوجود العذر."),
+    ev: "لقوله تعالى: ﴿فَمَنْ كَانَ مِنْكُمْ مَرِيضًا أَوْ بِهِ أَذًى مِنْ رَأْسِهِ فَفِدْيَةٌ مِنْ صِيَامٍ أَوْ صَدَقَةٍ أَوْ نُسُكٍ﴾ [البقرة: 196]."
+  };
+}
+
+function renderFidyah() {
+  const grid = document.getElementById("fidyahItems");
+  const res = document.getElementById("fidyahResult");
+  if (!grid || !res) return;
+  grid.innerHTML = FIDYAH_DATA.map(it =>
+    `<button type="button" class="fidyah-opt ${it.id === selFidyahId ? "active" : ""}" data-fid="${it.id}">${it.label}</button>`
+  ).join("");
+  grid.querySelectorAll("[data-fid]").forEach(b => b.addEventListener("click", () => {
+    selFidyahId = b.dataset.fid; playSoftFeedback("tap"); renderFidyah();
+  }));
+  document.querySelectorAll("[data-fcond]").forEach(b => b.classList.toggle("active", b.dataset.fcond === selFidyahCond));
+  const item = FIDYAH_DATA.find(x => x.id === selFidyahId) || FIDYAH_DATA[0];
+  const out = computeFidyah(item, selFidyahCond);
+  res.innerHTML = `
+    <div class="fidyah-res">
+      <strong style="display:block; color:var(--primary); margin-bottom:6px;">◈ الخلاصة العملية (ماذا أفعل؟)</strong>
+      <p style="margin:0 0 10px; line-height:1.85;">${out.do}</p>
+      <div class="warn-box" style="margin:0;"><strong>✦ التأصيل الفقهي:</strong> ${out.ev}</div>
+    </div>`;
+}
+document.querySelectorAll("[data-fcond]").forEach(b => b.addEventListener("click", () => {
+  selFidyahCond = b.dataset.fcond; playSoftFeedback("tap"); renderFidyah();
+}));
+
+/* --- Multi-Phrase Live Sync Captions (Karaoke-Style) + Chime on Transitions --- */
+const LIVE_CAPTIONS = {
+  tawaf: [
+    [
+      "نبدأ من <mark class='live-kw'>الميقات</mark>: اغتسل وتطيّب في بدنك قبل لبس الإحرام.",
+      "البس ثياب <mark class='live-kw'>الإحرام</mark> وانوِ النسك بقلبك.",
+      "قل: <mark class='live-kw'>«لبّيك اللهم عمرة»</mark> واستمر بالتلبية حتى المسجد الحرام."
+    ],
+    [
+      "عند دخول الحرم: <mark class='live-kw'>اقطع التلبية</mark> واضطبع للرجل فقط.",
+      "حاذِ <mark class='live-kw'>الحجر الأسود</mark> واجعل الكعبة المشرفة على يسارك.",
+      "استلمه أو أشر إليه بيدك اليمنى وقل: <mark class='live-kw'>«بسم الله والله أكبر»</mark>."
+    ],
+    [
+      "تحرّك <mark class='live-kw'>عكس عقارب الساعة</mark> حول البيت العتيق.",
+      "للرجل في الأشواط 1–3: أسرع قليلًا (<mark class='live-kw'>رَمَل</mark>) بلا إيذاء.",
+      "مُرّ من <mark class='live-kw'>خارج حجر إسماعيل</mark> لأن الحِجْر جزء من الكعبة، وادعُ بما شئت."
+    ],
+    [
+      "امسح <mark class='live-kw'>الركن اليماني</mark> بيدك إن تيسّر بلا تقبيل أو إشارة.",
+      "بين اليماني والحجر قل: <mark class='live-kw'>«ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار»</mark>.",
+      "اكتمل الشوط عند الحجر الأسود — بعد السابع صلِّ ركعتين خلف <mark class='live-kw'>مقام إبراهيم</mark>."
+    ]
+  ],
+  sai: [
+    [
+      "عند دنوك من <mark class='live-kw'>الصفا</mark> أول مرة اقرأ: ﴿إِنَّ الصَّفَا وَالْمَرْوَةَ مِنْ شَعَائِرِ اللَّهِ﴾.",
+      "ثم قل: <mark class='live-kw'>«نبدأ بما بدأ الله به»</mark> واصعد الصفا مستقبلًا القبلة.",
+      "كبّر <mark class='live-kw'>ثلاث مرات</mark> مع الذكر المأثور وارفع يديك بالدعاء بين كل مرة."
+    ],
+    [
+      "اتجه نحو <mark class='live-kw'>المروة</mark> بذكر الله والدعاء بما تيسّر.",
+      "بين <mark class='live-kw'>العلمين الأخضرين</mark>: هرولة للرجل فقط ومشي معتاد للنساء.",
+      "على <mark class='live-kw'>المروة</mark> قل نفس الذكر ثلاث مرات مع الدعاء — وبذلك يكتمل الشوط."
+    ]
+  ],
+  map: [
+    [
+      "اليوم 8 (<mark class='live-kw'>التروية</mark>): يحرم المتمتع من مكانه بقول <mark class='live-kw'>«لبيك حجًّا»</mark>.",
+      "التوجه إلى <mark class='live-kw'>منى</mark> قبل الزوال مع الإكثار من التلبية.",
+      "صلاة الظهر والعصر والمغرب والعشاء وفجر 9 <mark class='live-kw'>قصرًا بلا جمع</mark> والمبيت سنة."
+    ],
+    [
+      "اليوم 9 (<mark class='live-kw'>عرفة</mark>): الانطلاق بعد طلوع الشمس إلى مشعر عرفات.",
+      "تأكّد من الدخول داخل <mark class='live-kw'>حدود عرفة</mark> وتجنّب وادي عرنة.",
+      "صلاة الظهر والعصر <mark class='live-kw'>جمع تقديم وقصرًا</mark> ثم الدعاء حتى <mark class='live-kw'>غروب الشمس</mark>."
+    ],
+    [
+      "ليلة العاشر (<mark class='live-kw'>مزدلفة</mark>): الانصراف بعد الغروب بسكينة ووقار.",
+      "صلاة المغرب والعشاء <mark class='live-kw'>جمع تأخير</mark> دون نافلة بينهما.",
+      "المبيت واجب حتى الفجر، ثم الدعاء عند <mark class='live-kw'>المشعر الحرام</mark> والتقاط 7 حصيات."
+    ],
+    [
+      "اليوم 10 (<mark class='live-kw'>النحر</mark>): رمي <mark class='live-kw'>جمرة العقبة الكبرى</mark> بـ7 حصيات وقطع التلبية.",
+      "ذبح <mark class='live-kw'>الهدي</mark> للمتمتع والقارن، ثم الحلق أو التقصير (<mark class='live-kw'>التحلل الأول</mark>).",
+      "النزول إلى مكة لـ<mark class='live-kw'>طواف الإفاضة</mark> والسعي للحج (<mark class='live-kw'>التحلل الأكبر</mark>)."
+    ],
+    [
+      "أيام التشريق (<mark class='live-kw'>11–13</mark>): المبيت بمنى واجب ليلتي 11 و12.",
+      "بعد <mark class='live-kw'>زوال الشمس</mark>: رمي الصغرى (7) ثم الدعاء، والوسطى (7) ثم الدعاء.",
+      "رمي <mark class='live-kw'>الكبرى</mark> (7) دون وقوف للدعاء — والتأخر لليوم 13 أفضل."
+    ],
+    [
+      "ختام الحج (<mark class='live-kw'>طواف الوداع</mark>): آخر عهد الحاج بالبيت قبل السفر.",
+      "7 أشواط <mark class='live-kw'>بلا اضطباع ولا رمل ولا سعي</mark>، ثم المغادرة مباشرة.",
+      "تُعفى <mark class='live-kw'>الحائض والنفساء</mark> من طواف الوداع ولا شيء عليهما."
+    ]
+  ]
+};
+
+let _lastCaptionKey = "";
+function updateLiveCaption(mode, idx, t01) {
+  const txt = document.getElementById("simLiveText");
+  const lbl = document.getElementById("simLiveLabel");
+  const dot = document.getElementById("simLiveDot");
+  if (!txt) return;
+  const playing = !!syncActive && syncMode === mode;
+  if (dot) dot.classList.toggle("playing", playing);
+  if (lbl) {
+    if (mode === "tawaf" && state.tawafPractice7) lbl.textContent = `ما يُقال الآن • الشوط ${tawafPracticeLap} من 7`;
+    else if (mode === "map") lbl.textContent = `ما يُقال الآن • اليوم ${idx === 2 ? "ليلة 10" : (MAP_DAYS[idx]?.label || "")}`;
+    else lbl.textContent = "ما يُقال الآن";
+  }
+  const phrases = (LIVE_CAPTIONS[mode] && LIVE_CAPTIONS[mode][idx]) || null;
+  if (!phrases) return;
+  const pIdx = Math.min(phrases.length - 1, Math.floor(Math.max(0, t01) * phrases.length));
+  const key = `${mode}_${idx}_${pIdx}`;
+  if (key !== _lastCaptionKey) {
+    _lastCaptionKey = key;
+    txt.innerHTML = phrases[pIdx];
+    if (playing && pIdx === 0) playSoftFeedback("stage");
+  }
+}
+
+function syncSimSpeedPills() {
+  document.querySelectorAll("[data-simrate]").forEach(b => {
+    b.classList.toggle("active", Math.abs(Number(b.dataset.simrate) - (state.audioRate || 1)) < 0.01);
+  });
+}
+document.querySelectorAll("[data-simrate]").forEach(b => b.addEventListener("click", () => {
+  state.audioRate = Number(b.dataset.simrate);
+  MASTER_AUDIO.playbackRate = state.audioRate;
+  saveState(); syncSimSpeedPills(); playSoftFeedback("tap");
+  showToast("سرعة الصوت: " + state.audioRate + "×");
+}));
+
+// Also play gentle chime when clicking any landmark pin or day pill inside sim
+document.getElementById("simContent")?.addEventListener("click", (e) => {
+  if (e.target.closest("[data-tpin], [data-site-click], [data-mday], [data-tphase], [data-sphase]")) {
+    playSoftFeedback("tap");
+  }
+});
+
+// Hook startTawafPlaylist end-of-circuit for 7-lap practice mode!
+const _v161OrigStartTawaf = typeof startTawafPlaylist === "function" ? startTawafPlaylist : null;
+if (_v161OrigStartTawaf) {
+  startTawafPlaylist = function(fromIdx) {
+    _v161OrigStartTawaf(fromIdx);
+    const wrapEndCheck = () => {
+      if (syncMode !== "tawaf") return;
+      const origEnded = MASTER_AUDIO.onended;
+      if (origEnded && !origEnded._v161Wrapped) {
+        const w = function() {
+          if (state.tawafPractice7 && syncPhaseIdx === TAWAF_SYNC_PHASES.length - 1 && tawafPracticeLap < 7) {
+            tawafPracticeLap += 1;
+            syncTawafModeUI();
+            playSoftFeedback("stage");
+            showToast(`انتهينا من الشوط ${tawafPracticeLap - 1} — بدء الشوط ${tawafPracticeLap} / 7`);
+            startTawafPlaylist(1); // Next lap begins directly from Black Stone!
+            return;
+          }
+          if (state.tawafPractice7 && syncPhaseIdx === TAWAF_SYNC_PHASES.length - 1 && tawafPracticeLap >= 7) {
+            playSoftFeedback("complete");
+            tawafPracticeLap = 1;
+            syncTawafModeUI();
+          }
+          return origEnded.apply(this, arguments);
+        };
+        w._v161Wrapped = true;
+        MASTER_AUDIO.onended = w;
+      }
+    };
+    setTimeout(wrapEndCheck, 40);
+  };
+}
+
+// Fast 150ms live caption sync loop
+setInterval(() => {
+  if (syncActive && syncMode && MASTER_AUDIO.duration > 0) {
+    const t01 = Math.min(1, MASTER_AUDIO.currentTime / MASTER_AUDIO.duration);
+    const idx = syncMode === "tawaf" ? syncPhaseIdx : (syncMode === "sai" ? saiPhaseIdx : mapDayIdx);
+    updateLiveCaption(syncMode, idx, t01);
+  }
+}, 150);
+
+// IMMEDIATE initial render of ALL v1.6.1 views & controls!
+renderProfileUI();
+renderCounter();
+renderFidyah();
+syncSimSpeedPills();
+syncFeedbackPills();
+syncTawafModeUI();
 
 
-(function initSplash() {
-  const sp = document.getElementById("appSplash");
-  if (!sp) return;
-  const dismiss = () => sp.classList.add("fade-out");
-  sp.addEventListener("click", dismiss);
-  setTimeout(dismiss, 1600);
+/* Guaranteed Splash Screen Auto-Dismiss */
+(function() {
+  function hideSplash() {
+    var s = document.getElementById("appSplash");
+    if (!s) return;
+    s.classList.add("fade-out");
+    setTimeout(function() { s.style.display = "none"; }, 450);
+  }
+  var sp = document.getElementById("appSplash");
+  if (sp) sp.addEventListener("click", hideSplash);
+  setTimeout(hideSplash, 850);
+  window.addEventListener("load", function() { setTimeout(hideSplash, 450); });
 })();
+
+
+/* ================= v1.6.0 PHASE 2: FIELD MODE, CHECKLIST, SENIOR MODE, SHARE CARD ================= */
+function applySeniorMode() {
+  const on = !!state.seniorMode;
+  document.documentElement.setAttribute("data-senior", on ? "on" : "off");
+  const btn = document.getElementById("btnSeniorToggle");
+  if (btn) {
+    btn.classList.toggle("active", on);
+    btn.textContent = on ? "✓ وضع كبار السن مفعّل" : "وضع كبار السن (خط كبير وتباين عالٍ)";
+  }
+}
+document.getElementById("btnSeniorToggle")?.addEventListener("click", () => {
+  state.seniorMode = !state.seniorMode;
+  saveState(); applySeniorMode();
+  showToast(state.seniorMode ? "تم تفعيل وضع كبار السن ✓" : "تم العودة للحجم المعتاد");
+});
+
+const FIELD_SPOTS = [
+  {
+    id: "miqat", label: "الميقات", audio: "sim_miqat", sim: "tawaf",
+    doM: "اغتسل وتطيّب في بدنك، البس الإزار والرداء، وانوِ النسك بقلبك وقل التلبية.",
+    doF: "اغتسلي وتجنّبي الطيب، والبسِي ما شئتِ من الثياب الساترة بلا نقاب ولا قفازين، وانوي النسك ولبّي سرًا.",
+    avoid: "تجاوز الميقات دون إحرام لمن أراد الحج أو العمرة.",
+    dhikr: "لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ."
+  },
+  {
+    id: "tawaf", label: "الطواف", audio: "sim_tawaf_start", sim: "tawaf",
+    doM: "اجعل الكعبة على يسارك، ابدأ من الحجر الأسود، اضطبع وارمل في الأشواط 1–3، وطف 7 أشواط خارج الحجر.",
+    doF: "اجعلي الكعبة على يسارك، ابدئي من الحجر الأسود، وامشي بسكينة بلا اضطباع ولا رمل، 7 أشواط خارج الحجر.",
+    avoid: "الدخول داخل حجر إسماعيل، أو مزاحمة الناس لتقبيل الحجر الأسود، أو تخصيص دعاء لكل شوط.",
+    dhikr: "عند الحجر: بسم الله والله أكبر • بين الركن اليماني والحجر: ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار."
+  },
+  {
+    id: "sai", label: "السعي", audio: "sim_sai_safa", sim: "sai",
+    doM: "ابدأ بالصفا، استقبل القبلة وكبّر وادعُ 3 مرات، وهرول بين العلمين الأخضرين في كل شوط حتى السابع بالمروة.",
+    doF: "ابدئي بالصفا واستقبلي القبلة للذكر والدعاء، وامشي بسكينة بين العلمين الأخضرين بلا هرولة، 7 أشواط تنتهي بالمروة.",
+    avoid: "البدء بالمروة بدل الصفا، أو احتساب الذهاب والإياب شوطًا واحدًا (الصواب: الذهاب شوط والرجوع شوط).",
+    dhikr: "إِنَّ الصَّفَا وَالْمَرْوَةَ مِنْ شَعَائِرِ اللَّهِ... نَبْدَأُ بِمَا بَدَأَ اللَّهُ بِهِ."
+  },
+  {
+    id: "mina", label: "منى (يوم 8)", audio: "hajj_d8", sim: "map",
+    doM: "أحرم بالحج ضحىً إن كنت متمتعًا، توجّه إلى منى، صلّ كل صلاة في وقتها قصرًا بلا جمع، وبت ليلة 9 (سنة).",
+    doF: "أحرمي بالحج ضحىً إن كنتِ متمتعةً، توجّهي إلى منى، وصلّي كل صلاة في وقتها قصرًا بلا جمع.",
+    avoid: "الجمع بين الصلوات في منى (السنة القصر للرباعية بلا جمع).",
+    dhikr: "الإكثار من التلبية والذكر والاستغفار."
+  },
+  {
+    id: "arafat", label: "عرفة (يوم 9)", audio: "hajj_d9", sim: "map",
+    doM: "تأكد من الدخول داخل حدود عرفة، صلّ الظهر والعصر جمع تقديم وقصرًا، وتفرّغ للدعاء حتى الغروب.",
+    doF: "تأكدي من الدخول داخل حدود عرفة، وصلّي الظهر والعصر جمع تقديم وقصرًا، وتفرّغي للدعاء حتى الغروب.",
+    avoid: "الوقوف في وادي عرنة أو مغادرة عرفة قبل غروب الشمس.",
+    dhikr: "لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير."
+  },
+  {
+    id: "muzdalifah", label: "مزدلفة", audio: "hajj_d9n", sim: "map",
+    doM: "صلّ المغرب 3 والعشاء 2 جمع تأخير، بت حتى الفجر (واجب)، ادعُ عند المشعر الحرام، والتقط 7 حصيات.",
+    doF: "صلّي المغرب 3 والعشاء 2 جمع تأخير، ويجوز للنساء والضعفاء الانصراف بعد منتصف الليل.",
+    avoid: "الانصراف قبل منتصف الليل بلا عذر، أو غسل الحصيات اعتقادًا لمشروعيته.",
+    dhikr: "الدعاء والتكبير والتحميد والتهليل عند المشعر الحرام بعد الفجر."
+  },
+  {
+    id: "jamarat", label: "الجمرات", audio: "hajj_d10", sim: "map",
+    doM: "يوم 10: ارمِ الكبرى بـ7 حصيات واقطع التلبية. أيام 11–13: ارمِ بعد الزوال (الصغرى، الوسطى، الكبرى).",
+    doF: "يوم 10: ارمي الكبرى بـ7 حصيات واقطعي التلبية. أيام 11–13: بعد الزوال، ولكِ التوكيل عند العجز أو الزحام الشديد.",
+    avoid: "الرمي قبل الزوال أيام التشريق، أو قذف الجدار بحصيات كبيرة أو أحذية.",
+    dhikr: "الله أكبر (مع كل حصاة تُرمى داخل الحوض)."
+  },
+  {
+    id: "wada", label: "طواف الوداع", audio: "hajj_d14", sim: "map",
+    doM: "اجعله آخر عهدك بالبيت قبل السفر مباشرة: 7 أشواط بلا رمل ولا اضطباع ولا سعي بعده.",
+    doF: "آخر عهدك بالبيت قبل السفر مباشرة: 7 أشواط. وتُعفى الحائض والنفساء منه وتسافر بلا شيء عليها.",
+    avoid: "الإقامة الطويلة في مكة بعد طواف الوداع دون حاجة السفر.",
+    dhikr: "الذكر والدعاء بما تيسر من خيري الدنيا والآخرة."
+  }
+];
+let activeFieldId = "tawaf";
+
+function renderField() {
+  const pills = document.getElementById("fieldPills");
+  const card = document.getElementById("fieldCard");
+  if (!pills || !card) return;
+  pills.innerHTML = FIELD_SPOTS.map(s =>
+    `<button type="button" class="field-pill ${s.id === activeFieldId ? "active" : ""}" data-fspot="${s.id}">${s.label}</button>`
+  ).join("");
+  pills.querySelectorAll("[data-fspot]").forEach(b => b.addEventListener("click", () => {
+    activeFieldId = b.dataset.fspot; renderField();
+  }));
+  const sp = FIELD_SPOTS.find(x => x.id === activeFieldId) || FIELD_SPOTS[0];
+  const isMale = (state.gender || "male") === "male";
+  card.innerHTML = `
+    <div class="field-hero">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <h3 style="margin:0; color:var(--primary); font-size:1.2rem;">⌖ الآن: ${sp.label}</h3>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="small-btn gold" id="fldListen">▶ استماع</button>
+          <button type="button" class="small-btn" id="fldSim">▣ محاكاة</button>
+          ${sp.id === "tawaf" || sp.id === "sai" ? `<button type="button" class="small-btn" id="fldCounter">◎ فتح العدّاد</button>` : ""}
+        </div>
+      </div>
+      <div class="field-block field-do"><strong>✓ ماذا أفعل؟ (${isMale ? "رجل" : "امرأة"})</strong><br>${isMale ? sp.doM : sp.doF}</div>
+      <div class="field-block field-avoid"><strong>✕ أبرز خطأ أتجنّبه:</strong><br>${sp.avoid}</div>
+      <div class="field-block field-dhikr"><strong>✦ الذكر الثابت:</strong><br>${sp.dhikr}</div>
+    </div>`;
+  document.getElementById("fldListen")?.addEventListener("click", (e) => playManasikAudio(sp.audio, e.currentTarget));
+  document.getElementById("fldSim")?.addEventListener("click", () => { simTab = sp.sim; navTo("viewSim"); });
+  document.getElementById("fldCounter")?.addEventListener("click", () => {
+    state.counterMode = sp.id; saveState(); navTo("viewCounter");
+  });
+}
+
+const CHECKLIST_GROUPS = [
+  {
+    id: "prep", title: "قبل السفر والإحرام",
+    items: [
+      "تجديد النية وإخلاص العمل لله وحده",
+      "التوبة وردّ المظالم وكتابة الوصية",
+      "تعلّم صفة المناسك حسب النسك المختار",
+      "معرفة الميقات الذي ستمرّ به",
+      "التأكد من حفظ رقم الحملة والمشرف"
+    ]
+  },
+  {
+    id: "bag", title: "الحقيبة والوثائق",
+    items: [
+      "جواز السفر وتصريح الحج أو العمرة",
+      "طقمَا إحرام للرجال (إزار ورداء) أو ثياب ساترة فضفاضة للنساء",
+      "مظلة شمسية ونظارة وحذاء مريح للمشي الطويل",
+      "أدوات عناية غير معطّرة (صابون/كريم بلا طيب)",
+      "الأدوية الشخصية وكمية كافية من الماء والتمور",
+      "شاحن متنقّل وكيس خفيف لحفظ الحذاء داخل الحرم"
+    ]
+  },
+  {
+    id: "days", title: "مهام أيام الحج (8–13)",
+    items: [
+      "اليوم 8: الإحرام بالحج (للمتمتع) والتوجه إلى منى",
+      "اليوم 9: الدخول داخل حدود عرفة والبقاء حتى الغروب",
+      "ليلة 10: المبيت بمزدلفة وجمع المغرب والعشاء تأخيرًا",
+      "اليوم 10: رمي العقبة + الهدي + الحلق/التقصير + طواف الإفاضة",
+      "أيام 11–13: المبيت بمنى ورمي الجمرات الثلاث بعد الزوال",
+      "طواف الوداع قبل السفر مباشرة (يسقط عن الحائض والنفساء)"
+    ]
+  }
+];
+let activeChkTab = "prep";
+
+function renderChecklist() {
+  const tabs = document.getElementById("chkTabs");
+  const list = document.getElementById("chkList");
+  const progL = document.getElementById("chkProgLabel");
+  const progF = document.getElementById("chkProgFill");
+  if (!tabs || !list) return;
+  if (!state.checklistDone || typeof state.checklistDone !== "object") state.checklistDone = {};
+
+  let total = 0, done = 0;
+  CHECKLIST_GROUPS.forEach(g => g.items.forEach((_, idx) => {
+    total++;
+    if (state.checklistDone[`${g.id}_${idx}`]) done++;
+  }));
+  const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+  if (progL) progL.textContent = `${done} / ${total} (${pct}%)`;
+  if (progF) progF.style.width = `${pct}%`;
+
+  tabs.innerHTML = CHECKLIST_GROUPS.map(g =>
+    `<button type="button" class="phase-pill ${g.id === activeChkTab ? "active" : ""}" data-chktab="${g.id}">${g.title}</button>`
+  ).join("");
+  tabs.querySelectorAll("[data-chktab]").forEach(b => b.addEventListener("click", () => {
+    activeChkTab = b.dataset.chktab; renderChecklist();
+  }));
+
+  const grp = CHECKLIST_GROUPS.find(x => x.id === activeChkTab) || CHECKLIST_GROUPS[0];
+  list.innerHTML = grp.items.map((txt, idx) => {
+    const k = `${grp.id}_${idx}`;
+    const chk = !!state.checklistDone[k];
+    return `<label class="chk-row ${chk ? "checked" : ""}"><input type="checkbox" data-chkkey="${k}" ${chk ? "checked" : ""} /><span>${txt}</span></label>`;
+  }).join("");
+  list.querySelectorAll("[data-chkkey]").forEach(inp => inp.addEventListener("change", () => {
+    state.checklistDone[inp.dataset.chkkey] = inp.checked;
+    saveState(); renderChecklist();
+  }));
+}
+document.getElementById("btnChecklistReset")?.addEventListener("click", () => {
+  state.checklistDone = {}; saveState(); renderChecklist(); showToast("تم تصفير قائمة الاستعداد");
+});
+
+/* --- Share Card Generator (1080x1080 PNG on Canvas) --- */
+let lastShareBlob = null;
+function wrapCanvasText(ctx, text, maxW) {
+  const paras = String(text || "").split("\n");
+  const out = [];
+  paras.forEach(p => {
+    const words = p.trim().split(/\s+/);
+    let line = "";
+    words.forEach(w => {
+      const test = line ? (line + " " + w) : w;
+      if (ctx.measureText(test).width > maxW && line) { out.push(line); line = w; }
+      else line = test;
+    });
+    if (line) out.push(line);
+  });
+  return out;
+}
+
+function openShareCard(title, bodyText, sourceText, kind) {
+  const modal = document.getElementById("shareCardModal");
+  const img = document.getElementById("shareCardPreviewImg");
+  if (!modal || !img) return;
+  const c = document.createElement("canvas");
+  c.width = 1080; c.height = 1080;
+  const ctx = c.getContext("2d");
+
+  // Background gradient
+  const grad = ctx.createLinearGradient(0, 0, 1080, 1080);
+  grad.addColorStop(0, "#0b3b2d");
+  grad.addColorStop(1, "#135a44");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 1080, 1080);
+
+  // Outer & inner golden frames
+  ctx.strokeStyle = "#d4a017";
+  ctx.lineWidth = 10;
+  ctx.strokeRect(36, 36, 1008, 1008);
+  ctx.lineWidth = 3;
+  ctx.strokeRect(56, 56, 968, 968);
+
+  // Header
+  ctx.direction = "rtl";
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#e7c35d";
+  ctx.font = "bold 46px sans-serif";
+  ctx.fillText("◈ خُذُوا عَنِّي مَنَاسِكَكُمْ ◈", 540, 138);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 36px sans-serif";
+  ctx.fillText(kind === "mistake" ? "مقارنة تصحيحية" : title, 540, 212);
+
+  // Divider
+  ctx.strokeStyle = "rgba(212,160,23,0.65)";
+  ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(220, 248); ctx.lineTo(860, 248); ctx.stroke();
+
+  // Body card
+  ctx.fillStyle = "rgba(255,255,255,0.08)";
+  ctx.fillRect(92, 290, 896, 480);
+
+  ctx.fillStyle = "#fffdf6";
+  ctx.font = "bold 40px sans-serif";
+  const lines = wrapCanvasText(ctx, bodyText, 810).slice(0, 7);
+  const startY = 530 - (lines.length - 1) * 32;
+  lines.forEach((ln, i) => ctx.fillText(ln, 540, startY + i * 64));
+
+  // Source line
+  ctx.fillStyle = "#e7c35d";
+  ctx.font = "26px sans-serif";
+  const srcLines = wrapCanvasText(ctx, sourceText, 860).slice(0, 2);
+  srcLines.forEach((ln, i) => ctx.fillText(ln, 540, 838 + i * 38));
+
+  // Footer
+  ctx.fillStyle = "rgba(255,255,255,0.88)";
+  ctx.font = "24px sans-serif";
+  ctx.fillText("موسوعة الحج والعمرة التفاعلية (دون إنترنت)", 540, 944);
+  ctx.fillStyle = "#e7c35d";
+  ctx.font = "bold 24px sans-serif";
+  ctx.fillText("إعداد: أبو مالك هاشم بلقصير الحضرمي • 777759521", 540, 988);
+
+  const dataUrl = c.toDataURL("image/png");
+  img.src = dataUrl;
+  lastShareBlob = null;
+  if (c.toBlob) c.toBlob(b => { lastShareBlob = b; }, "image/png");
+  modal.dataset.title = String(title || "خُذُوا عَنِّي مَنَاسِكَكُمْ");
+  modal.dataset.body = String(bodyText || "");
+  modal.classList.remove("hidden");
+  modal.style.display = "flex";
+}
+
+function dataUrlToBlob(dataUrl) {
+  try {
+    const parts = dataUrl.split(",");
+    const mime = (parts[0].match(/:(.*?);/) || [])[1] || "image/png";
+    const bin = atob(parts[1]);
+    const arr = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return new Blob([arr], { type: mime });
+  } catch(e) { return null; }
+}
+
+function getShareCardTextFallback() {
+  const modal = document.getElementById("shareCardModal");
+  const title = modal?.dataset?.title || "خُذُوا عَنِّي مَنَاسِكَكُمْ";
+  const body = modal?.dataset?.body || "موسوعة الحج والعمرة التفاعلية على هدي النبي ﷺ (دون إنترنت)";
+  return `${title}\n${body}\n\n— تطبيق خُذُوا عَنِّي مَنَاسِكَكُمْ`;
+}
+
+function downloadCurrentShareCard() {
+  const img = document.getElementById("shareCardPreviewImg");
+  if (!img || !img.src) { showToast("لم تُجهَّز البطاقة بعد"); return; }
+  const blob = lastShareBlob || dataUrlToBlob(img.src);
+  if (blob) {
+    try {
+      const objUrl = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = objUrl;
+      a.download = "khudhu-anni-card.png";
+      a.rel = "noopener";
+      a.style.display = "none";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => {
+        try { document.body.removeChild(a); URL.revokeObjectURL(objUrl); } catch(e) {}
+      }, 1500);
+      showToast("تم إرسال البطاقة للتحميل — أو اضغط مطوّلًا على الصورة لحفظها ✓");
+      return;
+    } catch(e) {}
+  }
+  try {
+    const a = document.createElement("a");
+    a.href = img.src;
+    a.download = "khudhu-anni-card.png";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    showToast("اضغط مطوّلًا على الصورة لحفظها على جهازك");
+  } catch(e) {
+    showToast("اضغط مطوّلًا على الصورة لحفظها على جهازك");
+  }
+}
+
+document.addEventListener("click", async (ev) => {
+  const closeBtn = ev.target.closest("#btnCloseShareCard");
+  if (closeBtn) {
+    { const _m = document.getElementById("shareCardModal"); if (_m) { _m.classList.add("hidden"); _m.style.display = "none"; } }
+    return;
+  }
+  const backdrop = ev.target.id === "shareCardModal";
+  if (backdrop) {
+    { const _m = document.getElementById("shareCardModal"); if (_m) { _m.classList.add("hidden"); _m.style.display = "none"; } }
+    return;
+  }
+  const dlBtn = ev.target.closest("#btnDownloadShareCard");
+  if (dlBtn) {
+    downloadCurrentShareCard();
+    return;
+  }
+  const shBtn = ev.target.closest("#btnNativeShareCard");
+  if (shBtn) {
+    const img = document.getElementById("shareCardPreviewImg");
+    const blob = lastShareBlob || (img && img.src ? dataUrlToBlob(img.src) : null);
+    // 1. Native image share (works in Chrome Android & installed PWA/APK)
+    try {
+      if (blob && navigator.share && navigator.canShare) {
+        const f = new File([blob], "khudhu-anni-card.png", { type: "image/png" });
+        if (navigator.canShare({ files: [f] })) {
+          await navigator.share({ files: [f], title: "خُذُوا عَنِّي مَنَاسِكَكُمْ" });
+          return;
+        }
+      }
+    } catch(e) { if (e && e.name === "AbortError") return; }
+    // 2. Text-only native share fallback
+    const txt = getShareCardTextFallback();
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: "خُذُوا عَنِّي مَنَاسِكَكُمْ", text: txt });
+        return;
+      }
+    } catch(e) { if (e && e.name === "AbortError") return; }
+    // 3. Clipboard + long-press fallback (works inside sandboxed previews/WebView)
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(txt);
+        showToast("تم نسخ نص البطاقة ✓ (اضغط مطوّلًا على الصورة لحفظها)");
+        return;
+      }
+    } catch(e) {}
+    downloadCurrentShareCard();
+  }
+});
+
+document.addEventListener("keydown", (ev) => {
+  if (ev.key === "Escape") {
+    { const _m = document.getElementById("shareCardModal"); if (_m) { _m.classList.add("hidden"); _m.style.display = "none"; } }
+  }
+});
+
+// Hook Field & Checklist into navTo (fixes blank Field Mode & Bag Checklist!)
+const _v161p2OrigNavTo = navTo;
+navTo = function(viewId) {
+  _v161p2OrigNavTo(viewId);
+  if (viewId === "viewField") renderField();
+  if (viewId === "viewChecklist") renderChecklist();
+};
+
+// Apply senior mode on startup
+applySeniorMode();
+
+
+/* ================= v1.6.1: ALL 6 CINEMATIC DOCUMENTARY SIMULATOR UPGRADES ================= */
+let cineAutoZoom = true;
+let cineCurrentVB = null;
+let cineTargetVB = null;
+let cineQuizActive = false;
+let cineQuizIdx = 0;
+let cineQuizAnswered = null;
+
+// Real-world distances & facts strip per phase/day
+const SIM_FACTS = {
+  tawaf: [
+    "⌖ المسافة من أقرب ميقات (التنعيم للعمرة داخل مكة) ≈ 7 كم • ومن ذي الحليفة (المدينة) ≈ 420 كم • نية الإحرام من الميقات واجب.",
+    "⌖ نقطة البداية: الحجر الأسود في الركن الجنوبي الشرقي للكعبة • اجعل الكعبة عن يسارك دائمًا.",
+    "⌖ محيط المطاف القريب ≈ 100–140 متر للشوط الواحد (× 7 أشواط ≈ 0.8–1 كم تقريبًا) • المرور خارج حجر إسماعيل واجب.",
+    "⌖ الركن اليماني → الحجر الأسود: «ربنا آتنا في الدنيا حسنة...» • بعد الشوط 7: ركعتان خلف المقام."
+  ],
+  sai: [
+    "⌖ جبل الصفا: بداية السعي • يُقرأ عند أول وصول: ﴿إِنَّ الصَّفَا وَالْمَرْوَةَ مِنْ شَعَائِرِ اللَّهِ﴾ ثم الذكر 3 مرات.",
+    "⌖ المسافة بين الصفا والمروة ≈ 450 متر تقريبًا (× 7 أشواط ≈ 3.15 كم) • العلمين الأخضرين للرجل فقط."
+  ],
+  map: [
+    "⌖ مكة ← منى ≈ 7 كم • وقت الخروج: ضحى اليوم الثامن (التروية) • الصلوات قصرًا بلا جمع.",
+    "⌖ منى ← عرفة ≈ 14 كم • وقت الوقوف: من زوال الشمس (والأفضل بعد طلوعها) حتى الغروب داخل حدود عرفة.",
+    "⌖ عرفة ← مزدلفة ≈ 9 كم • وقت الوصول: بعد الغروب بسكينة • جمع المغرب والعشاء تأخيرًا والمبيت واجب.",
+    "⌖ مزدلفة ← الجمرات (منى) ≈ 5 كم • رمي جمرة العقبة (7 حصيات) + الهدي + الحلق/التقصير + طواف الإفاضة.",
+    "⌖ أيام التشريق (11–13): المبيت بمنى واجب والرمي بعد زوال الشمس (الصغرى، الوسطى، الكبرى × 7 حصيات).",
+    "⌖ منى ← المسجد الحرام ≈ 7 كم • طواف الوداع آخر عهد الحاج بالبيت (يسقط عن الحائض والنفساء)."
+  ]
+};
+
+// Day/Night atmosphere configs for Hajj Sacred Sites Map
+const MAP_ATMO = [
+  { fill: "rgba(255,212,130,0.14)", label: "صباح اليوم 8 (التروية)", moon: 0 },
+  { fill: "rgba(255,232,165,0.10)", label: "نهار اليوم 9 (عرفة)", moon: 0 },
+  { fill: "rgba(18,32,74,0.46)", label: "ليلة العاشر (مزدلفة)", moon: 1 },
+  { fill: "rgba(255,188,120,0.16)", label: "فجر اليوم 10 (النحر)", moon: 0 },
+  { fill: "rgba(255,220,150,0.09)", label: "أيام التشريق (11–13)", moon: 0 },
+  { fill: "rgba(15,76,58,0.10)", label: "ختام الحج (طواف الوداع)", moon: 0 }
+];
+
+// Auto-Zoom camera viewBox targets
+const CINE_VB_DEFAULT = {
+  tawaf: [0, 0, 1152, 864],
+  sai: [0, 0, 1344, 756],
+  map: [0, 0, 1344, 756]
+};
+const CINE_VB_TAWAF = [
+  [360, 340, 792, 594], // Phase 0: Miqat approach
+  [330, 310, 520, 390], // Phase 1: Black Stone close-up
+  [200, 165, 620, 465], // Phase 2: Hijr Ismail curve
+  [230, 270, 620, 465]  // Phase 3: Yemeni corner -> Maqam Ibrahim
+];
+const CINE_VB_SAI = [
+  [0, 150, 760, 428],   // Phase 0: Safa close-up
+  [540, 145, 760, 428]  // Phase 1: Green lights -> Marwah
+];
+const CINE_VB_MAP = [
+  [120, 160, 720, 405], // Day 8: Makkah -> Mina
+  [640, 200, 704, 396], // Day 9: Arafat boundary
+  [490, 220, 720, 405], // Night 9: Muzdalifah
+  [240, 150, 680, 382], // Day 10: Jamarat & Mina
+  [260, 180, 580, 326], // Days 11-13: Mina & Jamarat
+  [0, 100, 760, 428]    // Day 14: Return to Makkah
+];
+
+// Tap-to-Explain audio map for every landmark
+const LANDMARK_AUDIO_MAP = {
+  hajar: "hajar",
+  hijr: "sim_tawaf_hijr",
+  maqam: "tawaf_note",
+  yamani: "sim_tawaf_end",
+  makkah: "sim_tawaf_start",
+  jamarat: "ramy",
+  mina: "hajj_d8",
+  muzdalifah: "hajj_d9n",
+  arafat: "arafah"
+};
+
+// Interactive Spot-the-Mistake visual quiz items
+const SPOT_QUIZZES = {
+  tawaf: [
+    {
+      cx: 545, cy: 365, q: "يظهر المؤشر داخل «حجر إسماعيل». هل يصح هذا الشوط من الطواف؟",
+      ok: false,
+      msg: "خطأ! حجر إسماعيل جزء من الكعبة المشرفة؛ ومن دخل داخله أثناء الطواف لا يُحسب له ذلك الشوط، ويجب الطواف من خارجه."
+    },
+    {
+      cx: 576, cy: 560, q: "المؤشر عند «الحجر الأسود» ويبدأ الطواف بجعل الكعبة على اليسار. هل هذه البداية صحيحة؟",
+      ok: true,
+      msg: "صحيح! يبدأ كل شوط من محاذاة الحجر الأسود (أو الإشارة إليه باليد اليمنى مع التكبير عند الزحام) وتكون الكعبة عن اليسار."
+    }
+  ],
+  sai: [
+    {
+      cx: 885, cy: 465, q: "تُسرِع المرأة بالهرولة بين العلمين الأخضرين في السعي. هل هذا صحيح؟",
+      ok: false,
+      msg: "خطأ! الهرولة بين العلمين الأخضرين سُنّة للرجال فقط، أمّا المرأة فتمشي بسكينة ووقار."
+    },
+    {
+      cx: 235, cy: 520, q: "يبدأ المعتمر الشوط الأول للسعي من «الصفا» وينهي السابع عند «المروة». هل هذا صحيح؟",
+      ok: true,
+      msg: "صحيح! «نبدأ بما بدأ الله به» من الصفا، والذهاب شوط والرجوع شوط، فينتهي السابع بالمروة."
+    }
+  ],
+  map: [
+    {
+      cx: 965, cy: 470, q: "يقف حاج يوم التاسع خارج حدود عرفات (في وادي عرنة). هل يصح وقوفه؟",
+      ok: false,
+      msg: "خطأ! يجب التأكد من الدخول داخل حدود مشعر عرفات؛ لقول النبي ﷺ: «عرفة كلها موقف، وارفعوا عن بطن عرنة»."
+    },
+    {
+      cx: 778, cy: 455, q: "يبقى الحاج في مزدلفة ليلة العاشر ويجمع المغرب والعشاء تأخيرًا. هل فعله صحيح؟",
+      ok: true,
+      msg: "صحيح! المبيت بمزدلفة حتى الفجر واجب (ويرخص للضعفاء والنساء بالانصراف بعد منتصف الليل)، ويُجمع المغرب والعشاء تأخيرًا."
+    }
+  ]
+};
+
+function getCurrentSimSvg() {
+  const wrap = document.querySelector("#simContent .real-sim-wrap svg");
+  return wrap || null;
+}
+
+function setCineTargetVB(vb) {
+  if (!vb) return;
+  cineTargetVB = vb.slice();
+  if (!cineCurrentVB) cineCurrentVB = vb.slice();
+}
+
+function stepCineCamera() {
+  const svg = getCurrentSimSvg();
+  if (svg && cineCurrentVB && cineTargetVB) {
+    let moved = false;
+    for (let i = 0; i < 4; i++) {
+      const diff = cineTargetVB[i] - cineCurrentVB[i];
+      if (Math.abs(diff) > 0.6) {
+        cineCurrentVB[i] += diff * 0.14;
+        moved = true;
+      } else {
+        cineCurrentVB[i] = cineTargetVB[i];
+      }
+    }
+    if (moved) {
+      svg.setAttribute("viewBox", cineCurrentVB.map(v => v.toFixed(1)).join(" "));
+    }
+  }
+}
+
+function ensureCineOverlays() {
+  const svg = getCurrentSimSvg();
+  const simBox = document.getElementById("simContent");
+  if (!svg || !simBox) return;
+
+  // Reset camera reference when switching tabs
+  if (!svg.dataset.cineReady) {
+    svg.dataset.cineReady = "1";
+    const def = CINE_VB_DEFAULT[simTab] || [0, 0, 1152, 864];
+    cineCurrentVB = def.slice();
+    cineTargetVB = def.slice();
+  }
+
+  // Inject glowing trail + pulse ring + atmosphere (for map) + quiz error marker
+  const ns = "http://www.w3.org/2000/svg";
+  if (simTab === "map" && !svg.querySelector("#mapAtmoRect")) {
+    const imgEl = svg.querySelector("image");
+    const rect = document.createElementNS(ns, "rect");
+    rect.setAttribute("id", "mapAtmoRect");
+    rect.setAttribute("x", "0"); rect.setAttribute("y", "0");
+    rect.setAttribute("width", "1344"); rect.setAttribute("height", "756");
+    rect.setAttribute("fill", MAP_ATMO[mapDayIdx]?.fill || "transparent");
+    rect.setAttribute("pointer-events", "none");
+    rect.style.transition = "fill 0.8s ease";
+    if (imgEl && imgEl.nextSibling) svg.insertBefore(rect, imgEl.nextSibling);
+    else svg.appendChild(rect);
+
+    const moon = document.createElementNS(ns, "g");
+    moon.setAttribute("id", "mapMoon");
+    moon.setAttribute("opacity", MAP_ATMO[mapDayIdx]?.moon ? "1" : "0");
+    moon.setAttribute("pointer-events", "none");
+    moon.style.transition = "opacity 0.8s ease";
+    moon.innerHTML = `<circle cx="1235" cy="92" r="34" fill="#ffe9a6" /><circle cx="1219" cy="84" r="30" fill="#18244a" />`;
+    svg.appendChild(moon);
+  }
+
+  if (!svg.querySelector("#cineTrail")) {
+    const trail = document.createElementNS(ns, "path");
+    trail.setAttribute("id", "cineTrail");
+    trail.setAttribute("fill", "none");
+    trail.setAttribute("stroke", "#ffd97d");
+    trail.setAttribute("stroke-width", "9");
+    trail.setAttribute("opacity", "0.9");
+    trail.setAttribute("class", "cine-trail-glow");
+    svg.appendChild(trail);
+  }
+  if (!svg.querySelector("#cinePulse")) {
+    const pulse = document.createElementNS(ns, "circle");
+    pulse.setAttribute("id", "cinePulse");
+    pulse.setAttribute("cx", "0"); pulse.setAttribute("cy", "0");
+    pulse.setAttribute("r", "26");
+    pulse.setAttribute("fill", "none");
+    pulse.setAttribute("stroke", "#ffd97d");
+    pulse.setAttribute("stroke-width", "5");
+    pulse.setAttribute("class", "cine-pulse-ring");
+    svg.appendChild(pulse);
+  }
+  if (!svg.querySelector("#spotErrMarker")) {
+    const mk = document.createElementNS(ns, "g");
+    mk.setAttribute("id", "spotErrMarker");
+    mk.setAttribute("opacity", "0");
+    mk.setAttribute("pointer-events", "none");
+    mk.innerHTML = `<circle id="spotErrC" cx="0" cy="0" r="30" fill="rgba(192,57,43,0.32)" stroke="#ff6b6b" stroke-width="6" /><text id="spotErrT" x="0" y="9" text-anchor="middle" font-size="30" font-weight="900" fill="#fff">؟</text>`;
+    svg.appendChild(mk);
+  }
+
+  // Inject cinematic toolbar (Auto-Zoom toggle + Spot-the-Mistake Challenge button)
+  if (!document.getElementById("cineBar")) {
+    const bar = document.createElement("div");
+    bar.id = "cineBar";
+    bar.className = "sim-cine-bar";
+    bar.innerHTML = `
+      <button type="button" class="chip-btn ${cineAutoZoom ? "active" : ""}" id="btnCineZoom">◉ تقريب سينمائي تلقائي</button>
+      <button type="button" class="chip-btn ${cineQuizActive ? "active" : ""}" id="btnCineQuiz">؟ تحدّي الأخطاء على الخريطة</button>
+    `;
+    const wrap = simBox.querySelector(".real-sim-wrap");
+    if (wrap && wrap.parentNode) wrap.parentNode.insertBefore(bar, wrap);
+    document.getElementById("btnCineZoom")?.addEventListener("click", () => {
+      cineAutoZoom = !cineAutoZoom;
+      document.getElementById("btnCineZoom")?.classList.toggle("active", cineAutoZoom);
+      if (!cineAutoZoom) setCineTargetVB(CINE_VB_DEFAULT[simTab]);
+      showToast(cineAutoZoom ? "تم تفعيل التقريب السينمائي ✓" : "تم تثبيت عرض الخريطة");
+    });
+    document.getElementById("btnCineQuiz")?.addEventListener("click", () => {
+      cineQuizActive = !cineQuizActive;
+      cineQuizIdx = 0; cineQuizAnswered = null;
+      document.getElementById("btnCineQuiz")?.classList.toggle("active", cineQuizActive);
+      if (cineQuizActive && typeof stopSyncedEngine === "function") stopSyncedEngine();
+      renderSpotQuizBox();
+    });
+  }
+
+  // Inject real-world facts & distances strip
+  if (!document.getElementById("simFactStrip")) {
+    const strip = document.createElement("div");
+    strip.id = "simFactStrip";
+    strip.className = "sim-fact-strip";
+    const sBar = simBox.querySelector(".sync-bar");
+    if (sBar && sBar.parentNode) sBar.parentNode.insertBefore(strip, sBar.nextSibling);
+    else simBox.appendChild(strip);
+  }
+  updateSimFactStrip();
+
+  // Inject Spot Quiz container
+  if (!document.getElementById("spotQuizWrap")) {
+    const qw = document.createElement("div");
+    qw.id = "spotQuizWrap";
+    const strip = document.getElementById("simFactStrip");
+    if (strip && strip.parentNode) strip.parentNode.insertBefore(qw, strip.nextSibling);
+    else simBox.appendChild(qw);
+  }
+  if (cineQuizActive) renderSpotQuizBox();
+
+  // Upgrade landmark tap handlers with smooth zoom + dedicated audio explanation
+  svg.querySelectorAll("[data-tpin]").forEach(g => {
+    if (g.dataset.cineAudio) return;
+    g.dataset.cineAudio = "1";
+    g.addEventListener("click", () => {
+      const key = g.dataset.tpin;
+      const aKey = LANDMARK_AUDIO_MAP[key];
+      const circ = g.querySelector("circle");
+      if (cineAutoZoom && circ) {
+        const cx = Number(circ.getAttribute("cx")), cy = Number(circ.getAttribute("cy"));
+        setCineTargetVB([cx - 260, cy - 195, 520, 390]);
+      }
+      if (aKey && typeof playManasikAudio === "function") {
+        setTimeout(() => playManasikAudio(aKey), 60);
+      }
+    });
+  });
+  svg.querySelectorAll("[data-site-click]").forEach(g => {
+    if (g.dataset.cineAudio) return;
+    g.dataset.cineAudio = "1";
+    g.addEventListener("click", () => {
+      const key = g.dataset.siteClick;
+      const aKey = LANDMARK_AUDIO_MAP[key];
+      if (cineAutoZoom && typeof MAP_PTS !== "undefined" && MAP_PTS[key]) {
+        const [cx, cy] = MAP_PTS[key];
+        setCineTargetVB([Math.max(0, cx - 320), Math.max(0, cy - 180), 640, 360]);
+      }
+      if (aKey && typeof playManasikAudio === "function") {
+        setTimeout(() => playManasikAudio(aKey), 60);
+      }
+    });
+  });
+}
+
+function updateSimFactStrip() {
+  const el = document.getElementById("simFactStrip");
+  if (!el) return;
+  const idx = simTab === "tawaf" ? syncPhaseIdx : (simTab === "sai" ? saiPhaseIdx : mapDayIdx);
+  const arr = SIM_FACTS[simTab] || [];
+  let text = arr[idx] || arr[0] || "";
+  if (simTab === "map" && MAP_ATMO[idx]) {
+    text = `<strong>${MAP_ATMO[idx].label}:</strong> ${text}`;
+  }
+  el.innerHTML = text;
+}
+
+function updateCineVisuals(mode, idx, t01) {
+  const svg = getCurrentSimSvg();
+  if (!svg) return;
+  ensureCineOverlays();
+
+  // 1. Update pulse ring position to match active moving dot
+  const dotId = mode === "tawaf" ? "tawafSyncDot" : (mode === "sai" ? "saiSyncDot" : "mapSyncDot");
+  const dot = document.getElementById(dotId);
+  const pulse = svg.querySelector("#cinePulse");
+  if (dot && pulse) {
+    pulse.setAttribute("cx", dot.getAttribute("cx"));
+    pulse.setAttribute("cy", dot.getAttribute("cy"));
+  }
+
+  // 2. Dynamic glowing golden trail drawn progressively behind dot
+  const trail = svg.querySelector("#cineTrail");
+  if (trail) {
+    let d = "";
+    if (mode === "tawaf") {
+      if (idx === 0) {
+        const ex = 1040 + (625 - 1040) * t01, ey = 770 + (570 - 770) * t01;
+        d = `M 1040 770 L ${ex.toFixed(1)} ${ey.toFixed(1)}`;
+      } else if (idx === 2) {
+        const endDeg = 76 + (-165 - 76) * t01;
+        const pts = [];
+        for (let k = 0; k <= 24; k++) {
+          const deg = 76 + (endDeg - 76) * (k / 24);
+          const [px, py] = tawafPointAtAngle(deg);
+          pts.push(`${k === 0 ? "M" : "L"} ${px.toFixed(1)} ${py.toFixed(1)}`);
+        }
+        d = pts.join(" ");
+      } else if (idx === 3) {
+        const endDeg = -165 + (-284 - (-165)) * t01;
+        const pts = [];
+        for (let k = 0; k <= 16; k++) {
+          const deg = -165 + (endDeg - (-165)) * (k / 16);
+          const [px, py] = tawafPointAtAngle(deg);
+          pts.push(`${k === 0 ? "M" : "L"} ${px.toFixed(1)} ${py.toFixed(1)}`);
+        }
+        d = pts.join(" ");
+      }
+    } else if (mode === "sai" && idx === 1) {
+      if (dot) d = `M 235 520 L ${dot.getAttribute("cx")} ${dot.getAttribute("cy")}`;
+    } else if (mode === "map" && dot && typeof MAP_DAYS !== "undefined" && MAP_DAYS[idx]) {
+      const dm = MAP_DAYS[idx];
+      const pa = MAP_PTS[dm.fromSite] || MAP_PTS[dm.activeSite];
+      if (pa) d = `M ${pa[0]} ${pa[1]} L ${dot.getAttribute("cx")} ${dot.getAttribute("cy")}`;
+    }
+    trail.setAttribute("d", d);
+  }
+
+  // 3. Day/Night Atmosphere overlay for Hajj Map
+  if (mode === "map") {
+    const atmo = MAP_ATMO[idx];
+    const rect = svg.querySelector("#mapAtmoRect");
+    const moon = svg.querySelector("#mapMoon");
+    if (atmo && rect) rect.setAttribute("fill", atmo.fill);
+    if (atmo && moon) moon.setAttribute("opacity", atmo.moon ? "1" : "0");
+  }
+
+  // 4. Auto-Zoom camera target when playing
+  if (cineAutoZoom && !cineQuizActive) {
+    const vbList = mode === "tawaf" ? CINE_VB_TAWAF : (mode === "sai" ? CINE_VB_SAI : CINE_VB_MAP);
+    if (vbList && vbList[idx]) setCineTargetVB(vbList[idx]);
+  }
+  updateSimFactStrip();
+}
+
+function renderSpotQuizBox() {
+  const wrap = document.getElementById("spotQuizWrap");
+  const svg = getCurrentSimSvg();
+  const mk = svg?.querySelector("#spotErrMarker");
+  if (!wrap) return;
+  if (!cineQuizActive) {
+    wrap.innerHTML = "";
+    if (mk) mk.setAttribute("opacity", "0");
+    if (cineAutoZoom) setCineTargetVB(CINE_VB_DEFAULT[simTab]);
+    return;
+  }
+  const items = SPOT_QUIZZES[simTab] || [];
+  const q = items[cineQuizIdx % items.length];
+  if (!q) return;
+
+  if (mk) {
+    mk.setAttribute("opacity", "1");
+    const c = mk.querySelector("#spotErrC");
+    const t = mk.querySelector("#spotErrT");
+    if (c) {
+      c.setAttribute("cx", q.cx); c.setAttribute("cy", q.cy);
+      if (cineQuizAnswered === null) { c.setAttribute("fill", "rgba(212,160,23,0.34)"); c.setAttribute("stroke", "#ffd97d"); }
+      else if (cineQuizAnswered === q.ok) { c.setAttribute("fill", "rgba(15,122,88,0.38)"); c.setAttribute("stroke", "#14c986"); }
+      else { c.setAttribute("fill", "rgba(192,57,43,0.38)"); c.setAttribute("stroke", "#ff6b6b"); }
+    }
+    if (t) {
+      t.setAttribute("x", q.cx); t.setAttribute("y", q.cy + 10);
+      t.textContent = cineQuizAnswered === null ? "؟" : (cineQuizAnswered === q.ok ? "✓" : "✕");
+    }
+  }
+  if (cineAutoZoom) {
+    const def = CINE_VB_DEFAULT[simTab];
+    const vw = Math.round(def[2] * 0.62), vh = Math.round(def[3] * 0.62);
+    setCineTargetVB([Math.max(0, Math.min(def[2]-vw, q.cx - vw/2)), Math.max(0, Math.min(def[3]-vh, q.cy - vh/2)), vw, vh]);
+  }
+
+  let resHtml = "";
+  if (cineQuizAnswered !== null) {
+    const right = cineQuizAnswered === q.ok;
+    resHtml = `<div class="${right ? "spot-res-ok" : "spot-res-err"}"><strong>${right ? "✓ إجابة موفقة!" : "✕ راجع هذا الموضع:"}</strong> ${q.msg}</div>`;
+  }
+  wrap.innerHTML = `
+    <div class="spot-quiz-card">
+      <strong style="color:var(--primary); display:block; margin-bottom:4px;">؟ تحدّي الأخطاء (${(cineQuizIdx % items.length) + 1} / ${items.length})</strong>
+      <div style="font-weight:700; line-height:1.7;">${q.q}</div>
+      <div class="spot-quiz-btns">
+        <button type="button" class="small-btn" id="sqYes">✓ صحيح</button>
+        <button type="button" class="small-btn" id="sqNo">✕ خطأ</button>
+        <button type="button" class="small-btn gold" id="sqNext">السؤال التالي ←</button>
+      </div>
+      ${resHtml}
+    </div>`;
+  document.getElementById("sqYes")?.addEventListener("click", () => { cineQuizAnswered = true; renderSpotQuizBox(); });
+  document.getElementById("sqNo")?.addEventListener("click", () => { cineQuizAnswered = false; renderSpotQuizBox(); });
+  document.getElementById("sqNext")?.addEventListener("click", () => { cineQuizIdx++; cineQuizAnswered = null; renderSpotQuizBox(); });
+}
+
+// Smooth camera animation loop + live overlay sync
+function cineLoop() {
+  if (!document.getElementById("viewSim")?.classList.contains("hidden")) {
+    ensureCineOverlays();
+    stepCineCamera();
+    if (syncActive && syncMode && MASTER_AUDIO.duration > 0) {
+      const t01 = Math.min(1, MASTER_AUDIO.currentTime / MASTER_AUDIO.duration);
+      const idx = syncMode === "tawaf" ? syncPhaseIdx : (syncMode === "sai" ? saiPhaseIdx : mapDayIdx);
+      updateCineVisuals(syncMode, idx, t01);
+    }
+  }
+  requestAnimationFrame(cineLoop);
+}
+requestAnimationFrame(cineLoop);
+
+// Re-apply cinematic overlays whenever simulator renders
+const _origRenderSimCine = renderSim;
+renderSim = function() {
+  _origRenderSimCine();
+  setTimeout(() => {
+    cineQuizActive = false; cineQuizAnswered = null;
+    ensureCineOverlays();
+    const idx = simTab === "tawaf" ? syncPhaseIdx : (simTab === "sai" ? saiPhaseIdx : mapDayIdx);
+    updateCineVisuals(simTab, idx, 0);
+  }, 20);
+};
+
+
+/* ===== v1.6.1 FIXES: SHARE CARD + SILENT 7-LAP VISUAL PRACTICE ===== */
+let silent7Active = false;
+let silent7Paused = false;
+let silent7RAF = null;
+let silent7ElapsedMs = 0;
+let silent7LastTs = 0;
+const SILENT7_LAP_MS = 4500; // 4.5s smooth silent circuit per lap
+
+function stopSilent7() {
+  silent7Active = false;
+  silent7Paused = false;
+  silent7ElapsedMs = 0;
+  silent7LastTs = 0;
+  if (silent7RAF) { cancelAnimationFrame(silent7RAF); silent7RAF = null; }
+}
+
+function pauseSilent7() {
+  if (!silent7Active) return;
+  silent7Active = false;
+  silent7Paused = true;
+  if (silent7RAF) { cancelAnimationFrame(silent7RAF); silent7RAF = null; }
+  const b = document.getElementById("tawafSyncPlay");
+  if (b) b.textContent = "▶ متابعة الأشواط السبعة";
+}
+
+function updateSilent7UI(lap, t01) {
+  tawafPracticeLap = lap;
+  syncTawafModeUI();
+  const deg = 76 + (-360) * t01;
+  if (typeof tawafPointAtAngle === "function") {
+    const [x, y] = tawafPointAtAngle(deg);
+    const dot = document.getElementById("tawafSyncDot");
+    if (dot) {
+      dot.setAttribute("cx", x.toFixed(1));
+      dot.setAttribute("cy", y.toFixed(1));
+      dot.setAttribute("fill", lap <= 3 ? "#d9a319" : "#0f7a58");
+    }
+  }
+  const ring = document.getElementById("tawafMiqatGlow");
+  if (ring) ring.setAttribute("opacity", "0");
+  const bar = document.getElementById("tawafSyncBar");
+  if (bar) bar.style.width = Math.round(((lap - 1 + t01) / 7) * 100) + "%";
+
+  const isMale = (state.gender || "male") === "male";
+  const ramlNote = (lap <= 3 && isMale)
+    ? "يُسنّ للرجل <mark class='live-kw'>الرَّمَل والاضطباع</mark> في هذا الشوط."
+    : "مشي معتاد مع الذكر والدعاء بما شئت (<mark class='live-kw'>خارج حجر إسماعيل</mark>).";
+  const liveLbl = document.getElementById("simLiveLabel");
+  const liveTxt = document.getElementById("simLiveText");
+  const liveDot = document.getElementById("simLiveDot");
+  if (liveDot) liveDot.classList.toggle("playing", silent7Active);
+  if (liveLbl) liveLbl.textContent = `تمرين مرئي صامت • الشوط ${lap} من 7`;
+  if (liveTxt) liveTxt.innerHTML = `الشوط <strong>${lap} / 7</strong> (من الحجر الأسود إلى الحجر الأسود): ${ramlNote}`;
+  const cardT = document.getElementById("tawafCardTitle");
+  const cardP = document.getElementById("tawafCardText");
+  if (cardT) cardT.textContent = `✦ الشوط ${lap} من 7 (حركة وشرح دون صوت)`;
+  if (cardP) cardP.textContent = lap <= 3 && isMale
+    ? "أسرع قليلًا (رَمَل) للرجال فقط في الأشواط الثلاثة الأولى مع كشف الكتف الأيمن، ومرّ دائمًا من خارج حجر إسماعيل."
+    : (lap === 7
+      ? "هذا هو الشوط السابع الأخير؛ عند محاذاة الحجر الأسود يكتمل الطواف، فغطّ كتفك الأيمن (للرجل) وصلّ ركعتين خلف المقام."
+      : "امشِ بسكينة ووقار واجعل الكعبة على يسارك دائمًا، وادعُ بما تيسّر فلا يوجد دعاء مخصوص لكل شوط.");
+}
+
+function runSilent7Loop() {
+  if (!silent7Active) return;
+  const now = performance.now();
+  if (!silent7LastTs) silent7LastTs = now;
+  silent7ElapsedMs += (now - silent7LastTs);
+  silent7LastTs = now;
+
+  const totalMs = 7 * SILENT7_LAP_MS;
+  if (silent7ElapsedMs >= totalMs) {
+    updateSilent7UI(7, 1);
+    stopSilent7();
+    const b = document.getElementById("tawafSyncPlay");
+    if (b) b.textContent = "▶ تشغيل تمرين الأشواط السبعة (بلا صوت)";
+    const liveDot = document.getElementById("simLiveDot");
+    if (liveDot) liveDot.classList.remove("playing");
+    playSoftFeedback("complete");
+    showToast("اكتملت الأشواط السبعة ✓");
+    return;
+  }
+  const lap = Math.floor(silent7ElapsedMs / SILENT7_LAP_MS) + 1;
+  const t01 = (silent7ElapsedMs % SILENT7_LAP_MS) / SILENT7_LAP_MS;
+  updateSilent7UI(lap, t01);
+  silent7RAF = requestAnimationFrame(runSilent7Loop);
+}
+
+function startSilent7(resume) {
+  stopSyncedEngine();
+  if (!resume) {
+    stopSilent7();
+    tawafPracticeLap = 1;
+  }
+  silent7Active = true;
+  silent7Paused = false;
+  silent7LastTs = 0;
+  const b = document.getElementById("tawafSyncPlay");
+  if (b) b.textContent = "❚❚ إيقاف مؤقت";
+  runSilent7Loop();
+}
+
+// Intercept Tawaf Play button cleanly for silent 7-lap mode vs audio 1-lap mode
+document.addEventListener("click", (e) => {
+  const playBtn = e.target.closest("#tawafSyncPlay");
+  if (playBtn && state.tawafPractice7 && simTab === "tawaf") {
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    if (silent7Active) pauseSilent7();
+    else if (silent7Paused) startSilent7(true);
+    else startSilent7(false);
+    return;
+  }
+  const rstBtn = e.target.closest("#tawafSyncRst");
+  if (rstBtn && state.tawafPractice7 && simTab === "tawaf") {
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    stopSilent7();
+    updateSilent7UI(1, 0);
+    const b = document.getElementById("tawafSyncPlay");
+    if (b) b.textContent = "▶ تشغيل تمرين الأشواط السبعة (بلا صوت)";
+    return;
+  }
+  // Safe fallback for switching between 1-lap audio mode & 7-lap silent mode
+  if (e.target.closest("#btnTawafMode1")) {
+    stopSilent7();
+    const b = document.getElementById("tawafSyncPlay");
+    if (b) b.textContent = "▶ تشغيل الشوط الواحد بالصوت المتزامن";
+  }
+  if (e.target.closest("#btnTawafMode7")) {
+    stopSyncedEngine();
+    stopSilent7();
+    updateSilent7UI(1, 0);
+    const b = document.getElementById("tawafSyncPlay");
+    if (b) b.textContent = "▶ تشغيل تمرين الأشواط السبعة (بلا صوت)";
+  }
+}, true);
+
+// Stop silent7 when leaving simulator or switching tabs
+const _v161pFixStopSim = stopSim;
+stopSim = function() {
+  stopSilent7();
+  _v161pFixStopSim();
+};
+
+// Update play button label when rendering Tawaf in 7-lap mode
+const _v161pFixRenderTawaf = renderTawafSim;
+renderTawafSim = function() {
+  _v161pFixRenderTawaf();
+  if (state.tawafPractice7) {
+    const b = document.getElementById("tawafSyncPlay");
+    if (b) b.textContent = silent7Active ? "❚❚ إيقاف مؤقت" : (silent7Paused ? "▶ متابعة الأشواط السبعة" : "▶ تشغيل تمرين الأشواط السبعة (بلا صوت)");
+    updateSilent7UI(tawafPracticeLap || 1, 0);
+  }
+};
+
 </script>
 </body>
 </html>
