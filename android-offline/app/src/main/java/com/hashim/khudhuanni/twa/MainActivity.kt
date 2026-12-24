@@ -94,7 +94,8 @@ class MainActivity : AppCompatActivity() {
                     val body = conn.inputStream.bufferedReader().use { it.readText() }
                     val json = JSONObject(body)
                     val latestTag = json.optString("tag_name", "").trim()
-                    if (latestTag.isNotEmpty() && isNewerTag(latestTag, "v1.5.4")) {
+                    val installedVer = try { packageManager.getPackageInfo(packageName, 0).versionName ?: "1.6.3" } catch (_: Exception) { "1.6.3" }
+            if (latestTag.isNotEmpty() && isNewerTag(latestTag, "v$installedVer")) {
                         val assets = json.optJSONArray("assets")
                         var downloadUrl = "https://github.com/hashim4120932-svg/khudhu-anni-app/releases/latest"
                         if (assets != null) {
