@@ -784,7 +784,7 @@
     }
 
   
-/* === v1.7.1 SIMULATION SUITE === */
+/* === v1.7.0 SIMULATION SUITE === */
 .v170-sim-tabs {
   display: grid !important;
   grid-template-columns: repeat(3, 1fr);
@@ -1428,7 +1428,7 @@
       </div>
       <div style="width:56px; height:56px; margin:0 auto 10px; border-radius:16px; background:linear-gradient(135deg,#0f4c3a,#176b52); color:#f2d179; display:grid; place-items:center; font-size:26px; font-weight:800;">۞</div>
       <h3 style="margin:0 0 4px; color:var(--primary);">خُذُوا عَنِّي مَنَاسِكَكُمْ</h3>
-      <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:10px;">الإصدار 1.6.4 • ثنائي اللغة (العربية / الإنجليزية)</div>
+      <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:10px;">الإصدار 1.7.2 • ثنائي اللغة (العربية / الإنجليزية)</div>
       <p style="font-size:0.88rem; line-height:1.7; margin:0 0 12px;">
         موسوعة تعليمية تفاعلية لمناسك الحج والعمرة على هدي نبينا محمد ﷺ، تجمع بين الشرح المبسّط للمبتدئين والتأصيل الموثّق لطلاب العلم والمحاكاة البصرية التفاعلية.
       </p>
@@ -1454,7 +1454,7 @@
         <button class="icon-btn" id="btnCloseChangelog">×</button>
       </div>
       <div class="cl-item current">
-        <div class="cl-head"><span class="cl-ver">الإصدار 1.6.4</span><span class="cl-badge">الحالي</span></div>
+        <div class="cl-head"><span class="cl-ver">الإصدار 1.6.4</span></div>
         <ul class="cl-list">
           <li>إضافة قسم <strong>أدعية جامعة من القرآن الكريم والسنة الصحيحة</strong> (تعمل دون إنترنت).</li>
           <li>توحيد رقم الإصدار إلى <strong>1.5.4</strong> في نافذة «حول البرنامج»، وسجل التحديثات، وفحص التحديثات.</li>
@@ -1608,7 +1608,7 @@
   <div class="update-banner" id="updateBanner" role="status" aria-live="polite">
     <div class="ub-head">
       <span class="ub-title" id="ubTitle">✦ يتوفر تحديث جديد</span>
-      <span class="ub-badge" id="ubBadge">v1.5.4</span>
+      <span class="ub-badge" id="ubBadge">v1.7.2</span>
     </div>
     <p class="ub-notes" id="ubNotes"></p>
     <div class="ub-actions">
@@ -7049,7 +7049,7 @@ renderTawafSim = function() {
 
 
 /* =====================================================================
- *  v1.7.1 — FULL 10-FEATURE INTERACTIVE SIMULATION SUITE
+ *  v1.7.0 — FULL 10-FEATURE INTERACTIVE SIMULATION SUITE
  *  (Zero human emojis • 100% offline • Strict scholarly accuracy)
  * ===================================================================== */
 
@@ -7721,7 +7721,7 @@ function renderIhramSim() {
   document.getElementById("btnIhramNext")?.addEventListener("click", () => { ihramStep = (ihramStep + 1) % 4; simVibrate(15); renderIhramSim(); });
 }
 
-// --- 8. Inject v1.7.1 Changelog Card inside Changelog Modal ---
+// --- 8. Inject v1.7.0 Changelog Card inside Changelog Modal ---
 document.addEventListener("DOMContentLoaded", () => {
   const clModal = document.querySelector("#changelogModal .modal-body, #changelogModal .card, #changelogModal");
   if (clModal && !document.getElementById("clV170")) {
@@ -7730,7 +7730,7 @@ document.addEventListener("DOMContentLoaded", () => {
     div.className = "what-box";
     div.style.marginBottom = "10px";
     div.innerHTML = `
-      <strong>✦ الجديد في الإصدار v1.7.1 — قفزة المحاكاة التفاعلية:</strong>
+      <strong>✦ الجديد في الإصدار v1.7.2 — قفزة المحاكاة التفاعلية:</strong>
       <ul style="margin:6px 0 0; padding-right:18px; line-height:1.75; font-size:0.88rem;">
         <li>محاكي «رمي الجمرات الثلاث» الجديد مع عدّاد 7 حصيات وسهم اتجاه القبلة للدعاء.</li>
         <li>مختبر «اكتشف الخطأ على الخريطة» (6 مواقف تطبيقية مع نتيجة فورية وتصحيح بالدليل).</li>
@@ -8173,10 +8173,13 @@ startActiveRAF = function() {
     if (syncRAF) { cancelAnimationFrame(syncRAF); syncRAF = null; }
     const loop = () => {
       if (!syncActive) return;
-      if (MASTER_AUDIO.duration > 0) {
-        const t01 = Math.min(1, MASTER_AUDIO.currentTime / MASTER_AUDIO.duration);
-        if (syncMode === "jamarat") updateJamaratDot(jamPhaseIdx, t01);
-        else if (syncMode === "ihram") updateIhramProgress(t01);
+      const t01 = MASTER_AUDIO.duration > 0 ? Math.min(1, MASTER_AUDIO.currentTime / MASTER_AUDIO.duration) : 0;
+      if (syncMode === "jamarat") {
+        updateJamaratDot(jamPhaseIdx, t01);
+        if (typeof updateCineVisuals === "function") updateCineVisuals("jamarat", jamPhaseIdx, t01);
+        if (typeof stepCineCamera === "function") stepCineCamera();
+      } else if (syncMode === "ihram") {
+        if (MASTER_AUDIO.duration > 0) updateIhramProgress(t01);
       }
       syncRAF = requestAnimationFrame(loop);
     };
