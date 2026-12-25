@@ -1,4 +1,4 @@
-const CACHE_NAME = "khudhu-anni-v1.6.3";
+const CACHE_NAME = "khudhu-anni-v1.6.4";
 const ASSETS = [
   "./",
   "./index.html",
@@ -25,7 +25,7 @@ const ASSETS = [
   "./audio/en_sim_tawaf_start.mp3",
   "./audio/hajj_d10_ar.mp3",
   "./audio/hajj_d11_ar.mp3",
-  "./audio/hajj_d14_ar.mp3",
+  "./audio/hajj_ifadah_ar.mp3", "./audio/hajj_d14_ar.mp3",
   "./audio/hajj_d8_ar.mp3",
   "./audio/hajj_d9_ar.mp3",
   "./audio/hajj_d9n_ar.mp3",

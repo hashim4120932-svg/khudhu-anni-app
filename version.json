@@ -1,6 +1,6 @@
 {
-  "version": "1.6.3",
-  "notesAr": "تصحيح حكم الجماع بعد التحلل الأول وفق فتوى الشيخين ابن باز وابن عثيمين رحمهما الله.",
-  "notesEn": "Corrected the ruling on marital relations after the first tahallul based on Ibn Baz and Ibn Uthaymeen.",
+  "version": "1.6.4",
+  "notesAr": "إصلاح زر الوضع الليلي والنهاري في الإعدادات، وإضافة زر وشرح صوتي مستقل لطواف وسعي الإفاضة في خريطة المشاعر.",
+  "notesEn": "Fixed light/dark theme buttons in Settings and added a dedicated Tawaf & Sa'i al-Ifadah stage with audio narration.",
   "url": "https://github.com/hashim4120932-svg/khudhu-anni-app/releases/latest/download/KhudhuAnni.apk"
 }

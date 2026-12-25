@@ -1011,7 +1011,7 @@
       <div id="simContent"></div>
     </section>
 
-    <!-- FIELD COUNTER (v1.6.3) -->
+    <!-- FIELD COUNTER (v1.6.4) -->
     <section id="viewCounter" class="hidden">
       <div class="sub-header">
         <button class="small-btn" data-nav="viewHome">→ الرئيسية</button>
@@ -1038,7 +1038,7 @@
       </div>
     </section>
 
-    <!-- FIDYAH & PROHIBITIONS CALCULATOR (v1.6.3) -->
+    <!-- FIDYAH & PROHIBITIONS CALCULATOR (v1.6.4) -->
     <section id="viewFidyah" class="hidden">
       <div class="sub-header">
         <button class="small-btn" data-nav="viewHome">→ الرئيسية</button>
@@ -1058,7 +1058,7 @@
       </div>
     </section>
 
-    <!-- QUICK FIELD MODE (v1.6.3) -->
+    <!-- QUICK FIELD MODE (v1.6.4) -->
     <section id="viewField" class="hidden">
       <div class="sub-header">
         <button class="small-btn" data-nav="viewHome">→ الرئيسية</button>
@@ -1069,7 +1069,7 @@
       <div id="fieldCard"></div>
     </section>
 
-    <!-- CHECKLIST (v1.6.3) -->
+    <!-- CHECKLIST (v1.6.4) -->
     <section id="viewChecklist" class="hidden">
       <div class="sub-header">
         <button class="small-btn" data-nav="viewHome">→ الرئيسية</button>
@@ -1194,7 +1194,7 @@
     <button class="drawer-item" data-dnav="viewBookmarks">★ المفضلة والعلامات</button>
     <button class="drawer-item" data-dnav="viewSources">⌖ المصادر والأسئلة الشائعة</button>
     <div style="height:1px; background:var(--border); margin:10px 0;"></div>
-    <button class="drawer-item" id="btnDrawerChangelog">✦ الجديد والتحديثات (v1.6.3)</button>
+    <button class="drawer-item" id="btnDrawerChangelog">✦ الجديد والتحديثات (v1.6.4)</button>
     <button class="drawer-item" id="btnDrawerSettings">⌖ إعدادات التطبيق</button>
     <button class="drawer-item" id="btnOpenAbout">◈ حول البرنامج</button>
     <button class="drawer-item" id="btnResetProgress" style="color:var(--danger);">↺ إعادة ضبط التقدّم</button>
@@ -1209,7 +1209,7 @@
       </div>
       <div style="width:56px; height:56px; margin:0 auto 10px; border-radius:16px; background:linear-gradient(135deg,#0f4c3a,#176b52); color:#f2d179; display:grid; place-items:center; font-size:26px; font-weight:800;">۞</div>
       <h3 style="margin:0 0 4px; color:var(--primary);">خُذُوا عَنِّي مَنَاسِكَكُمْ</h3>
-      <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:10px;">الإصدار 1.6.3 • ثنائي اللغة (العربية / الإنجليزية)</div>
+      <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:10px;">الإصدار 1.6.4 • ثنائي اللغة (العربية / الإنجليزية)</div>
       <p style="font-size:0.88rem; line-height:1.7; margin:0 0 12px;">
         موسوعة تعليمية تفاعلية لمناسك الحج والعمرة على هدي نبينا محمد ﷺ، تجمع بين الشرح المبسّط للمبتدئين والتأصيل الموثّق لطلاب العلم والمحاكاة البصرية التفاعلية.
       </p>
@@ -1235,7 +1235,7 @@
         <button class="icon-btn" id="btnCloseChangelog">×</button>
       </div>
       <div class="cl-item current">
-        <div class="cl-head"><span class="cl-ver">الإصدار 1.6.3</span><span class="cl-badge">الحالي</span></div>
+        <div class="cl-head"><span class="cl-ver">الإصدار 1.6.4</span><span class="cl-badge">الحالي</span></div>
         <ul class="cl-list">
           <li>إضافة قسم <strong>أدعية جامعة من القرآن الكريم والسنة الصحيحة</strong> (تعمل دون إنترنت).</li>
           <li>توحيد رقم الإصدار إلى <strong>1.5.4</strong> في نافذة «حول البرنامج»، وسجل التحديثات، وفحص التحديثات.</li>
@@ -1727,6 +1727,18 @@ const MAP_DAYS = [
       "وقفة مهمة: طواف الإفاضة وسعي الحج من أركان الحج التي لا يتم إلا بها ولا تُجبر بدم؛ والأفضل أداؤهما يوم النحر العاشر كما فعل النبي ﷺ (مسلم 1308)، ويجوز تأخيرهما إلى أيام التشريق بل وحتى إلى ما بعد أيام التشريق بلا حرج ولا دم على الراجح (مع بقاء منع قربان الزوجة حتى يؤديها)، ولو أخّره عند السفر أجزأه عن طواف الوداع."
     ],
     note: "الترتيب بين أعمال يوم النحر سنة؛ فمن قدّم أو أخّر شيئًا فلا حرج ولا دم عليه. (وعند الحنفية والمالكية دم إن طال تأخير طواف الإفاضة عن أيام النحر أو ذي الحجة، والراجح قول الجمهور بعدم وجوبه)."
+  },
+  {
+    id: "ifadah", label: "طواف وسعي الإفاضة", audio: "hajj_ifadah", fromSite: "jamarat", activeSite: "makkah", route: ["jamarat", "makkah"],
+    title: "طواف الإفاضة وسعي الحج (ركن الحج)",
+    steps: [
+      "النزول من منى إلى المسجد الحرام بمكة بعد الرمي والهدي والحلق أو التقصير.",
+      "طواف الإفاضة (طواف الزيارة / الحج): 7 أشواط حول الكعبة من خارج حجر إسماعيل، وهو ركن لا يتم الحج إلا به ولا يُجبر بدم.",
+      "صلاة ركعتين خلف مقام إبراهيم أو في أي موضع داخل المسجد الحرام.",
+      "سعي الحج بين الصفا والمروة (7 أشواط): واجب على المتمتع، وعلى القارن والمفرد إن لم يكونا قد سعيا مع طواف القدوم.",
+      "بإتمام الطواف والسعي يحصل التحلل الأكبر، فيحل للحاج كل شيء حتى قربان الزوجة."
+    ],
+    note: "الأفضل أداؤهما يوم النحر العاشر كما فعل النبي ﷺ (مسلم 1308). ويجوز تأخيرهما إلى أيام التشريق أو بعدها بلا حرج ولا دم على الراجح (مع بقاء منع قربان الزوجة حتى يؤدي طواف الإفاضة). وإن أخّره عند السفر أجزأه عن طواف الوداع."
   },
   {
     id: "d11", label: "أيام التشريق (11–13)", audio: "hajj_d11", fromSite: "jamarat", activeSite: "mina", route: ["makkah", "mina", "jamarat"],
@@ -2308,7 +2320,7 @@ const SOURCES = {
 };
 
 /* ================= STATE ================= */
-const APP_VERSION = "1.6.3";
+const APP_VERSION = "1.6.4";
 const DEFAULT_STATE = {
   lang: "ar",
   theme: "light",
@@ -2389,6 +2401,7 @@ const AUDIO_FILES = {
   hajj_d9n: "audio/hajj_d9n_ar.mp3",
   hajj_d10: "audio/hajj_d10_ar.mp3",
   hajj_d11: "audio/hajj_d11_ar.mp3",
+  hajj_ifadah: "audio/hajj_ifadah_ar.mp3",
   hajj_d14: "audio/hajj_d14_ar.mp3",
   en_sim_miqat: "audio/en_sim_miqat.mp3",
   en_sim_tawaf_start: "audio/en_sim_tawaf_start.mp3",
@@ -3966,6 +3979,18 @@ function openChangelogModal() {
   document.getElementById("changelogModal").classList.add("open");
 }
 
+function applyTheme() {
+  const th = state.theme === "dark" ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", th);
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) metaTheme.setAttribute("content", th === "dark" ? "#0b1713" : "#0f4c3a");
+}
+function applyFont() {
+  const fs = Math.min(1.25, Math.max(0.86, Number(state.fontScale) || 1));
+  state.fontScale = fs;
+  document.documentElement.style.setProperty("--font-scale", String(fs));
+}
+
 function syncSettingsUI() {
   const isDark = state.theme === "dark";
   document.getElementById("setThemeLight")?.classList.toggle("active", !isDark);
@@ -4588,7 +4613,7 @@ function applyLanguage() {
     viewSources: en ? "⌖ Sources & FAQ" : "⌖ المصادر والأسئلة الشائعة"
   };
   document.querySelectorAll("[data-dnav]").forEach(b => { if (dMap[b.dataset.dnav]) b.textContent = dMap[b.dataset.dnav]; });
-  setText("#btnDrawerChangelog", en ? "✦ What's New (v1.6.3)" : "✦ الجديد والتحديثات (v1.6.3)");
+  setText("#btnDrawerChangelog", en ? "✦ What's New (v1.6.4)" : "✦ الجديد والتحديثات (v1.6.4)");
   setText("#btnDrawerSettings", en ? "⌖ App Settings" : "⌖ إعدادات التطبيق");
   setText("#btnOpenAbout", en ? "◈ About App" : "◈ حول البرنامج");
   setText("#btnResetProgress", en ? "↺ Reset Progress" : "↺ إعادة ضبط التقدّم");
