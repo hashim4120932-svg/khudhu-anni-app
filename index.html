@@ -1274,7 +1274,7 @@
       <div id="simContent"></div>
     </section>
 
-    <!-- FIELD COUNTER (v1.7.3) -->
+    <!-- FIELD COUNTER (v1.7.4) -->
     <section id="viewCounter" class="hidden">
       <div class="sub-header">
         <button class="small-btn" data-nav="viewHome">→ الرئيسية</button>
@@ -1301,7 +1301,7 @@
       </div>
     </section>
 
-    <!-- FIDYAH & PROHIBITIONS CALCULATOR (v1.7.3) -->
+    <!-- FIDYAH & PROHIBITIONS CALCULATOR (v1.7.4) -->
     <section id="viewFidyah" class="hidden">
       <div class="sub-header">
         <button class="small-btn" data-nav="viewHome">→ الرئيسية</button>
@@ -1321,7 +1321,7 @@
       </div>
     </section>
 
-    <!-- QUICK FIELD MODE (v1.7.3) -->
+    <!-- QUICK FIELD MODE (v1.7.4) -->
     <section id="viewField" class="hidden">
       <div class="sub-header">
         <button class="small-btn" data-nav="viewHome">→ الرئيسية</button>
@@ -1332,7 +1332,7 @@
       <div id="fieldCard"></div>
     </section>
 
-    <!-- CHECKLIST (v1.7.3) -->
+    <!-- CHECKLIST (v1.7.4) -->
     <section id="viewChecklist" class="hidden">
       <div class="sub-header">
         <button class="small-btn" data-nav="viewHome">→ الرئيسية</button>
@@ -1457,7 +1457,7 @@
     <button class="drawer-item" data-dnav="viewBookmarks">★ المفضلة والعلامات</button>
     <button class="drawer-item" data-dnav="viewSources">⌖ المصادر والأسئلة الشائعة</button>
     <div style="height:1px; background:var(--border); margin:10px 0;"></div>
-    <button class="drawer-item" id="btnDrawerChangelog">✦ الجديد والتحديثات (v1.7.3)</button>
+    <button class="drawer-item" id="btnDrawerChangelog">✦ الجديد والتحديثات (v1.7.4)</button>
     <button class="drawer-item" id="btnDrawerSettings">⌖ إعدادات التطبيق</button>
     <button class="drawer-item" id="btnOpenAbout">◈ حول البرنامج</button>
     <button class="drawer-item" id="btnDrawerShare">◈ مشاركة التطبيق</button>
@@ -2574,7 +2574,7 @@ const SOURCES = {
 };
 
 /* ================= STATE ================= */
-const APP_VERSION = "1.7.3";
+const APP_VERSION = "1.7.4";
 const DEFAULT_STATE = {
   lang: "ar",
   theme: "light",
@@ -4884,7 +4884,7 @@ function applyLanguage() {
     viewSources: en ? "⌖ Sources & FAQ" : "⌖ المصادر والأسئلة الشائعة"
   };
   document.querySelectorAll("[data-dnav]").forEach(b => { if (dMap[b.dataset.dnav]) b.textContent = dMap[b.dataset.dnav]; });
-  setText("#btnDrawerChangelog", en ? "✦ What's New (v1.7.3)" : "✦ الجديد والتحديثات (v1.7.3)");
+  setText("#btnDrawerChangelog", en ? "✦ What's New (v1.7.4)" : "✦ الجديد والتحديثات (v1.7.4)");
   setText("#btnDrawerSettings", en ? "⌖ App Settings" : "⌖ إعدادات التطبيق");
   setText("#btnOpenAbout", en ? "◈ About App" : "◈ حول البرنامج");
   setText("#btnResetProgress", en ? "↺ Reset Progress" : "↺ إعادة ضبط التقدّم");
@@ -8237,8 +8237,16 @@ startActiveRAF = function() {
 const KHUDHU_APK_URL = "https://github.com/hashim4120932-svg/khudhu-anni-app/releases/latest/download/KhudhuAnni.apk";
 let _exitFlowActive = false;
 
+function hasAppBeenShared() {
+  try {
+    if (localStorage.getItem("khudhu_has_shared_v1") === "1") return true;
+  } catch(e) {}
+  return !!(state && state.hasSharedApp);
+}
+
 function markAppShared() {
   state.hasSharedApp = true;
+  try { localStorage.setItem("khudhu_has_shared_v1", "1"); } catch(e) {}
   saveState();
   const note = document.getElementById("sharedDoneNote");
   if (note) note.classList.remove("hidden");
@@ -8265,7 +8273,7 @@ function openShareCardModal(fromExit = false) {
   const exAfter = document.getElementById("btnExitAfterShare");
   if (exAfter) exAfter.classList.toggle("hidden", !fromExit);
   const note = document.getElementById("sharedDoneNote");
-  if (note) note.classList.toggle("hidden", !state.hasSharedApp);
+  if (note) note.classList.toggle("hidden", !hasAppBeenShared());
 }
 
 function closeShareCardModal() {
@@ -8275,20 +8283,22 @@ function closeShareCardModal() {
 }
 
 function performActualAppClose() {
-  const ex = document.getElementById("exitSharePromptModal");
-  const sc = document.getElementById("shareCardModal");
-  if (ex) ex.classList.add("hidden");
-  if (sc) sc.classList.add("hidden");
+  ["exitSharePromptModal", "shareCardModal"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.classList.add("hidden"); el.classList.remove("open"); el.style.display = ""; }
+  });
   if (typeof stopSyncedEngine === "function") stopSyncedEngine();
 
-  // 1) Native Android WebView bridge (if wired in MainActivity.kt)
+  // 1) Native Android WebView bridge (wired in MainActivity.kt)
   if (window.AndroidBridge && typeof window.AndroidBridge.closeApp === "function") {
-    window.AndroidBridge.closeApp();
-    return;
+    try { window.AndroidBridge.closeApp(); return; } catch(e) {}
+  }
+  if (window.AndroidBridge && typeof window.AndroidBridge.exitApp === "function") {
+    try { window.AndroidBridge.exitApp(); return; } catch(e) {}
   }
   // 2) Standard close attempt
   try { window.close(); } catch(e) {}
-  // 3) Polite fallback inside browser / Canvas preview
+  // 3) Polite fallback when running inside a regular browser tab
   setTimeout(() => {
     if (typeof showToast === "function") {
       showToast("تم تنفيذ أمر الخروج (داخل المتصفح أغلق علامة التبويب يدوياً).");
@@ -8299,7 +8309,7 @@ function performActualAppClose() {
 function handleAppExitRequest() {
   closeDrawerIfOpen();
   // If the user has ALREADY shared once, skip the share prompt and exit immediately!
-  if (state.hasSharedApp) {
+  if (hasAppBeenShared()) {
     performActualAppClose();
     return;
   }
@@ -8402,23 +8412,22 @@ document.getElementById("btnDoCopyShare")?.addEventListener("click", async () =>
 /* === v1.7.3 BULLETPROOF EXIT & SHARE DELEGATION === */
 function handleAppExitRequestV174() {
   if (typeof closeDrawerIfOpen === "function") closeDrawerIfOpen();
+  // Once the user has shared the app, exit IMMEDIATELY with ZERO share/confirmation modal!
+  if (hasAppBeenShared()) {
+    performActualAppClose();
+    return;
+  }
   const ex = document.getElementById("exitSharePromptModal");
   if (!ex) {
-    if (typeof showToast === "function") showToast("تعذّر فتح نافذة الخروج — أعد تحميل التطبيق.");
+    performActualAppClose();
     return;
   }
   const titleEl = document.getElementById("exitShareTitle");
   const msgEl = ex.querySelector("p");
   const shareBtn = document.getElementById("btnExitPromptShare");
-  if (state && state.hasSharedApp) {
-    if (titleEl) titleEl.textContent = "تأكيد الخروج من البرنامج";
-    if (msgEl) msgEl.innerHTML = "هل تريد إغلاق تطبيق <strong>خُذُوا عَنِّي مَنَاسِكَكُمْ</strong> الآن؟";
-    if (shareBtn) shareBtn.textContent = "✦ مشاركة التطبيق مرة أخرى";
-  } else {
-    if (titleEl) titleEl.textContent = "قبل إغلاق البرنامج";
-    if (msgEl) msgEl.innerHTML = "شارك التطبيق مع غيرك، فهو <strong>صدقة جارية</strong> لكل من ساهم في نشره وتعلّم به الناس مناسك الحج والعمرة.";
-    if (shareBtn) shareBtn.textContent = "✦ مشاركة التطبيق (صدقة جارية)";
-  }
+  if (titleEl) titleEl.textContent = "قبل إغلاق البرنامج";
+  if (msgEl) msgEl.innerHTML = "شارك التطبيق مع غيرك، فهو <strong>صدقة جارية</strong> لكل من ساهم في نشره وتعلّم به الناس مناسك الحج والعمرة.";
+  if (shareBtn) shareBtn.textContent = "✦ مشاركة التطبيق (صدقة جارية)";
   ex.classList.remove("hidden");
   ex.classList.add("open");
   ex.style.display = "flex";
@@ -8468,7 +8477,7 @@ document.addEventListener("click", (e) => {
 }, true);
 
 
-/* === BULLETPROOF DELEGATED SHARE MODAL BUTTONS (v1.7.3) === */
+/* === BULLETPROOF DELEGATED SHARE MODAL BUTTONS (v1.7.4) === */
 (function() {
   function safeCopyText(txt) {
     return new Promise((resolve) => {
@@ -8599,7 +8608,7 @@ document.addEventListener("click", (e) => {
 
 </script>
 
-<!-- EXIT SHARE PROMPT MODAL (v1.7.3) -->
+<!-- EXIT SHARE PROMPT MODAL (v1.7.4) -->
 <div id="exitSharePromptModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="exitShareTitle">
   <div class="modal-box" style="max-width:420px; width:100%; text-align:center; background:var(--surface, #ffffff); color:var(--text, #18221e); border-radius:20px; padding:22px 18px; box-shadow:0 16px 48px rgba(0,0,0,0.35); border:2px solid #d9a319;">
     <div style="font-size:1.5rem; color:#d9a319; margin-bottom:6px;">◈</div>
@@ -8615,7 +8624,7 @@ document.addEventListener("click", (e) => {
   </div>
 </div>
 
-<!-- SHARE CARD MODAL WITH QR & INTRO MESSAGE (v1.7.3) -->
+<!-- SHARE CARD MODAL WITH QR & INTRO MESSAGE (v1.7.4) -->
 <div id="shareCardModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="shareCardTitle">
   <div class="modal-box" style="max-width:440px; width:100%; max-height:92vh; overflow-y:auto; background:var(--surface, #ffffff); color:var(--text, #18221e); border-radius:20px; padding:18px; box-shadow:0 16px 48px rgba(0,0,0,0.35); border:2px solid #0f4c3a;">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">

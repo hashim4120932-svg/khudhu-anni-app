@@ -1,4 +1,4 @@
-const CACHE_NAME = "khudhu-anni-v1.7.3";
+const CACHE_NAME = "khudhu-anni-v1.7.4";
 const ASSETS = [
   "./",
   "./index.html",

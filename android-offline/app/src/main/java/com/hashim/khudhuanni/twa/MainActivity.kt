@@ -9,6 +9,7 @@ import android.os.Bundle
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
 import android.webkit.WebSettings
+import android.webkit.JavascriptInterface
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.activity.OnBackPressedCallback
@@ -77,6 +78,14 @@ class MainActivity : AppCompatActivity() {
                 }
             }
         })
+
+        
+        webView.addJavascriptInterface(object {
+            @JavascriptInterface
+            fun closeApp() {
+                runOnUiThread { finishAffinity() }
+            }
+        }, "AndroidBridge")
 
         webView.loadUrl("file:///android_asset/www/index.html")
         checkForUpdatesInBackground()

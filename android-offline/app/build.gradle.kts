@@ -11,8 +11,8 @@ android {
         applicationId = "com.hashim.khudhuanni.twa"
         minSdk = 24
         targetSdk = 35
-        versionCode = 9
-        versionName = "1.7.3"
+        versionCode = 10
+        versionName = "1.7.4"
     }
 
     signingConfigs {
