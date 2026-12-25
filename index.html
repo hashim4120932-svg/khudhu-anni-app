@@ -783,7 +783,223 @@
       stroke-linecap: round; stroke-linejoin: round; pointer-events: none;
     }
 
-  </style>
+  
+/* === v1.7.0 SIMULATION SUITE === */
+.v170-sim-tabs {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.v170-sim-tabs .sim-tab {
+  font-size: 0.82rem;
+  padding: 9px 6px;
+  white-space: nowrap;
+}
+.sim-profile-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 8px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--surface-alt, rgba(15,76,58,0.06));
+  border: 1px solid var(--border);
+  font-size: 0.8rem;
+}
+.sim-profile-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(15,76,58,0.12);
+  color: var(--primary);
+  font-weight: 800;
+}
+.sim-profile-pill.gold {
+  background: rgba(217,163,25,0.18);
+  color: #8a6200;
+}
+[data-theme="dark"] .sim-profile-pill.gold { color: #ffd97d; }
+.where-now-card {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--card);
+  border: 1.5px solid var(--primary);
+  box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+}
+.where-now-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.where-now-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+@media (max-width: 520px) {
+  .where-now-grid { grid-template-columns: 1fr; }
+}
+.where-now-cell {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(15,76,58,0.05);
+  border: 1px solid var(--border);
+}
+.where-now-cell small {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 3px;
+}
+.where-now-cell span {
+  display: block;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--text);
+}
+.sim-lap-ring-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(217,163,25,0.08);
+  border: 1px solid rgba(217,163,25,0.35);
+  margin-bottom: 8px;
+}
+.sim-lap-ring { width: 54px; height: 54px; flex-shrink: 0; }
+.walk-mode-card {
+  margin-top: 8px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1.5px solid #d9a319;
+  background: var(--card);
+}
+.walk-opt-btn {
+  display: block;
+  width: 100%;
+  text-align: right;
+  margin-top: 6px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.walk-opt-btn.correct { background: rgba(20,140,86,0.16); border-color: #148c56; color: #0b5d38; }
+.walk-opt-btn.wrong { background: rgba(192,57,43,0.14); border-color: #c0392b; color: #8c2319; }
+[data-theme="dark"] .walk-opt-btn.correct { color: #8ef5be; }
+[data-theme="dark"] .walk-opt-btn.wrong { color: #ffb3aa; }
+.day-night-timeline {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 6px 2px;
+  margin-bottom: 8px;
+}
+.dn-step {
+  flex: 0 0 auto;
+  padding: 5px 9px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  background: var(--card);
+  color: var(--text);
+}
+.dn-step.active {
+  border-color: #d9a319;
+  box-shadow: 0 0 0 2px rgba(217,163,25,0.28);
+}
+.dn-dawn { background: #fff3d6; color: #6e4a00; }
+.dn-day { background: #e8f5ee; color: #0f4c3a; }
+.dn-dusk { background: #f8e5d6; color: #70390c; }
+.dn-night { background: #1d2c4f; color: #ffe9a6; }
+.pebble-row {
+  display: flex;
+  gap: 7px;
+  justify-content: center;
+  margin: 10px 0;
+  flex-wrap: wrap;
+}
+.pebble-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid #8c6d23;
+  background: rgba(217,163,25,0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 900;
+  color: #8c6d23;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.pebble-dot.thrown {
+  background: #d9a319;
+  border-color: #0f4c3a;
+  color: #0f2920;
+  transform: scale(1.1);
+}
+@keyframes pebbleDrop {
+  0% { transform: translateY(-28px) scale(0.7); opacity: 0.2; }
+  70% { transform: translateY(4px) scale(1.15); opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+.pebble-anim { animation: pebbleDrop 0.42s ease-out; }
+.qiblah-dua-box {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid #148c56;
+  background: rgba(20,140,86,0.10);
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+.qiblah-dua-box.no-dua {
+  border-color: #c0392b;
+  background: rgba(192,57,43,0.09);
+}
+.ihram-steps-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  margin-bottom: 10px;
+}
+.ihram-step-btn {
+  padding: 8px 4px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.ihram-step-btn.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+.lab-hotspot { cursor: pointer; }
+.lab-hotspot:hover circle { stroke-width: 7; }
+
+</style>
 </head>
 <body>
   <div id="appSplash" aria-label="شاشة بداية تطبيق خذوا عني مناسككم">
@@ -983,10 +1199,13 @@
         <h2>▣ المحاكاة التفاعلية</h2>
         <button class="small-btn" id="btnSimToggleLabels">إخفاء التسميات</button>
       </div>
-      <div class="sim-tabs">
+      <div class="sim-tabs v170-sim-tabs">
         <button class="sim-tab active" data-stab="tawaf">◈ الطواف (7)</button>
         <button class="sim-tab" data-stab="sai">✦ السعي (7)</button>
-        <button class="sim-tab" data-stab="map">◉ خريطة المشاعر</button>
+        <button class="sim-tab" data-stab="map">◉ المشاعر</button>
+        <button class="sim-tab" data-stab="jamarat">◆ الجمرات</button>
+        <button class="sim-tab" data-stab="mistakes_lab">✕ اكتشف الخطأ</button>
+        <button class="sim-tab" data-stab="ihram">◐ الإحرام</button>
       </div>
       <div class="live-sync-panel" id="simLiveCaptionWrap">
         <div class="live-sync-head">
@@ -1011,7 +1230,7 @@
       <div id="simContent"></div>
     </section>
 
-    <!-- FIELD COUNTER (v1.6.4) -->
+    <!-- FIELD COUNTER (v1.7.2) -->
     <section id="viewCounter" class="hidden">
       <div class="sub-header">
         <button class="small-btn" data-nav="viewHome">→ الرئيسية</button>
@@ -1038,7 +1257,7 @@
       </div>
     </section>
 
-    <!-- FIDYAH & PROHIBITIONS CALCULATOR (v1.6.4) -->
+    <!-- FIDYAH & PROHIBITIONS CALCULATOR (v1.7.2) -->
     <section id="viewFidyah" class="hidden">
       <div class="sub-header">
         <button class="small-btn" data-nav="viewHome">→ الرئيسية</button>
@@ -1058,7 +1277,7 @@
       </div>
     </section>
 
-    <!-- QUICK FIELD MODE (v1.6.4) -->
+    <!-- QUICK FIELD MODE (v1.7.2) -->
     <section id="viewField" class="hidden">
       <div class="sub-header">
         <button class="small-btn" data-nav="viewHome">→ الرئيسية</button>
@@ -1069,7 +1288,7 @@
       <div id="fieldCard"></div>
     </section>
 
-    <!-- CHECKLIST (v1.6.4) -->
+    <!-- CHECKLIST (v1.7.2) -->
     <section id="viewChecklist" class="hidden">
       <div class="sub-header">
         <button class="small-btn" data-nav="viewHome">→ الرئيسية</button>
@@ -1194,7 +1413,7 @@
     <button class="drawer-item" data-dnav="viewBookmarks">★ المفضلة والعلامات</button>
     <button class="drawer-item" data-dnav="viewSources">⌖ المصادر والأسئلة الشائعة</button>
     <div style="height:1px; background:var(--border); margin:10px 0;"></div>
-    <button class="drawer-item" id="btnDrawerChangelog">✦ الجديد والتحديثات (v1.6.4)</button>
+    <button class="drawer-item" id="btnDrawerChangelog">✦ الجديد والتحديثات (v1.7.2)</button>
     <button class="drawer-item" id="btnDrawerSettings">⌖ إعدادات التطبيق</button>
     <button class="drawer-item" id="btnOpenAbout">◈ حول البرنامج</button>
     <button class="drawer-item" id="btnResetProgress" style="color:var(--danger);">↺ إعادة ضبط التقدّم</button>
@@ -2320,7 +2539,7 @@ const SOURCES = {
 };
 
 /* ================= STATE ================= */
-const APP_VERSION = "1.6.4";
+const APP_VERSION = "1.7.2";
 const DEFAULT_STATE = {
   lang: "ar",
   theme: "light",
@@ -2402,6 +2621,12 @@ const AUDIO_FILES = {
   hajj_d10: "audio/hajj_d10_ar.mp3",
   hajj_d11: "audio/hajj_d11_ar.mp3",
   hajj_ifadah: "audio/hajj_ifadah_ar.mp3",
+  jamarat_sughra: "audio/jamarat_sughra_ar.mp3",
+  jamarat_wusta: "audio/jamarat_wusta_ar.mp3",
+  jamarat_aqabah: "audio/jamarat_aqabah_ar.mp3",
+  ihram_miqat: "audio/ihram_miqat_ar.mp3",
+  ihram_dress: "audio/ihram_dress_ar.mp3",
+  ihram_talbiyah: "audio/ihram_talbiyah_ar.mp3",
   hajj_d14: "audio/hajj_d14_ar.mp3",
   en_sim_miqat: "audio/en_sim_miqat.mp3",
   en_sim_tawaf_start: "audio/en_sim_tawaf_start.mp3",
@@ -2621,16 +2846,26 @@ function openLesson(id) {
 function renderSim() {
   document.querySelectorAll("[data-stab]").forEach(b => b.classList.toggle("active", b.dataset.stab === simTab));
   document.getElementById("btnSimToggleLabels").textContent = state.showLabels ? "إخفاء التسميات" : "إظهار التسميات";
+  const capWrap = document.getElementById("simLiveCaptionWrap");
+  if (capWrap) capWrap.classList.toggle("hidden", ["jamarat", "mistakes_lab", "ihram"].includes(simTab));
+  const modeRow = document.getElementById("tawafModeRow");
+  if (modeRow) modeRow.classList.toggle("hidden", simTab !== "tawaf");
   if (simTab === "tawaf") renderTawafSim();
   else if (simTab === "sai") renderSaiSim();
-  else renderMapSim();
+  else if (simTab === "map") renderMapSim();
+  else if (simTab === "jamarat") renderJamaratSim();
+  else if (simTab === "mistakes_lab") renderMistakesLabSim();
+  else if (simTab === "ihram") renderIhramSim();
 }
 
-const SIM_IMGS = window.__MANASIK_IMG_B64__ || {
+const SIM_IMGS = Object.assign({
   mataf: "img/mataf.jpg",
   masa: "img/masa.jpg",
-  mashair: "img/mashair.jpg"
-};
+  mashair: "img/mashair.jpg",
+  jamarat: "img/jamarat.jpg",
+  ihram_normal: "img/ihram_normal.jpg",
+  ihram_idtiba: "img/ihram_idtiba.jpg"
+}, window.__MANASIK_IMG_B64__ || {});
 let activeLandmarkNote = "";
 let syncRAF = null;
 let syncPhaseIdx = 0;
@@ -4613,7 +4848,7 @@ function applyLanguage() {
     viewSources: en ? "⌖ Sources & FAQ" : "⌖ المصادر والأسئلة الشائعة"
   };
   document.querySelectorAll("[data-dnav]").forEach(b => { if (dMap[b.dataset.dnav]) b.textContent = dMap[b.dataset.dnav]; });
-  setText("#btnDrawerChangelog", en ? "✦ What's New (v1.6.4)" : "✦ الجديد والتحديثات (v1.6.4)");
+  setText("#btnDrawerChangelog", en ? "✦ What's New (v1.7.2)" : "✦ الجديد والتحديثات (v1.7.2)");
   setText("#btnDrawerSettings", en ? "⌖ App Settings" : "⌖ إعدادات التطبيق");
   setText("#btnOpenAbout", en ? "◈ About App" : "◈ حول البرنامج");
   setText("#btnResetProgress", en ? "↺ Reset Progress" : "↺ إعادة ضبط التقدّم");
@@ -6209,8 +6444,14 @@ const MAP_ATMO = [
 const CINE_VB_DEFAULT = {
   tawaf: [0, 0, 1152, 864],
   sai: [0, 0, 1344, 756],
-  map: [0, 0, 1344, 756]
+  map: [0, 0, 1344, 756],
+  jamarat: [0, 0, 1344, 756]
 };
+const CINE_VB_JAMARAT = [
+  [0, 190, 760, 428],   // 1. الجمرة الصغرى (325, 490)
+  [455, 115, 760, 428], // 2. الجمرة الوسطى (845, 368)
+  [584, 115, 760, 428]  // 3. جمرة العقبة الكبرى (1115, 345)
+];
 const CINE_VB_TAWAF = [
   [360, 340, 792, 594], // Phase 0: Miqat approach
   [330, 310, 520, 390], // Phase 1: Black Stone close-up
@@ -6393,8 +6634,23 @@ function ensureCineOverlays() {
     document.getElementById("btnCineZoom")?.addEventListener("click", () => {
       cineAutoZoom = !cineAutoZoom;
       document.getElementById("btnCineZoom")?.classList.toggle("active", cineAutoZoom);
-      if (!cineAutoZoom) setCineTargetVB(CINE_VB_DEFAULT[simTab]);
-      showToast(cineAutoZoom ? "تم تفعيل التقريب السينمائي ✓" : "تم تثبيت عرض الخريطة");
+      const curSvg = getCurrentSimSvg();
+      const def = CINE_VB_DEFAULT[simTab] || [0, 0, 1344, 756];
+      if (!cineAutoZoom) {
+        cineTargetVB = def.slice();
+        cineCurrentVB = def.slice();
+        if (curSvg) curSvg.setAttribute("viewBox", def.join(" "));
+      } else {
+        const idxNow = simTab === "tawaf" ? syncPhaseIdx : (simTab === "sai" ? saiPhaseIdx : (simTab === "jamarat" ? jamPhaseIdx : mapDayIdx));
+        const vbList = simTab === "tawaf" ? CINE_VB_TAWAF : (simTab === "sai" ? CINE_VB_SAI : (simTab === "jamarat" ? CINE_VB_JAMARAT : CINE_VB_MAP));
+        const target = (vbList && vbList[idxNow]) ? vbList[idxNow] : def;
+        if (curSvg) {
+          cineCurrentVB = target.slice();
+          cineTargetVB = target.slice();
+          curSvg.setAttribute("viewBox", target.join(" "));
+        }
+      }
+      showToast(cineAutoZoom ? "تم تفعيل التقريب السينمائي ✓" : "تم إلغاء التقريب وإرجاع العرض الكامل");
     });
     document.getElementById("btnCineQuiz")?.addEventListener("click", () => {
       cineQuizActive = !cineQuizActive;
@@ -6478,7 +6734,7 @@ function updateCineVisuals(mode, idx, t01) {
   ensureCineOverlays();
 
   // 1. Update pulse ring position to match active moving dot
-  const dotId = mode === "tawaf" ? "tawafSyncDot" : (mode === "sai" ? "saiSyncDot" : "mapSyncDot");
+  const dotId = mode === "tawaf" ? "tawafSyncDot" : (mode === "sai" ? "saiSyncDot" : (mode === "jamarat" ? "jamSyncDot" : "mapSyncDot"));
   const dot = document.getElementById(dotId);
   const pulse = svg.querySelector("#cinePulse");
   if (dot && pulse) {
@@ -6519,6 +6775,9 @@ function updateCineVisuals(mode, idx, t01) {
       const dm = MAP_DAYS[idx];
       const pa = MAP_PTS[dm.fromSite] || MAP_PTS[dm.activeSite];
       if (pa) d = `M ${pa[0]} ${pa[1]} L ${dot.getAttribute("cx")} ${dot.getAttribute("cy")}`;
+    } else if (mode === "jamarat" && dot && typeof JAMARAT_PHASES !== "undefined" && JAMARAT_PHASES[idx]) {
+      const jp = JAMARAT_PHASES[idx];
+      d = `M ${jp.fromX} ${jp.fromY} L ${dot.getAttribute("cx")} ${dot.getAttribute("cy")}`;
     }
     trail.setAttribute("d", d);
   }
@@ -6534,8 +6793,15 @@ function updateCineVisuals(mode, idx, t01) {
 
   // 4. Auto-Zoom camera target when playing
   if (cineAutoZoom && !cineQuizActive) {
-    const vbList = mode === "tawaf" ? CINE_VB_TAWAF : (mode === "sai" ? CINE_VB_SAI : CINE_VB_MAP);
+    const vbList = mode === "tawaf" ? CINE_VB_TAWAF : (mode === "sai" ? CINE_VB_SAI : (mode === "jamarat" ? CINE_VB_JAMARAT : CINE_VB_MAP));
     if (vbList && vbList[idx]) setCineTargetVB(vbList[idx]);
+  } else if (!cineAutoZoom) {
+    const def = CINE_VB_DEFAULT[mode] || CINE_VB_DEFAULT[simTab];
+    if (def) {
+      cineTargetVB = def.slice();
+      cineCurrentVB = def.slice();
+      svg.setAttribute("viewBox", def.join(" "));
+    }
   }
   updateSimFactStrip();
 }
@@ -6778,6 +7044,1145 @@ renderTawafSim = function() {
     const b = document.getElementById("tawafSyncPlay");
     if (b) b.textContent = silent7Active ? "❚❚ إيقاف مؤقت" : (silent7Paused ? "▶ متابعة الأشواط السبعة" : "▶ تشغيل تمرين الأشواط السبعة (بلا صوت)");
     updateSilent7UI(tawafPracticeLap || 1, 0);
+  }
+};
+
+
+/* =====================================================================
+ *  v1.7.0 — FULL 10-FEATURE INTERACTIVE SIMULATION SUITE
+ *  (Zero human emojis • 100% offline • Strict scholarly accuracy)
+ * ===================================================================== */
+
+// --- Shared Haptic Helper ---
+function simVibrate(pattern) {
+  try {
+    if (state.hapticsEnabled && typeof navigator !== "undefined" && navigator.vibrate) {
+      navigator.vibrate(pattern);
+    }
+  } catch(e) {}
+}
+
+// --- 1. Visual 7-Segment Golden Lap Ring (Feature 10) ---
+function buildLapRingSVG(activeLap, totalLaps = 7, labelPrefix = "الشوط") {
+  const cx = 27, cy = 27, r = 21;
+  const gap = 8;
+  const seg = (360 / totalLaps) - gap;
+  let paths = "";
+  for (let i = 0; i < totalLaps; i++) {
+    const startDeg = -90 + i * (360 / totalLaps) + gap / 2;
+    const endDeg = startDeg + seg;
+    const rad = d => d * Math.PI / 180;
+    const x1 = cx + r * Math.cos(rad(startDeg));
+    const y1 = cy + r * Math.sin(rad(startDeg));
+    const x2 = cx + r * Math.cos(rad(endDeg));
+    const y2 = cy + r * Math.sin(rad(endDeg));
+    const done = i < activeLap;
+    const col = done ? "#d9a319" : "rgba(15,76,58,0.22)";
+    paths += `<path d="M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${r} ${r} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round" />`;
+  }
+  return `
+    <div class="sim-lap-ring-wrap">
+      <svg class="sim-lap-ring" viewBox="0 0 54 54" aria-label="تقدّم الأشواط">
+        ${paths}
+        <text x="27" y="32" text-anchor="middle" font-size="14" font-weight="900" fill="var(--primary)">${activeLap}/${totalLaps}</text>
+      </svg>
+      <div style="font-size:0.82rem; line-height:1.55;">
+        <strong style="color:var(--primary);">◈ ${labelPrefix} ${activeLap} من ${totalLaps}</strong>
+        <div style="color:var(--text-muted); font-size:0.78rem;">تكتمل المقاطع السبعة باللون الذهبي مع تقدّم الأشواط.</div>
+      </div>
+    </div>
+  `;
+}
+
+// --- 2. Profile Reflection Strip on Map (Feature 3) ---
+function buildSimProfileBar(mode) {
+  const nusukMap = { umrah: "عمرة", tamattu: "تمتع", qiran: "قران", ifrad: "إفراد" };
+  const nName = nusukMap[state.nusuk] || "عمرة";
+  const isMale = (state.gender || "male") === "male";
+  let extra = "";
+  if (mode === "tawaf") {
+    extra = isMale
+      ? "الأشواط 1–3: رَمَل واضطباع في طواف القدوم/العمرة"
+      : "مشي معتدل للمرأة (لا رَمَل ولا اضطباع)";
+  } else if (mode === "sai") {
+    const saiCount = state.nusuk === "tamattu" ? "سعيان (للعمرة ثم للحج)" : "سعي واحد إن سعى مع القدوم";
+    extra = (isMale ? "هرولة بين العلمين للرجل • " : "مشي معتدل للمرأة (لا هرولة) • ") + (state.nusuk === "umrah" ? "سعي العمرة فقط" : saiCount);
+  } else {
+    extra = state.nusuk === "ifrad"
+      ? "لا هدي واجب على المفرد"
+      : (state.nusuk === "umrah" ? "اختر تمتع/قران/إفراد لبيان مسار الحج" : "الهدي واجب على المتمتع والقارن");
+  }
+  return `
+    <div class="sim-profile-bar" id="simProfileBar">
+      <span class="sim-profile-pill">◈ النسك: ${nName}</span>
+      <span class="sim-profile-pill gold">${isMale ? "◎ رجل" : "◎ امرأة"}</span>
+      <span style="color:var(--text-muted); font-weight:700;">${extra}</span>
+    </div>
+  `;
+}
+
+// --- 3. «أين أنا الآن؟» Fixed Status Card with Simplified/Scholarly Toggle (Feature 9) ---
+const WHERE_NOW_DATA = {
+  tawaf: [
+    { pos: "القدوم من الميقات", act: "الدخول بخشوع وتغطية العورة والتلبية حتى بدء الطواف", dhikr: "لبيك اللهم لبيك...", beg: "اصلَ الحرم بهدوء واقطع التلبية عند بدء الطواف.", sch: "تُقطع التلبية في العمرة عند البدء بالطواف، وفي الحج عند أول حصاة من جمرة العقبة يوم النحر." },
+    { pos: "الحجر الأسود (البداية)", act: "استقباله/الإشارة باليمنى والكعبة على اليسار", dhikr: "بسم الله، الله أكبر", beg: "اجعل الكعبة على يسارك وارفع يدك اليمنى إن لم تتمكن من الاستلام.", sch: "السنة استلامه وتقبيله إن تيسّر دون أذى، وإلا الإشارة إليه باليد اليمنى والتكبير." },
+    { pos: "حول الكعبة (خارج حجر إسماعيل)", act: "إتمام الشوط خارج الحِجر مع الذكر والدعاء", dhikr: "لا يوجد ذكر مخصوص للشوط", beg: "مرّ دائماً خارج حجر إسماعيل لأنه جزء من الكعبة.", sch: "من دخل داخل حجر إسماعيل لم يصح شوطه لأنه من البيت؛ ويدعو الطائف بما تيسّر من خير." },
+    { pos: "الركن اليماني ← الحجر الأسود", act: "استلام اليماني إن أمكن وتكرار الدعاء بين الركنين", dhikr: "ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار", beg: "بين الركن اليماني والحجر الأسود قل هذا الدعاء الثابت.", sch: "الركن اليماني يُستلم باليد عند التيسّر ولا يُقبّل ولا يُشار إليه من بعيد." }
+  ],
+  sai: [
+    { pos: "الصفا (البداية)", act: "الصعود/المحاذاة واستقبال القبلة ورفع اليدين", dhikr: "إن الصفا والمروة من شعائر الله...", beg: "ابدأ بالصفا لأن النبي ﷺ قال: نبدأ بما بدأ الله به.", sch: "يُشرع التهليل والتكبير ثلاثاً والدعاء مستقبلاً الكعبة، ثم ينزل إلى المروة." },
+    { pos: "المسعى والعلمان الأخضران", act: "المشي مع الذكر والدعاء (هرولة للرجل بين العلمين)", dhikr: "رب اغفر وارحم إنك أنت الأعز الأكرم (يُستحب)", beg: "الرجل يسرع بين العلمين الأخضرين فقط، والمرأة تمشي بهدوء.", sch: "السعي سبعة أشواط: الذهاب شوط والرجوع شوط، والختام عند المروة." }
+  ],
+  map: [
+    { pos: "منى (يوم 8 – التروية)", act: "الإحرام بالحج للمتمتع والمبيت بمنى وصلاة 5 صلوات قصراً", dhikr: "لبيك اللهم حجاً (للمتمتع)", beg: "ابقَ في منى يوم 8 وليلة 9 وتأهب ليوم عرفة.", sch: "المبيت بمنى ليلة 9 سنة عند الجمهور، وتُصلى الظهر والعصر والعشاء قصراً بلا جمع." },
+    { pos: "عرفات (يوم 9)", act: "الوقوف داخل حدود عرفة والتفرغ للدعاء والذكر", dhikr: "لا إله إلا الله وحده لا شريك له...", beg: "أهم ركن في الحج؛ تأكد أنك داخل حدود عرفات حتى الغروب.", sch: "يُصلى الظهر والعصر جمع تقديم وقصراً، ويستمر الوقوف حتى غروب الشمس." },
+    { pos: "مزدلفة (ليلة 10)", act: "جمع المغرب والعشاء تأخيراً والمبيت حتى الفجر", dhikr: "الدعاء عند المشعر الحرام بعد الفجر", beg: "اجمع المغرب والعشاء ونَم مبكراً استعداداً ليوم النحر.", sch: "المبيت واجب، ويرخص للضعفاء والنساء بالانصراف بعد منتصف الليل." },
+    { pos: "منى / الجمرات (يوم 10 – النحر)", act: "رمي جمرة العقبة، الهدي، الحلق/التقصير", dhikr: "الله أكبر (مع كل حصاة)", beg: "الترتيب سنة: الرمي، ثم الهدي، ثم الحلق أو التقصير.", sch: "بأحد الاثنين (الرمي أو الحلق) يحصل التحلل الأول على الراجح، ويبقى قربان الزوجة حتى الإفاضة." },
+    { pos: "مكة (طواف وسعي الإفاضة)", act: "طواف 7 أشواط وسعي الحج (حسب النسك)", dhikr: "الذكر والدعاء بما تيسّر", beg: "ركن من أركان الحج لا يتم الحج إلا به، وبه يحصل التحلل الأكبر.", sch: "يُجزئ عن طواف الوداع عند السفر إن أخّره إليه، ويستحب أداؤه يوم النحر إن تيسّر." },
+    { pos: "منى (أيام التشريق 11–13)", act: "المبيت بمنى ورمي الجمرات الثلاث بعد الزوال", dhikr: "الله أكبر مع كل حصاة + الدعاء بعد الصغرى والوسطى", beg: "ابدأ بالصغرى ثم الوسطى ثم العقبة، وادعُ بعد الأولى والثانية فقط.", sch: "يُجاز التعجل في اليوم 12 لمن خرج من منى قبل غروب الشمس." },
+    { pos: "مكة (طواف الوداع)", act: "آخر العهد بالبيت سبعة أشواط قبل السفر", dhikr: "الذكر والدعاء بما تيسّر", beg: "اجعله آخر عملك قبل مغادرة مكة (وتُعفى منه الحائض والنفساء).", sch: "طواف الوداع واجب على غير الحائض والنفساء، ولا يُترك إلا بعذر شرعي." }
+  ]
+};
+
+function renderWhereNowCard(mode, idx) {
+  const arr = WHERE_NOW_DATA[mode] || [];
+  const item = arr[Math.min(idx, arr.length - 1)] || arr[0];
+  if (!item) return "";
+  const isSch = state.level === "scholarly";
+  return `
+    <div class="where-now-card" id="whereNowCard">
+      <div class="where-now-head">
+        <strong style="color:var(--primary); font-size:0.9rem;">◎ أين أنا الآن؟</strong>
+        <div style="display:flex; gap:5px;">
+          <button type="button" class="chip-btn ${!isSch ? "active" : ""}" data-wnlvl="beginner">مبسّط</button>
+          <button type="button" class="chip-btn ${isSch ? "active" : ""}" data-wnlvl="scholarly">متأصّل</button>
+        </div>
+      </div>
+      <div class="where-now-grid">
+        <div class="where-now-cell"><small>⌖ الموضع الحالي</small><span>${item.pos}</span></div>
+        <div class="where-now-cell"><small>✓ العمل المطلوب</small><span>${item.act}</span></div>
+        <div class="where-now-cell"><small>✦ الذكر المأثور</small><span>${item.dhikr}</span></div>
+      </div>
+      <p style="margin:8px 0 0; font-size:0.84rem; line-height:1.65; color:var(--text-muted);">
+        <strong style="color:var(--primary);">${isSch ? "التأصيل:" : "التوجيه:"}</strong> ${isSch ? item.sch : item.beg}
+      </p>
+    </div>
+  `;
+}
+
+function bindWhereNowToggle(container) {
+  container.querySelectorAll("[data-wnlvl]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.level = btn.dataset.wnlvl;
+      saveState();
+      if (typeof syncSettingsUI === "function") syncSettingsUI();
+      renderSim();
+    });
+  });
+}
+
+// --- 4. Walk-Yourself Interactive Mode (Feature 2) ---
+let walkModeOn = false;
+let walkStepIdx = 0;
+let walkAnswered = null; // null | "ok" | "bad"
+
+const WALK_STEPS = {
+  tawaf: [
+    { deg: 76, label: "محاذاة الحجر الأسود", q: "أنت الآن عند الحجر الأسود؛ كيف تبدأ الشوط الأول؟", opts: ["أجعل الكعبة على يساري وأستلم/أشير باليمنى وأكبّر", "أجعل الكعبة على يميني وأبدأ من باب الكعبة"], ans: 0, why: "يبدأ الطواف من محاذاة الحجر الأسود والكعبة عن اليسار مع التكبير." },
+    { deg: -30, label: "موازاة حِجر إسماعيل", q: "وصلت إلى حِجر إسماعيل؛ من أين تمر؟", opts: ["أدخل من داخله لاختصار المسافة", "أمرّ من خارج الحِجر لأنّه جزء من الكعبة"], ans: 1, why: "حِجر إسماعيل جزء من الكعبة المشرفة؛ والمرور من داخله لا يُجزئ عن الشوط." },
+    { deg: -165, label: "الركن اليماني", q: "وصلت إلى الركن اليماني؛ ماذا يُشرع لك هنا؟", opts: ["استلامه باليد إن تيسّر والدعاء بينه وبين الحجر الأسود", "تقبيله أو الإشارة إليه من بعيد"], ans: 0, why: "الركن اليماني يُستلم باليد فقط عند التيسّر، وتُقال بينه وبين الحجر الأسود: ربنا آتنا في الدنيا حسنة..." },
+    { deg: -284, label: "تمام الشوط عند الحجر الأسود", q: "عدت إلى محاذاة الحجر الأسود؛ ماذا تحقق؟", opts: ["اكتمل شوط واحد وتبدأ الشوط التالي إن لم يكن السابع", "انتهى الطواف كله بشوط واحد"], ans: 0, why: "الطواف سبعة أشواط كاملة من الحجر الأسود إلى الحجر الأسود." }
+  ],
+  sai: [
+    { x: 235, y: 520, label: "الصفا (البداية)", q: "أنت على الصفا؛ بأي جهة تبدأ السعي؟", opts: ["أبدأ من الصفا مستقبلاً الكعبة وأكبّر وأدعو", "أبدأ من المروة ثم أعود للصفا"], ans: 0, why: "قال النبي ﷺ: نبدأ بما بدأ الله به؛ فيبدأ السعي من الصفا." },
+    { x: 885, y: 468, label: "العلمان الأخضران", q: "دخلت منطقة العلمين الأخضرين؛ ما الحكم للرجل والمرأة؟", opts: ["يُهرول الرجل فقط، وتمشي المرأة باعتدال", "يُهرول الرجل والمرأة معاً"], ans: 0, why: "الهرولة الشديدة بين العلمين الأخضرين سُنّة للرجال دون النساء." },
+    { x: 1165, y: 445, label: "المروة (نهاية الشوط الأول)", q: "وصلت إلى المروة من الصفا؛ كم شوطاً أتممت؟", opts: ["أتممت شوطاً واحداً (الذهاب شوط والرجوع شوط)", "أتممت شوطين"], ans: 0, why: "من الصفا إلى المروة شوط، ومن المروة إلى الصفا شوط، فينتهي السابع عند المروة." }
+  ]
+};
+
+function renderWalkBox(mode) {
+  if (!walkModeOn || !WALK_STEPS[mode]) return "";
+  const steps = WALK_STEPS[mode];
+  const st = steps[walkStepIdx % steps.length];
+  return `
+    <div class="walk-mode-card" id="walkModeCard">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+        <strong style="color:var(--primary); font-size:0.9rem;">◈ تحرّك بنفسك (${walkStepIdx + 1} / ${steps.length}): ${st.label}</strong>
+        <button type="button" class="small-btn" id="btnWalkNext">${walkStepIdx < steps.length - 1 ? "الخطوة التالية ←" : "↺ إعادة المسار"}</button>
+      </div>
+      <p style="margin:8px 0 4px; font-weight:700; font-size:0.9rem;">${st.q}</p>
+      ${st.opts.map((opt, oi) => {
+        let cls = "walk-opt-btn";
+        if (walkAnswered !== null) {
+          if (oi === st.ans) cls += " correct";
+          else if (walkAnswered === oi) cls += " wrong";
+        }
+        return `<button type="button" class="${cls}" data-wopt="${oi}">${opt}</button>`;
+      }).join("")}
+      ${walkAnswered !== null ? `<div class="${walkAnswered === st.ans ? "what-box" : "warn-box"}" style="margin-top:8px; font-size:0.84rem;">${walkAnswered === st.ans ? "✓ أحسنت! " : "× الصواب: "}${st.why}</div>` : ""}
+    </div>
+  `;
+}
+
+function enhanceMainSimViews(mode) {
+  const box = document.getElementById("simContent");
+  if (!box) return;
+
+  // Insert profile bar at top of simContent
+  if (!box.querySelector("#simProfileBar")) {
+    box.insertAdjacentHTML("afterbegin", buildSimProfileBar(mode));
+  }
+
+  // Insert Walk-Yourself toggle button next to sim-controls
+  const ctrls = box.querySelector(".sim-controls");
+  if (ctrls && (mode === "tawaf" || mode === "sai") && !box.querySelector("#btnWalkToggle")) {
+    const wb = document.createElement("button");
+    wb.type = "button";
+    wb.id = "btnWalkToggle";
+    wb.className = "small-btn " + (walkModeOn ? "gold" : "");
+    wb.textContent = walkModeOn ? "✓ إيقاف تحرّك بنفسك" : "◈ تحرّك بنفسك";
+    wb.addEventListener("click", () => {
+      walkModeOn = !walkModeOn;
+      walkStepIdx = 0; walkAnswered = null;
+      if (walkModeOn && typeof stopSyncedEngine === "function") stopSyncedEngine();
+      simVibrate(18);
+      renderSim();
+    });
+    ctrls.appendChild(wb);
+  }
+
+  // Insert visual 7-lap golden ring in Tawaf & Sa'i
+  if ((mode === "tawaf" || mode === "sai") && !box.querySelector(".sim-lap-ring-wrap")) {
+    const lapVal = mode === "tawaf" ? (typeof tw7Mode !== "undefined" && tw7Mode === "practice7" ? tw7Lap : Math.min(7, Math.max(1, syncPhaseIdx + 1))) : (saiPhaseIdx === 0 ? 1 : 7);
+    const ringHtml = buildLapRingSVG(lapVal, 7, mode === "tawaf" ? "شوط الطواف" : "شوط السعي");
+    const syncBar = box.querySelector(".sync-bar");
+    if (syncBar) syncBar.insertAdjacentHTML("afterend", ringHtml);
+  }
+
+  // Insert Day/Night Interactive Timeline bar on Hajj Map (Feature 4)
+  if (mode === "map" && !box.querySelector("#dnTimeline")) {
+    const dnClasses = ["dn-day", "dn-day", "dn-night", "dn-dawn", "dn-day", "dn-dusk", "dn-day"];
+    const dnLabels = ["8 نهار", "9 عرفة", "ليلة 10", "10 فجر", "الإفاضة", "11–13", "الوداع"];
+    const barHtml = `<div class="day-night-timeline" id="dnTimeline">${MAP_DAYS.map((md, i) => `
+      <button type="button" class="dn-step ${dnClasses[i] || "dn-day"} ${i === mapDayIdx ? "active" : ""}" data-dnday="${i}">◐ ${dnLabels[i] || md.label}</button>
+    `).join("")}</div>`;
+    const wrap = box.querySelector(".real-sim-wrap");
+    if (wrap) wrap.insertAdjacentHTML("beforebegin", barHtml);
+    box.querySelectorAll("[data-dnday]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        simVibrate(15);
+        startMapPlaylist(Number(btn.dataset.dnday));
+      });
+    });
+  }
+
+  // Insert Walk-Yourself interactive question card
+  if (walkModeOn && (mode === "tawaf" || mode === "sai")) {
+    const wHtml = renderWalkBox(mode);
+    if (wHtml && !box.querySelector("#walkModeCard")) {
+      box.insertAdjacentHTML("beforeend", wHtml);
+      const st = WALK_STEPS[mode][walkStepIdx % WALK_STEPS[mode].length];
+      // Move dot to current walk step
+      if (mode === "tawaf" && typeof tawafPointAtAngle === "function") {
+        const [px, py] = tawafPointAtAngle(st.deg);
+        const dot = document.getElementById("tawafSyncDot");
+        if (dot) { dot.setAttribute("cx", px.toFixed(1)); dot.setAttribute("cy", py.toFixed(1)); }
+      } else if (mode === "sai") {
+        const dot = document.getElementById("saiSyncDot");
+        if (dot) { dot.setAttribute("cx", String(st.x)); dot.setAttribute("cy", String(st.y)); }
+      }
+      box.querySelectorAll("[data-wopt]").forEach(ob => {
+        ob.addEventListener("click", () => {
+          walkAnswered = Number(ob.dataset.wopt);
+          simVibrate(walkAnswered === st.ans ? [18, 25, 18] : [60]);
+          renderSim();
+        });
+      });
+      document.getElementById("btnWalkNext")?.addEventListener("click", () => {
+        walkStepIdx = (walkStepIdx + 1) % WALK_STEPS[mode].length;
+        walkAnswered = null;
+        simVibrate(18);
+        renderSim();
+      });
+    }
+  }
+
+  // Insert «أين أنا الآن؟» card
+  if (!box.querySelector("#whereNowCard")) {
+    const wnIdx = mode === "tawaf" ? syncPhaseIdx : (mode === "sai" ? saiPhaseIdx : mapDayIdx);
+    box.insertAdjacentHTML("beforeend", renderWhereNowCard(mode, wnIdx));
+    bindWhereNowToggle(box);
+  }
+}
+
+// Wrap existing renderers cleanly so enhancements apply on every render
+const _v170OrigTawaf = renderTawafSim;
+renderTawafSim = function() {
+  _v170OrigTawaf();
+  enhanceMainSimViews("tawaf");
+};
+
+const _v170OrigSai = renderSaiSim;
+renderSaiSim = function() {
+  _v170OrigSai();
+  enhanceMainSimViews("sai");
+};
+
+const _v170OrigMap = renderMapSim;
+renderMapSim = function() {
+  _v170OrigMap();
+  enhanceMainSimViews("map");
+};
+
+// --- 5. Dedicated Jamarat 3-Basin Interactive Simulator (Feature 5) ---
+let jamDayMode = "tashriq"; // "nahr" | "tashriq"
+let jamCounts = [0, 0, 0]; // [sughra, wusta, aqabah]
+let jamActiveIdx = 0;
+let jamLastThrowTs = 0;
+
+function renderJamaratSim() {
+  const box = document.getElementById("simContent");
+  if (!box) return;
+  const isNahr = jamDayMode === "nahr";
+  if (isNahr) jamActiveIdx = 2;
+  const names = ["الجمرة الصغرى", "الجمرة الوسطى", "جمرة العقبة (الكبرى)"];
+  const curCount = jamCounts[jamActiveIdx];
+  const canThrow = curCount < 7;
+  const isAllDone = isNahr ? jamCounts[2] === 7 : (jamCounts[0] === 7 && jamCounts[1] === 7 && jamCounts[2] === 7);
+
+  const basin = (idx, cx, title, done) => {
+    const active = jamActiveIdx === idx;
+    const disabled = isNahr && idx !== 2;
+    const fill = disabled ? "#cbd5d1" : (done ? "#148c56" : (active ? "#d9a319" : "#e5e0d4"));
+    const stroke = active ? "#0f4c3a" : "#7c7260";
+    return `
+      <g style="cursor:${disabled ? "not-allowed" : "pointer"}; opacity:${disabled ? "0.4" : "1"};" data-jbasin="${idx}">
+        <ellipse cx="${cx}" cy="240" rx="88" ry="52" fill="${fill}" stroke="${stroke}" stroke-width="${active ? "6" : "3"}" />
+        <rect x="${cx - 10}" y="182" width="20" height="62" rx="6" fill="#4f4a42" />
+        <text x="${cx}" y="275" text-anchor="middle" font-size="16" font-weight="900" fill="${done ? "#fff" : "#1d2621"}">${jamCounts[idx]} / 7</text>
+        <rect x="${cx - 72}" y="302" width="144" height="30" rx="9" fill="rgba(15,76,58,0.9)" />
+        <text x="${cx}" y="323" text-anchor="middle" font-size="14" font-weight="800" fill="#ffd97d">${title}</text>
+      </g>
+    `;
+  };
+
+  box.innerHTML = `
+    <div style="display:flex; gap:6px; margin-bottom:8px;">
+      <button type="button" class="chip-btn ${isNahr ? "active" : ""}" id="jamModeNahr" style="flex:1;">◈ يوم النحر (10): العقبة فقط (7)</button>
+      <button type="button" class="chip-btn ${!isNahr ? "active" : ""}" id="jamModeTash" style="flex:1;">✦ التشريق (11–13): الثلاث (21)</button>
+    </div>
+    <div class="real-sim-wrap" style="background:linear-gradient(180deg,#e9f1ec 0%,#f5efe2 100%); padding:10px; border-radius:14px;">
+      <svg viewBox="0 0 640 360" aria-label="محاكي رمي الجمرات الثلاث">
+        <text x="320" y="34" text-anchor="middle" font-size="18" font-weight="900" fill="#0f4c3a">◆ الترتيب الصحيح: الصغرى ← الوسطى ← العقبة</text>
+        <!-- Qiblah Arrow (after Sughra & Wusta) -->
+        <g opacity="${(!isNahr && jamActiveIdx < 2 && jamCounts[jamActiveIdx] === 7) ? "1" : "0.28"}">
+          <line x1="120" y1="112" x2="120" y2="62" stroke="#148c56" stroke-width="6" />
+          <polygon points="120,48 106,72 134,72" fill="#148c56" />
+          <text x="195" y="84" font-size="14" font-weight="800" fill="#0f4c3a">اتجاه القبلة (للدعاء بعد الصغرى والوسطى)</text>
+        </g>
+        <!-- Order Arrows -->
+        <line x1="205" y1="240" x2="228" y2="240" stroke="#0f4c3a" stroke-width="4" stroke-dasharray="6 4" />
+        <line x1="412" y1="240" x2="435" y2="240" stroke="#0f4c3a" stroke-width="4" stroke-dasharray="6 4" />
+        ${basin(0, 112, "1. الصغرى", jamCounts[0] === 7)}
+        ${basin(1, 320, "2. الوسطى", jamCounts[1] === 7)}
+        ${basin(2, 528, "3. العقبة", jamCounts[2] === 7)}
+      </svg>
+    </div>
+
+    <div class="card" style="text-align:center; margin-top:10px;">
+      <strong style="display:block; color:var(--primary); font-size:1.05rem;">◆ ${names[jamActiveIdx]} — ${curCount} / 7 حصيات</strong>
+      <div class="pebble-row">
+        ${[0,1,2,3,4,5,6].map(i => `<div class="pebble-dot ${i < curCount ? "thrown" : ""} ${i === curCount - 1 && Date.now() - jamLastThrowTs < 600 ? "pebble-anim" : ""}">${i < curCount ? "✓" : i + 1}</div>`).join("")}
+      </div>
+      <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:8px;">
+        <button type="button" class="small-btn gold" id="btnThrowPebble" ${canThrow ? "" : "disabled"} style="min-width:170px; font-size:0.98rem;">
+          ${canThrow ? "◎ رمي حصاة («الله أكبر»)" : "✓ اكتملت 7 حصيات"}
+        </button>
+        <button type="button" class="small-btn" id="btnResetJamarat">↺ إعادة التمرين</button>
+      </div>
+      ${curCount > 0 ? `<div style="margin-top:8px; font-weight:800; color:var(--primary); font-size:0.9rem;">الذكر عند كل رمية: «الله أكبر»</div>` : ""}
+      ${jamActiveIdx < 2 && curCount === 7 ? `
+        <div class="qiblah-dua-box">
+          <strong>✓ اكتمل رمي ${names[jamActiveIdx]}:</strong> تقدّم واجعلها خلفك، واستقبل القبلة رافعاً يديك وادعُ الله طويلاً بما شئت، ثم انتقل للجمرة التالية.
+        </div>
+      ` : ""}
+      ${jamActiveIdx === 2 && curCount === 7 ? `
+        <div class="qiblah-dua-box no-dua">
+          <strong>× لا يُوقف للدعاء بعد جمرة العقبة:</strong> انصرف مباشرة بعد إتمام السبع حصيات اتباعاً لهدي النبي ﷺ.
+        </div>
+      ` : ""}
+      ${isAllDone ? `<div class="what-box" style="margin-top:8px;">✓ أحسنت! أتممت تدريب رمي الجمرات بنجاح.</div>` : ""}
+    </div>
+  `;
+
+  document.getElementById("jamModeNahr")?.addEventListener("click", () => {
+    jamDayMode = "nahr"; jamActiveIdx = 2; jamCounts = [0,0,0]; renderJamaratSim();
+  });
+  document.getElementById("jamModeTash")?.addEventListener("click", () => {
+    jamDayMode = "tashriq"; jamActiveIdx = 0; jamCounts = [0,0,0]; renderJamaratSim();
+  });
+  box.querySelectorAll("[data-jbasin]").forEach(g => {
+    g.addEventListener("click", () => {
+      const idx = Number(g.dataset.jbasin);
+      if (isNahr && idx !== 2) return;
+      jamActiveIdx = idx;
+      simVibrate(15);
+      renderJamaratSim();
+    });
+  });
+  document.getElementById("btnThrowPebble")?.addEventListener("click", () => {
+    if (jamCounts[jamActiveIdx] >= 7) return;
+    jamCounts[jamActiveIdx]++;
+    jamLastThrowTs = Date.now();
+    simVibrate([20]);
+    if (jamCounts[jamActiveIdx] === 7) {
+      simVibrate([25, 35, 25]);
+      showToast(`اكتمل رمي ${names[jamActiveIdx]} ✓`);
+    }
+    renderJamaratSim();
+  });
+  document.getElementById("btnResetJamarat")?.addEventListener("click", () => {
+    jamCounts = [0,0,0]; jamActiveIdx = isNahr ? 2 : 0; renderJamaratSim();
+  });
+}
+
+// --- 6. «اكتشف الخطأ على الخريطة» Lab (Feature 6) ---
+let labIdx = 0;
+let labScore = 0;
+let labPicked = null; // null | "ok" | "bad"
+
+const MISTAKES_LAB_CASES = [
+  {
+    title: "أين الخطأ في هذا الطواف؟",
+    prompt: "المسار المبيّن يمر بموضع غير جائز. المس الدائرة الحمراء التي تمثّل الخطأ:",
+    img: "mataf", vb: "0 0 1152 864",
+    hotspots: [
+      { id: "h_hijr", cx: 482, cy: 390, r: 42, wrong: true, label: "المرور داخل حِجر إسماعيل" },
+      { id: "h_hajar", cx: 576, cy: 525, r: 40, wrong: false, label: "البدء من الحجر الأسود" },
+      { id: "h_yamani", cx: 496, cy: 472, r: 36, wrong: false, label: "الركن اليماني" }
+    ],
+    explain: "حِجر إسماعيل جزء من الكعبة المشرفة؛ ومن طاف من داخله لم يصح شوطه، ويجب الطواف من خارجه."
+  },
+  {
+    title: "أين الخطأ في بداية الطواف؟",
+    prompt: "حاج يريد بدء الشوط الأول؛ أي نقطة تمثّل بداية خاطئة للطواف؟",
+    img: "mataf", vb: "0 0 1152 864",
+    hotspots: [
+      { id: "h_door", cx: 642, cy: 448, r: 40, wrong: true, label: "البدء من باب الكعبة" },
+      { id: "h_hajar2", cx: 576, cy: 525, r: 40, wrong: false, label: "الحجر الأسود (البداية الصحيحة)" }
+    ],
+    explain: "يبدأ كل شوط من محاذاة الحجر الأسود، ولا يصح احتساب الشوط إذا بدأ من باب الكعبة أو غيره."
+  },
+  {
+    title: "أين الخطأ في هذا السعي؟",
+    prompt: "يظهر شريط الهرولة ممتداً؛ أي موضع يمثّل خطأً شائعاً في السعي؟",
+    img: "masa", vb: "0 0 1344 756",
+    hotspots: [
+      { id: "s_all", cx: 460, cy: 498, r: 46, wrong: true, label: "الهرولة خارج العلمين الأخضرين" },
+      { id: "s_green", cx: 885, cy: 468, r: 46, wrong: false, label: "العلمان الأخضران (موضع الهرولة للرجال)" }
+    ],
+    explain: "الهرولة سُنّة للرجال بين العلمين الأخضرين فقط، وليست في كامل المسعى من الصفا إلى المروة."
+  },
+  {
+    title: "أين الخطأ في نهاية السعي؟",
+    prompt: "أنهى معتمر الشوط السابع وتوقف عند إحدى النقطتين؛ أي توقف خاطئ؟",
+    img: "masa", vb: "0 0 1344 756",
+    hotspots: [
+      { id: "s_safa_end", cx: 235, cy: 520, r: 46, wrong: true, label: "إنهاء السعي السابع عند الصفا" },
+      { id: "s_marwah_end", cx: 1165, cy: 445, r: 46, wrong: false, label: "إنهاء السعي السابع عند المروة" }
+    ],
+    explain: "يبدأ السعي بالصفا، الذهاب شوط والرجوع شوط، لذا يُختم الشوط السابع دائماً عند المروة."
+  },
+  {
+    title: "أين الخطأ في الدعاء بعد الرمي؟",
+    prompt: "أنهى حاج رمي الجمرات الثلاث في أيام التشريق؛ أين الخطأ؟",
+    svgType: "jamarat_dua",
+    explain: "لا يُوقف للدعاء بعد جمرة العقبة، إنما يُوقف مستقبلاً القبلة للدعاء بعد الجمرة الصغرى والوسطى فقط."
+  },
+  {
+    title: "أين الخطأ في حدود عرفات؟",
+    prompt: "أراد حاج الوقوف يوم التاسع؛ أي نقطة تقع خارج حدود عرفات (بطن عرنة)؟",
+    img: "mashair", vb: "0 0 1344 756",
+    hotspots: [
+      { id: "m_uranah", cx: 940, cy: 470, r: 46, wrong: true, label: "خارج حدود عرفات (وادي عرنة)" },
+      { id: "m_arafat", cx: 1124, cy: 468, r: 46, wrong: false, label: "داخل حدود مشعر عرفات" }
+    ],
+    explain: "يجب التأكد من الدخول داخل حدود عرفات؛ فقد قال النبي ﷺ: «عرفة كلها موقف، وارفعوا عن بطن عرنة»."
+  }
+];
+
+function renderMistakesLabSim() {
+  const box = document.getElementById("simContent");
+  if (!box) return;
+  const c = MISTAKES_LAB_CASES[labIdx % MISTAKES_LAB_CASES.length];
+
+  let svgBody = "";
+  if (c.svgType === "jamarat_dua") {
+    svgBody = `
+      <svg viewBox="0 0 640 300" aria-label="اختبار خطأ الدعاء بعد الجمرات">
+        <rect x="0" y="0" width="640" height="300" fill="#eef3ef" />
+        <ellipse cx="120" cy="170" rx="70" ry="42" fill="#e5e0d4" stroke="#0f4c3a" stroke-width="3" />
+        <text x="120" y="176" text-anchor="middle" font-size="15" font-weight="800" fill="#0f4c3a">الصغرى</text>
+        <ellipse cx="320" cy="170" rx="70" ry="42" fill="#e5e0d4" stroke="#0f4c3a" stroke-width="3" />
+        <text x="320" y="176" text-anchor="middle" font-size="15" font-weight="800" fill="#0f4c3a">الوسطى</text>
+        <ellipse cx="520" cy="170" rx="70" ry="42" fill="#e5e0d4" stroke="#0f4c3a" stroke-width="3" />
+        <text x="520" y="176" text-anchor="middle" font-size="15" font-weight="800" fill="#0f4c3a">العقبة</text>
+        <g class="lab-hotspot" data-labok="0">
+          <circle cx="120" cy="86" r="28" fill="rgba(20,140,86,0.22)" stroke="#148c56" stroke-width="4" />
+          <text x="120" y="92" text-anchor="middle" font-size="14" font-weight="900" fill="#0f4c3a">دعاء</text>
+        </g>
+        <g class="lab-hotspot" data-labok="0">
+          <circle cx="320" cy="86" r="28" fill="rgba(20,140,86,0.22)" stroke="#148c56" stroke-width="4" />
+          <text x="320" y="92" text-anchor="middle" font-size="14" font-weight="900" fill="#0f4c3a">دعاء</text>
+        </g>
+        <g class="lab-hotspot" data-labok="1">
+          <circle cx="520" cy="86" r="30" fill="${labPicked === "ok" ? "rgba(20,140,86,0.35)" : "rgba(192,57,43,0.24)"}" stroke="${labPicked === "ok" ? "#148c56" : "#c0392b"}" stroke-width="5" />
+          <text x="520" y="92" text-anchor="middle" font-size="14" font-weight="900" fill="#7c1d13">دعاء؟</text>
+        </g>
+      </svg>
+    `;
+  } else {
+    svgBody = `
+      <svg viewBox="${c.vb}" aria-label="${c.title}">
+        <image href="${SIM_IMGS[c.img]}" x="0" y="0" width="${c.vb.split(" ")[2]}" height="${c.vb.split(" ")[3]}" preserveAspectRatio="xMidYMid slice" />
+        ${c.hotspots.map(h => `
+          <g class="lab-hotspot" data-labok="${h.wrong ? "1" : "0"}">
+            <circle cx="${h.cx}" cy="${h.cy}" r="${h.r}" fill="${labPicked && h.wrong ? "rgba(20,140,86,0.35)" : "rgba(217,163,25,0.30)"}" stroke="${labPicked && h.wrong ? "#148c56" : "#c0392b"}" stroke-width="6" />
+            <text x="${h.cx}" y="${h.cy + 8}" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">؟</text>
+          </g>
+        `).join("")}
+      </svg>
+    `;
+  }
+
+  box.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
+      <span class="sim-profile-pill">✕ سؤال ${labIdx + 1} / ${MISTAKES_LAB_CASES.length}</span>
+      <span class="sim-profile-pill gold">★ النتيجة: ${labScore} / ${MISTAKES_LAB_CASES.length}</span>
+    </div>
+    <div class="card" style="margin-bottom:8px; padding:10px 12px;">
+      <strong style="color:var(--primary); display:block;">${c.title}</strong>
+      <span style="font-size:0.86rem; color:var(--text-muted);">${c.prompt}</span>
+    </div>
+    <div class="real-sim-wrap">${svgBody}</div>
+    ${labPicked ? `
+      <div class="${labPicked === "ok" ? "what-box" : "warn-box"}" style="margin-top:10px;">
+        <strong>${labPicked === "ok" ? "✓ أصبت! هذا هو موضع الخطأ." : "× ليس هذا هو الخطأ؛ راجع المعلومة التالية:"}</strong>
+        <p style="margin:6px 0 0; line-height:1.7;">${c.explain}</p>
+      </div>
+    ` : ""}
+    <div class="sim-controls" style="margin-top:10px;">
+      <button type="button" class="small-btn gold" id="btnLabNext">${labIdx < MISTAKES_LAB_CASES.length - 1 ? "السؤال التالي ←" : "↺ إعادة المختبر من البداية"}</button>
+    </div>
+  `;
+
+  box.querySelectorAll("[data-labok]").forEach(el => {
+    el.addEventListener("click", () => {
+      if (labPicked !== null) return;
+      const isRight = el.dataset.labok === "1";
+      labPicked = isRight ? "ok" : "bad";
+      if (isRight) labScore++;
+      simVibrate(isRight ? [18, 28, 18] : [65]);
+      renderMistakesLabSim();
+    });
+  });
+
+  document.getElementById("btnLabNext")?.addEventListener("click", () => {
+    if (labIdx < MISTAKES_LAB_CASES.length - 1) {
+      labIdx++;
+    } else {
+      labIdx = 0; labScore = 0;
+    }
+    labPicked = null;
+    renderMistakesLabSim();
+  });
+}
+
+// --- 7. Ihram & Miqat Step-by-Step Simulator (Feature 7 — Geometric Diagrams Only) ---
+let ihramStep = 0;
+let ihramMiqatIdx = 0;
+let ihramDrape = "normal"; // "normal" | "idtiba"
+let ihramTalbiyahCount = 0;
+
+const IHRAM_MIQATS = [
+  { name: "ذو الحليفة (أبيار علي)", who: "لأهل المدينة ومن مرّ بها", note: "أبعد المواقيت عن مكة، ويُحرم منه كل من مرّ به قاصداً النسك." },
+  { name: "الجحفة (قرب رابغ)", who: "لأهل الشام ومصر والمغرب العربي ومن مرّ بها", note: "يُحرم المسافر جوّاً بمحاذاتها قبل مجاوزتها." },
+  { name: "قرن المنازل (السيل الكبير)", who: "لأهل نجد والطائف ومن مرّ بها", note: "ميقات منصوص عليه في الصحيحين." },
+  { name: "يلملم (السعدية)", who: "لأهل اليمن ومن مرّ بها", note: "ميقات أهل اليمن ومن أتى عليه من غير أهله." },
+  { name: "ذات عرق", who: "لأهل العراق والمشرق ومن مرّ بها", note: "ثبت عن عمر رضي الله عنه أنه وقّته لأهل العراق، وهو معتبر بإجماع أهل العلم." }
+];
+
+function renderIhramSim() {
+  const box = document.getElementById("simContent");
+  if (!box) return;
+  const m = IHRAM_MIQATS[ihramMiqatIdx];
+  const nIntent = {
+    umrah: "لبيك اللهم عمرة",
+    tamattu: "لبيك اللهم عمرة متمتعاً بها إلى الحج",
+    qiran: "لبيك اللهم عمرة وحجاً",
+    ifrad: "لبيك اللهم حجاً"
+  }[state.nusuk || "umrah"];
+
+  let bodyHtml = "";
+  if (ihramStep === 0) {
+    bodyHtml = `
+      <div class="card">
+        <strong style="color:var(--primary); display:block; margin-bottom:8px;">1. اختر الميقات المكاني:</strong>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
+          ${IHRAM_MIQATS.map((mq, i) => `<button type="button" class="chip-btn ${i === ihramMiqatIdx ? "active" : ""}" data-imiq="${i}">${mq.name}</button>`).join("")}
+        </div>
+        <div class="what-box">
+          <strong>⌖ ${m.name}</strong>
+          <p style="margin:5px 0 0; line-height:1.7;"><strong>لمن هو؟</strong> ${m.who}.<br>${m.note}</p>
+        </div>
+      </div>
+    `;
+  } else if (ihramStep === 1) {
+    const isIdt = ihramDrape === "idtiba";
+    bodyHtml = `
+      <div class="card">
+        <strong style="color:var(--primary); display:block; margin-bottom:8px;">2. مخطط هندسي مبسّط للإزار والرداء (للرجل):</strong>
+        <div style="display:flex; gap:6px; margin-bottom:10px;">
+          <button type="button" class="chip-btn ${!isIdt ? "active" : ""}" id="btnDrapeNormal" style="flex:1;">◈ الوضع العادي (تغطية الكتفين)</button>
+          <button type="button" class="chip-btn ${isIdt ? "active" : ""}" id="btnDrapeIdt" style="flex:1;">✦ الاضطباع (كشف الكتف الأيمن)</button>
+        </div>
+        <div style="background:#f4efe4; border-radius:12px; padding:12px; text-align:center;">
+          <svg viewBox="0 0 360 190" style="max-width:340px; width:100%;" aria-label="مخطط هندسي للرداء والإزار">
+            <!-- Shoulders outline (abstract geometric trapezoid, NO human face/head/body) -->
+            <rect x="90" y="24" width="180" height="72" rx="18" fill="${isIdt ? "#e7dfd0" : "#ffffff"}" stroke="#0f4c3a" stroke-width="3" />
+            ${isIdt
+              ? `<path d="M 90 92 L 245 24 L 270 24 L 270 96 L 90 96 Z" fill="#ffffff" stroke="#d9a319" stroke-width="4" />
+                 <text x="118" y="64" font-size="12" font-weight="900" fill="#9f2d2d">يمين</text>
+                 <text x="118" y="79" font-size="10" font-weight="800" fill="#9f2d2d">(مكشوف)</text>
+                 <text x="220" y="66" font-size="12" font-weight="900" fill="#0f4c3a">يسار مغطّى</text>`
+              : `<path d="M 90 24 L 270 24 L 270 96 L 90 96 Z" fill="#ffffff" stroke="#148c56" stroke-width="4" />
+                 <text x="180" y="66" text-anchor="middle" font-size="14" font-weight="900" fill="#0f4c3a">الرداء يغطي الكتفين معاً</text>`
+            }
+            <!-- Waist Izar block -->
+            <rect x="108" y="108" width="144" height="62" rx="8" fill="#ffffff" stroke="#0f4c3a" stroke-width="3" />
+            <text x="180" y="144" text-anchor="middle" font-size="14" font-weight="800" fill="#0f4c3a">الإزار (يستر الأسفل)</text>
+          </svg>
+        </div>
+        <p style="margin:8px 0 0; font-size:0.85rem; line-height:1.7;">
+          ${isIdt
+            ? "<strong>الاضطباع:</strong> جعل وسط الرداء تحت الإبط الأيمن وطرفيه على الكتف الأيسر — يُسنّ للرجل فقط في <strong>طواف القدوم أو طواف العمرة</strong>، ثم يُغطّى الكتف عند صلاة ركعتي الطواف."
+            : "<strong>الوضع العادي:</strong> في سائر أحوال الإحرام والصلاة تُغطّى الكتفان. وأما المرأة فتحرم بما شاءت من لباس شرعي ساتر دون نقاب أو قفازين (وتسدل على وجهها عند مرور الرجال الأجانب)."}
+        </p>
+      </div>
+    `;
+  } else if (ihramStep === 2) {
+    bodyHtml = `
+      <div class="card">
+        <strong style="color:var(--primary); display:block; margin-bottom:8px;">3. النية والدخول في النسك (النسك المختار حالياً):</strong>
+        <div class="what-box" style="text-align:center; padding:16px;">
+          <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:6px;">صيغة الإهلال:</div>
+          <strong style="font-size:1.2rem; color:var(--primary);">«${nIntent}»</strong>
+        </div>
+        <p style="margin:8px 0 0; font-size:0.85rem; line-height:1.7;">الإحرام هو نية الدخول في النسك بالقلب مع الإهلال بها عند الميقات (وليس مجرد لبس الإزار والرداء). ويمكنك تغيير نوع النسك من الصفحة الرئيسية لتظهر الصيغة الموافقة لك.</p>
+      </div>
+    `;
+  } else {
+    bodyHtml = `
+      <div class="card" style="text-align:center;">
+        <strong style="color:var(--primary); display:block; margin-bottom:8px;">4. التلبية ووقتها:</strong>
+        <div style="padding:14px; border-radius:12px; background:rgba(15,76,58,0.08); border:1.5px solid var(--primary); font-size:1.05rem; font-weight:800; line-height:2; color:var(--primary);">
+          لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لاَ شَرِيكَ لَكَ لَبَّيْكَ،<br>إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لاَ شَرِيكَ لَكَ
+        </div>
+        <div style="margin:10px 0;">
+          <button type="button" class="small-btn gold" id="btnTalbiyahTap">◎ ترديد التلبية (${ihramTalbiyahCount})</button>
+        </div>
+        <p style="margin:6px 0 0; font-size:0.84rem; line-height:1.7; text-align:right;">
+          يرفع الرجل صوته بها، وتُسمع المرأة نفسها فقط دون رفع الصوت. وتُقطع في العمرة عند بدء الطواف، وفي الحج عند أول حصاة من جمرة العقبة يوم النحر.
+        </p>
+      </div>
+    `;
+  }
+
+  box.innerHTML = `
+    <div class="ihram-steps-bar">
+      <button type="button" class="ihram-step-btn ${ihramStep === 0 ? "active" : ""}" data-istep="0">1. الميقات</button>
+      <button type="button" class="ihram-step-btn ${ihramStep === 1 ? "active" : ""}" data-istep="1">2. اللباس</button>
+      <button type="button" class="ihram-step-btn ${ihramStep === 2 ? "active" : ""}" data-istep="2">3. النية</button>
+      <button type="button" class="ihram-step-btn ${ihramStep === 3 ? "active" : ""}" data-istep="3">4. التلبية</button>
+    </div>
+    ${bodyHtml}
+    <div class="sim-controls" style="margin-top:8px;">
+      <button type="button" class="small-btn" id="btnIhramPrev" ${ihramStep === 0 ? "disabled" : ""}>→ السابق</button>
+      <button type="button" class="small-btn gold" id="btnIhramNext">${ihramStep < 3 ? "الخطوة التالية ←" : "↺ من البداية"}</button>
+    </div>
+  `;
+
+  box.querySelectorAll("[data-istep]").forEach(b => b.addEventListener("click", () => { ihramStep = Number(b.dataset.istep); renderIhramSim(); }));
+  box.querySelectorAll("[data-imiq]").forEach(b => b.addEventListener("click", () => { ihramMiqatIdx = Number(b.dataset.imiq); simVibrate(15); renderIhramSim(); }));
+  document.getElementById("btnDrapeNormal")?.addEventListener("click", () => { ihramDrape = "normal"; renderIhramSim(); });
+  document.getElementById("btnDrapeIdt")?.addEventListener("click", () => { ihramDrape = "idtiba"; simVibrate(15); renderIhramSim(); });
+  document.getElementById("btnTalbiyahTap")?.addEventListener("click", () => { ihramTalbiyahCount++; simVibrate(18); renderIhramSim(); });
+  document.getElementById("btnIhramPrev")?.addEventListener("click", () => { if (ihramStep > 0) { ihramStep--; renderIhramSim(); } });
+  document.getElementById("btnIhramNext")?.addEventListener("click", () => { ihramStep = (ihramStep + 1) % 4; simVibrate(15); renderIhramSim(); });
+}
+
+// --- 8. Inject v1.7.0 Changelog Card inside Changelog Modal ---
+document.addEventListener("DOMContentLoaded", () => {
+  const clModal = document.querySelector("#changelogModal .modal-body, #changelogModal .card, #changelogModal");
+  if (clModal && !document.getElementById("clV170")) {
+    const div = document.createElement("div");
+    div.id = "clV170";
+    div.className = "what-box";
+    div.style.marginBottom = "10px";
+    div.innerHTML = `
+      <strong>✦ الجديد في الإصدار v1.7.0 — قفزة المحاكاة التفاعلية:</strong>
+      <ul style="margin:6px 0 0; padding-right:18px; line-height:1.75; font-size:0.88rem;">
+        <li>محاكي «رمي الجمرات الثلاث» الجديد مع عدّاد 7 حصيات وسهم اتجاه القبلة للدعاء.</li>
+        <li>مختبر «اكتشف الخطأ على الخريطة» (6 مواقف تطبيقية مع نتيجة فورية وتصحيح بالدليل).</li>
+        <li>محاكاة «أعمال الإحرام والميقات» خطوة بخطوة مع مخطط هندسي مبسّط للإزار والرداء والاضطباع.</li>
+        <li>وضع «تحرّك بنفسك» للتدرّب اليدوي حول الكعبة وبين الصفا والمروة بأسئلة فورية.</li>
+        <li>بطاقة «أين أنا الآن؟» مع تبديل فوري بين المبسّط والمتأصّل.</li>
+        <li>دائرة تقدم ذهبية للأشواط السبعة وشريط ليل ونهار لخريطة المشاعر وإظهار النسك والجنس بصرياً.</li>
+      </ul>
+    `;
+    const firstChild = clModal.querySelector("h3, p, .what-box, .card");
+    if (firstChild && firstChild.parentNode) firstChild.parentNode.insertBefore(div, firstChild);
+  }
+});
+
+
+/* =====================================================================
+ *  v1.7.1 — REALISTIC AUDIO-SYNCED JAMARAT & IHRAM SIMULATORS
+ *  Uses real photorealistic Jamarat Bridge & faceless Ihram photos
+ *  + real Arabic voiceover narration synced to MASTER_AUDIO
+ * ===================================================================== */
+
+// --- Real Jamarat Bridge 3-Basin Audio-Synced Journey ---
+const JAMARAT_PHASES = [
+  {
+    id: "sughra",
+    label: "1. الجمرة الصغرى",
+    title: "الجمرة الصغرى (7 حصيات + الوقوف للدعاء)",
+    audio: "jamarat_sughra",
+    cx: 325, cy: 490, fromX: 165, fromY: 610,
+    dua: true,
+    text: "نبدأ بالجمرة الصغرى (الأقرب لمسجد الخيف): يرمي الحاج 7 حصيات متعاقبات داخل الحوض ويكبّر عند كل حصاة «الله أكبر»، ثم يتقدّم ويجعلها خلفه ويستقبل القبلة رافعاً يديه ويدعو الله طويلاً."
+  },
+  {
+    id: "wusta",
+    label: "2. الجمرة الوسطى",
+    title: "الجمرة الوسطى (7 حصيات + الوقوف للدعاء)",
+    audio: "jamarat_wusta",
+    cx: 845, cy: 368, fromX: 325, fromY: 490,
+    dua: true,
+    text: "ثم ينتقل إلى الجمرة الوسطى فيرميها بـ 7 حصيات متعاقبات مع التكبير عند كل حصاة، وبعد الفراغ منها يتقدّم ذات الشمال ويستقبل القبلة ويدعو الله طويلاً كما فعل بعد الصغرى."
+  },
+  {
+    id: "aqabah",
+    label: "3. جمرة العقبة",
+    title: "جمرة العقبة الكبرى (7 حصيات — دون دعاء)",
+    audio: "jamarat_aqabah",
+    cx: 1115, cy: 345, fromX: 845, fromY: 368,
+    dua: false,
+    text: "المرحلة الثالثة هي جمرة العقبة الكبرى (الأقرب لمكة): يرميها بـ 7 حصيات ويكبّر عند كل حصاة، ثم ينصرف مباشرةً ولا يقف للدعاء بعدها اقتداءً بنبينا محمد ﷺ. وفي يوم النحر العاشر تُرمى العقبة وحدها فقط."
+  }
+];
+
+let jamPhaseIdx = 0;
+
+function updateJamaratDot(idx, t01) {
+  const ph = JAMARAT_PHASES[idx] || JAMARAT_PHASES[0];
+  const dot = document.getElementById("jamSyncDot");
+  const bar = document.getElementById("jamSyncBar");
+  if (bar) bar.style.width = Math.round(t01 * 100) + "%";
+  if (dot) {
+    const moveU = Math.min(1, t01 / 0.28);
+    const x = ph.fromX + (ph.cx - ph.fromX) * moveU;
+    const y = ph.fromY + (ph.cy - ph.fromY) * moveU;
+    dot.setAttribute("cx", x.toFixed(1));
+    dot.setAttribute("cy", y.toFixed(1));
+  }
+}
+
+function applyJamaratUI(idx) {
+  jamPhaseIdx = idx;
+  if (typeof cineAutoZoom !== "undefined" && cineAutoZoom && typeof CINE_VB_JAMARAT !== "undefined" && CINE_VB_JAMARAT[idx]) {
+    setCineTargetVB(CINE_VB_JAMARAT[idx]);
+  }
+  jamActiveIdx = idx;
+  const ph = JAMARAT_PHASES[idx];
+  document.querySelectorAll("[data-jphase]").forEach(b => b.classList.toggle("active", Number(b.dataset.jphase) === idx));
+  document.querySelectorAll("[data-jring]").forEach(c => c.setAttribute("opacity", Number(c.dataset.jring) === idx ? "1" : "0.2"));
+  const tEl = document.getElementById("jamCardTitle");
+  const pEl = document.getElementById("jamCardText");
+  const dEl = document.getElementById("jamDuaStatus");
+  if (tEl) tEl.textContent = "◆ " + ph.title;
+  if (pEl) pEl.textContent = ph.text;
+  if (dEl) {
+    dEl.className = ph.dua ? "qiblah-dua-box" : "qiblah-dua-box no-dua";
+    dEl.innerHTML = ph.dua
+      ? "<strong>✓ الدعاء بعد الرمي:</strong> تقدّم واجعل الجمرة خلفك، واستقبل القبلة وادعُ الله طويلاً بما شئت."
+      : "<strong>× لا يُوقف للدعاء هنا:</strong> انصرف مباشرةً بعد إتمام السبع حصيات اقتداءً بالنبي ﷺ.";
+  }
+  updateSimPlayButtonLabel();
+}
+
+function startJamaratPlaylist(fromIdx) {
+  stopSyncedEngine();
+  syncMode = "jamarat";
+  syncActive = true;
+  syncPaused = false;
+  jamPhaseIdx = fromIdx;
+  const playStage = (idx) => {
+    if (!syncActive || syncMode !== "jamarat") return;
+    jamPhaseIdx = idx;
+    jamActiveIdx = idx;
+    applyJamaratUI(idx);
+    updateJamaratDot(idx, 0);
+    const ph = JAMARAT_PHASES[idx];
+    const src = AUDIO_DATA_URIS[ph.audio] || AUDIO_FILES[ph.audio];
+    MASTER_AUDIO.src = src;
+    MASTER_AUDIO.playbackRate = state.audioRate || 1;
+    MASTER_AUDIO.currentTime = 0;
+    MASTER_AUDIO.onended = () => {
+      if (!syncActive || syncMode !== "jamarat") return;
+      updateJamaratDot(idx, 1);
+      if (state.autoAdvance && idx < JAMARAT_PHASES.length - 1 && jamDayMode !== "nahr") {
+        playStage(idx + 1);
+      } else {
+        stopSyncedEngine();
+        applyJamaratUI(idx);
+        simVibrate([20, 30, 20]);
+        showToast("اكتمل شرح رحلة الجمرات بنجاح ✓");
+      }
+    };
+    MASTER_AUDIO.onerror = () => {
+      if (!syncActive || syncMode !== "jamarat") return;
+      stopSyncedEngine();
+      applyJamaratUI(idx);
+      showToast("تعذّر تشغيل صوت هذه المرحلة");
+    };
+    MASTER_AUDIO.play().then(() => {
+      startActiveRAF();
+      updateSimPlayButtonLabel();
+    }).catch(() => {
+      stopSyncedEngine();
+      applyJamaratUI(idx);
+      showToast("اضغط زر التشغيل لبدء الصوت");
+    });
+  };
+  playStage(fromIdx);
+}
+
+renderJamaratSim = function() {
+  const box = document.getElementById("simContent");
+  if (!box) return;
+  const isNahr = jamDayMode === "nahr";
+  if (isNahr) { jamPhaseIdx = 2; jamActiveIdx = 2; }
+  const ph = JAMARAT_PHASES[jamPhaseIdx] || JAMARAT_PHASES[0];
+  const curCount = jamCounts[jamPhaseIdx] || 0;
+  const lbl = state.showLabels;
+
+  const pin = (idx, cx, cy, label, color) => `
+    <g style="cursor:pointer;" data-jpin="${idx}">
+      <circle data-jring="${idx}" cx="${cx}" cy="${cy}" r="54" fill="rgba(217,163,25,0.22)" stroke="#ffd97d" stroke-width="5" opacity="${jamPhaseIdx === idx ? "1" : "0.2"}" />
+      <circle cx="${cx}" cy="${cy}" r="18" fill="${color}" stroke="#fff" stroke-width="3.5" />
+      ${lbl ? `<rect x="${cx - 72}" y="${cy + 30}" width="144" height="32" rx="9" fill="rgba(15,24,20,0.88)" />
+      <text x="${cx}" y="${cy + 52}" text-anchor="middle" font-size="16" font-weight="800" fill="#ffd97d">${label}</text>` : ""}
+    </g>
+  `;
+
+  box.innerHTML = `
+    <div style="display:flex; gap:6px; margin-bottom:8px;">
+      <button type="button" class="chip-btn ${isNahr ? "active" : ""}" id="jamModeNahr" style="flex:1;">◈ يوم النحر (10): العقبة فقط (7)</button>
+      <button type="button" class="chip-btn ${!isNahr ? "active" : ""}" id="jamModeTash" style="flex:1;">✦ التشريق (11–13): الثلاث بالترتيب</button>
+    </div>
+    <div class="phase-pills">
+      ${JAMARAT_PHASES.map((p, i) => `<button type="button" class="phase-pill ${i === jamPhaseIdx ? "active" : ""}" data-jphase="${i}" ${isNahr && i !== 2 ? "disabled style='opacity:0.4;'" : ""}>${p.label}</button>`).join("")}
+    </div>
+    <div class="real-sim-wrap">
+      <svg viewBox="0 0 1344 756" aria-label="محاكاة واقعية لرحلة رمي الجمرات الثلاث">
+        <image href="${SIM_IMGS.jamarat}" x="0" y="0" width="1344" height="756" preserveAspectRatio="xMidYMid slice" />
+        <path d="M 325 490 L 845 368 L 1115 345" fill="none" stroke="rgba(255,217,125,0.85)" stroke-width="6" stroke-dasharray="14 10" />
+        ${pin(0, 325, 490, "1. الصغرى", "#148c56")}
+        ${pin(1, 845, 368, "2. الوسطى", "#d9a319")}
+        ${pin(2, 1115, 345, "3. العقبة", "#9f2d2d")}
+        <circle id="jamSyncDot" cx="${ph.cx}" cy="${ph.cy}" r="18" fill="#d9a319" stroke="#fff" stroke-width="4.5" />
+        ${lbl ? `<rect x="24" y="20" width="540" height="44" rx="12" fill="rgba(15,76,58,0.9)" />
+        <text x="294" y="48" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">رحلة الجمرات: الصغرى ← الوسطى ← العقبة</text>` : ""}
+      </svg>
+    </div>
+    <div class="sync-bar"><div id="jamSyncBar"></div></div>
+    <div class="sim-controls">
+      <button type="button" class="small-btn gold" id="jamSyncPlay">▶ تشغيل رحلة الجمرات كاملة بالصوت المتزامن</button>
+      <button type="button" class="small-btn" id="jamSyncRst">↺ من البداية</button>
+    </div>
+    <div class="card">
+      <strong id="jamCardTitle" style="display:block; color:var(--primary); font-size:1.05rem; margin-bottom:6px;">◆ ${ph.title}</strong>
+      <p id="jamCardText" style="margin:0; line-height:1.85;">${ph.text}</p>
+      <div id="jamDuaStatus" class="${ph.dua ? "qiblah-dua-box" : "qiblah-dua-box no-dua"}">
+        ${ph.dua
+          ? "<strong>✓ الدعاء بعد الرمي:</strong> تقدّم واجعل الجمرة خلفك، واستقبل القبلة وادعُ الله طويلاً بما شئت."
+          : "<strong>× لا يُوقف للدعاء هنا:</strong> انصرف مباشرةً بعد إتمام السبع حصيات اقتداءً بالنبي ﷺ."}
+      </div>
+    </div>
+    <div class="card" style="text-align:center; margin-top:8px;">
+      <strong style="color:var(--primary); font-size:0.95rem;">عدّاد التمرين العملي — ${ph.label}: ${curCount} / 7 حصيات</strong>
+      <div class="pebble-row">
+        ${[0,1,2,3,4,5,6].map(i => `<div class="pebble-dot ${i < curCount ? "thrown" : ""} ${i === curCount - 1 && Date.now() - jamLastThrowTs < 600 ? "pebble-anim" : ""}">${i < curCount ? "✓" : i + 1}</div>`).join("")}
+      </div>
+      <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+        <button type="button" class="small-btn gold" id="btnThrowPebble" ${curCount < 7 ? "" : "disabled"}>${curCount < 7 ? "◎ رمي حصاة («الله أكبر»)" : "✓ اكتملت 7 حصيات"}</button>
+        <button type="button" class="small-btn" id="btnResetJamarat">↺ تصفير العدّاد</button>
+      </div>
+    </div>
+  `;
+
+  ensureCineOverlays();
+  updateSimPlayButtonLabel();
+  const curRatio = (syncPaused && syncMode === "jamarat" && MASTER_AUDIO.duration > 0) ? Math.min(1, MASTER_AUDIO.currentTime / MASTER_AUDIO.duration) : 1;
+  updateJamaratDot(jamPhaseIdx, curRatio);
+  const jamSvg = getCurrentSimSvg();
+  if (jamSvg) {
+    const vb = cineAutoZoom && CINE_VB_JAMARAT[jamPhaseIdx] ? CINE_VB_JAMARAT[jamPhaseIdx] : CINE_VB_DEFAULT.jamarat;
+    cineCurrentVB = vb.slice();
+    cineTargetVB = vb.slice();
+    jamSvg.setAttribute("viewBox", vb.join(" "));
+  }
+
+  document.getElementById("jamModeNahr")?.addEventListener("click", () => {
+    stopSyncedEngine(); jamDayMode = "nahr"; jamPhaseIdx = 2; jamActiveIdx = 2; jamCounts = [0,0,0]; renderJamaratSim();
+  });
+  document.getElementById("jamModeTash")?.addEventListener("click", () => {
+    stopSyncedEngine(); jamDayMode = "tashriq"; jamPhaseIdx = 0; jamActiveIdx = 0; jamCounts = [0,0,0]; renderJamaratSim();
+  });
+  box.querySelectorAll("[data-jphase]").forEach(b => b.addEventListener("click", () => startJamaratPlaylist(Number(b.dataset.jphase))));
+  box.querySelectorAll("[data-jpin]").forEach(g => g.addEventListener("click", () => {
+    const idx = Number(g.dataset.jpin);
+    if (isNahr && idx !== 2) return;
+    startJamaratPlaylist(idx);
+  }));
+  document.getElementById("jamSyncPlay")?.addEventListener("click", () => {
+    if (syncActive && syncMode === "jamarat") pauseSyncedEngine();
+    else if (syncPaused && syncMode === "jamarat") resumeSyncedEngine();
+    else startJamaratPlaylist(jamPhaseIdx);
+  });
+  document.getElementById("jamSyncRst")?.addEventListener("click", () => {
+    stopSyncedEngine(); jamPhaseIdx = isNahr ? 2 : 0; jamActiveIdx = jamPhaseIdx; renderJamaratSim();
+  });
+  document.getElementById("btnThrowPebble")?.addEventListener("click", () => {
+    if (jamCounts[jamPhaseIdx] >= 7) return;
+    jamCounts[jamPhaseIdx]++;
+    jamLastThrowTs = Date.now();
+    simVibrate(20);
+    if (jamCounts[jamPhaseIdx] === 7) {
+      simVibrate([25, 35, 25]);
+      showToast(`اكتمل رمي ${ph.label} ✓`);
+    }
+    renderJamaratSim();
+  });
+  document.getElementById("btnResetJamarat")?.addEventListener("click", () => {
+    jamCounts[jamPhaseIdx] = 0; renderJamaratSim();
+  });
+};
+
+// --- Real Faceless Ihram Photography + Audio-Synced Simulator ---
+const IHRAM_PHASES = [
+  {
+    label: "1. الميقات والنية",
+    title: "أعمال الميقات المكاني والنية",
+    audio: "ihram_miqat",
+    text: "يبدأ الإحرام من الميقات المكاني ولا يجوز تجاوزه بغير إحرام. يُستحب الاغتسال والتطيب في البدن قبل الإحرام، ثم نية الدخول في النسك والإهلال به حسب نسكك."
+  },
+  {
+    label: "2. اللباس والاضطباع",
+    title: "صفة الإزار والرداء والفرق بين الوضع العادي والاضطباع",
+    audio: "ihram_dress",
+    text: "في الحالة العادية وسائر أحوال الصلاة يكون الرداء مغطياً للكتفين معاً. أما الاضطباع (كشف الكتف الأيمن بجعل وسط الرداء تحت الإبط الأيمن وطرفيه على الأيسر) فسنّة للرجل فقط في طواف القدوم أو طواف العمرة، ثم يغطي كتفه عند صلاة ركعتي الطواف."
+  },
+  {
+    label: "3. التلبية ووقتها",
+    title: "صيغة التلبية الصحيحة ومتى تُقطع",
+    audio: "ihram_talbiyah",
+    text: "«لبيك اللهم لبيك، لبيك لا شريك لك لبيك، إن الحمد والنعمة لك والملك، لا شريك لك». يرفع الرجل صوته بها وتُسمع المرأة نفسها فقط. وتُقطع في العمرة عند بدء الطواف، وفي الحج عند أول حصاة من جمرة العقبة."
+  }
+];
+
+let ihramPhaseIdx = 0;
+
+function updateIhramProgress(t01) {
+  const bar = document.getElementById("ihramSyncBar");
+  if (bar) bar.style.width = Math.round(t01 * 100) + "%";
+}
+
+function startIhramPlaylist(fromIdx) {
+  stopSyncedEngine();
+  syncMode = "ihram";
+  syncActive = true;
+  syncPaused = false;
+  ihramPhaseIdx = fromIdx;
+  const playStage = (idx) => {
+    if (!syncActive || syncMode !== "ihram") return;
+    ihramPhaseIdx = idx;
+    renderIhramSim();
+    const ph = IHRAM_PHASES[idx];
+    const src = AUDIO_DATA_URIS[ph.audio] || AUDIO_FILES[ph.audio];
+    MASTER_AUDIO.src = src;
+    MASTER_AUDIO.playbackRate = state.audioRate || 1;
+    MASTER_AUDIO.currentTime = 0;
+    MASTER_AUDIO.onended = () => {
+      if (!syncActive || syncMode !== "ihram") return;
+      updateIhramProgress(1);
+      if (state.autoAdvance && idx < IHRAM_PHASES.length - 1) playStage(idx + 1);
+      else {
+        stopSyncedEngine();
+        updateSimPlayButtonLabel();
+        showToast("اكتمل شرح محاكاة الإحرام ✓");
+      }
+    };
+    MASTER_AUDIO.onerror = () => {
+      if (!syncActive || syncMode !== "ihram") return;
+      stopSyncedEngine();
+      updateSimPlayButtonLabel();
+      showToast("تعذّر تشغيل صوت هذه الخطوة");
+    };
+    MASTER_AUDIO.play().then(() => {
+      startActiveRAF();
+      updateSimPlayButtonLabel();
+    }).catch(() => {
+      stopSyncedEngine();
+      updateSimPlayButtonLabel();
+      showToast("اضغط زر التشغيل لبدء الصوت");
+    });
+  };
+  playStage(fromIdx);
+}
+
+renderIhramSim = function() {
+  const box = document.getElementById("simContent");
+  if (!box) return;
+  const ph = IHRAM_PHASES[ihramPhaseIdx] || IHRAM_PHASES[0];
+  const m = IHRAM_MIQATS[ihramMiqatIdx];
+  const nIntent = {
+    umrah: "لبيك اللهم عمرة",
+    tamattu: "لبيك اللهم عمرة متمتعاً بها إلى الحج",
+    qiran: "لبيك اللهم عمرة وحجاً",
+    ifrad: "لبيك اللهم حجاً"
+  }[state.nusuk || "umrah"];
+
+  let stageVisual = "";
+  if (ihramPhaseIdx === 0) {
+    stageVisual = `
+      <div class="card">
+        <strong style="color:var(--primary); display:block; margin-bottom:8px;">⌖ اختر الميقات المكاني:</strong>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
+          ${IHRAM_MIQATS.map((mq, i) => `<button type="button" class="chip-btn ${i === ihramMiqatIdx ? "active" : ""}" data-imiq="${i}">${mq.name}</button>`).join("")}
+        </div>
+        <div class="what-box">
+          <strong>${m.name}</strong> — ${m.who}<br>${m.note}
+        </div>
+        <div class="what-box" style="margin-top:8px; text-align:center;">
+          <small style="display:block; color:var(--text-muted);">صيغة النية لنسكك المختار:</small>
+          <strong style="font-size:1.15rem; color:var(--primary);">«${nIntent}»</strong>
+        </div>
+      </div>
+    `;
+  } else if (ihramPhaseIdx === 1) {
+    stageVisual = `
+      <div class="card" style="padding:10px;">
+        <div style="display:flex; gap:6px; margin-bottom:8px;">
+          <button type="button" class="chip-btn ${ihramDrape === "normal" ? "active" : ""}" id="btnDrapeNormal" style="flex:1;">◈ الوضع العادي (مغطّى)</button>
+          <button type="button" class="chip-btn ${ihramDrape === "idtiba" ? "active" : ""}" id="btnDrapeIdt" style="flex:1;">✦ الاضطباع (طواف القدوم/العمرة)</button>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <figure style="margin:0; border-radius:12px; overflow:hidden; border:2.5px solid ${ihramDrape === "normal" ? "#148c56" : "var(--border)"}; background:#fff;">
+            <img src="${SIM_IMGS.ihram_normal}" alt="لباس الإحرام في الوضع العادي" style="width:100%; display:block; aspect-ratio:4/3; object-fit:cover;" />
+            <figcaption style="padding:6px; font-size:0.78rem; font-weight:800; text-align:center; color:#0f4c3a;">الوضع العادي: تغطية الكتفين</figcaption>
+          </figure>
+          <figure style="margin:0; border-radius:12px; overflow:hidden; border:2.5px solid ${ihramDrape === "idtiba" ? "#d9a319" : "var(--border)"}; background:#fff;">
+            <img src="${SIM_IMGS.ihram_idtiba}" alt="لباس الإحرام في الاضطباع" style="width:100%; display:block; aspect-ratio:4/3; object-fit:cover;" />
+            <figcaption style="padding:6px; font-size:0.78rem; font-weight:800; text-align:center; color:#8a6200;">الاضطباع: كشف الكتف الأيمن</figcaption>
+          </figure>
+        </div>
+        <p style="margin:8px 0 0; font-size:0.84rem; line-height:1.7;">
+          <strong>المرأة:</strong> تحرم بما شاءت من لباس شرعي ساتر دون نقاب أو قفازين، وتسدل على وجهها عند مرور الرجال الأجانب.
+        </p>
+      </div>
+    `;
+  } else {
+    stageVisual = `
+      <div class="card" style="text-align:center;">
+        <div style="padding:14px; border-radius:12px; background:rgba(15,76,58,0.08); border:1.5px solid var(--primary); font-size:1.05rem; font-weight:800; line-height:2; color:var(--primary);">
+          لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لاَ شَرِيكَ لَكَ لَبَّيْكَ،<br>إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لاَ شَرِيكَ لَكَ
+        </div>
+        <div style="margin-top:10px;">
+          <button type="button" class="small-btn gold" id="btnTalbiyahTap">◎ ترديد التلبية (${ihramTalbiyahCount})</button>
+        </div>
+      </div>
+    `;
+  }
+
+  box.innerHTML = `
+    <div class="phase-pills">
+      ${IHRAM_PHASES.map((p, i) => `<button type="button" class="phase-pill ${i === ihramPhaseIdx ? "active" : ""}" data-iphase="${i}">${p.label}</button>`).join("")}
+    </div>
+    <div class="sync-bar" style="margin-bottom:8px;"><div id="ihramSyncBar"></div></div>
+    <div class="sim-controls" style="margin-bottom:8px;">
+      <button type="button" class="small-btn gold" id="ihramSyncPlay">▶ تشغيل شرح الإحرام كاملاً بالصوت</button>
+      <button type="button" class="small-btn" id="ihramSyncRst">↺ من البداية</button>
+    </div>
+    ${stageVisual}
+    <div class="card" style="margin-top:8px;">
+      <strong style="display:block; color:var(--primary); margin-bottom:4px;">◐ ${ph.title}</strong>
+      <p style="margin:0; line-height:1.85;">${ph.text}</p>
+    </div>
+  `;
+
+  updateSimPlayButtonLabel();
+  box.querySelectorAll("[data-iphase]").forEach(b => b.addEventListener("click", () => startIhramPlaylist(Number(b.dataset.iphase))));
+  box.querySelectorAll("[data-imiq]").forEach(b => b.addEventListener("click", () => { ihramMiqatIdx = Number(b.dataset.imiq); simVibrate(15); renderIhramSim(); }));
+  document.getElementById("btnDrapeNormal")?.addEventListener("click", () => { ihramDrape = "normal"; renderIhramSim(); });
+  document.getElementById("btnDrapeIdt")?.addEventListener("click", () => { ihramDrape = "idtiba"; simVibrate(15); renderIhramSim(); });
+  document.getElementById("btnTalbiyahTap")?.addEventListener("click", () => { ihramTalbiyahCount++; simVibrate(18); renderIhramSim(); });
+  document.getElementById("ihramSyncPlay")?.addEventListener("click", () => {
+    if (syncActive && syncMode === "ihram") pauseSyncedEngine();
+    else if (syncPaused && syncMode === "ihram") resumeSyncedEngine();
+    else startIhramPlaylist(ihramPhaseIdx);
+  });
+  document.getElementById("ihramSyncRst")?.addEventListener("click", () => {
+    stopSyncedEngine(); ihramPhaseIdx = 0; renderIhramSim();
+  });
+};
+
+// --- Extend updateSimPlayButtonLabel() & startActiveRAF() cleanly for jamarat & ihram ---
+const _v171OrigUpdateLbl = updateSimPlayButtonLabel;
+updateSimPlayButtonLabel = function() {
+  _v171OrigUpdateLbl();
+  const jb = document.getElementById("jamSyncPlay");
+  if (jb) {
+    if (syncActive && syncMode === "jamarat") jb.textContent = "❚❚ إيقاف مؤقت";
+    else if (syncPaused && syncMode === "jamarat") jb.textContent = "▶ متابعة من حيث توقفت";
+    else jb.textContent = "▶ تشغيل رحلة الجمرات كاملة بالصوت المتزامن";
+  }
+  const ib = document.getElementById("ihramSyncPlay");
+  if (ib) {
+    if (syncActive && syncMode === "ihram") ib.textContent = "❚❚ إيقاف مؤقت";
+    else if (syncPaused && syncMode === "ihram") ib.textContent = "▶ متابعة من حيث توقفت";
+    else ib.textContent = "▶ تشغيل شرح الإحرام كاملاً بالصوت";
+  }
+};
+
+const _v171OrigStartRAF = startActiveRAF;
+startActiveRAF = function() {
+  if (syncMode === "jamarat" || syncMode === "ihram") {
+    if (syncRAF) { cancelAnimationFrame(syncRAF); syncRAF = null; }
+    const loop = () => {
+      if (!syncActive) return;
+      if (MASTER_AUDIO.duration > 0) {
+        const t01 = Math.min(1, MASTER_AUDIO.currentTime / MASTER_AUDIO.duration);
+        if (syncMode === "jamarat") updateJamaratDot(jamPhaseIdx, t01);
+        else if (syncMode === "ihram") updateIhramProgress(t01);
+      }
+      syncRAF = requestAnimationFrame(loop);
+    };
+    syncRAF = requestAnimationFrame(loop);
+  } else {
+    _v171OrigStartRAF();
   }
 };
 

@@ -1,6 +1,7 @@
 {
-  "version": "1.6.4",
-  "notesAr": "إصلاح زر الوضع الليلي والنهاري في الإعدادات، وإضافة زر وشرح صوتي مستقل لطواف وسعي الإفاضة في خريطة المشاعر.",
-  "notesEn": "Fixed light/dark theme buttons in Settings and added a dedicated Tawaf & Sa'i al-Ifadah stage with audio narration.",
-  "url": "https://github.com/hashim4120932-svg/khudhu-anni-app/releases/latest/download/KhudhuAnni.apk"
+  "version": "1.7.2",
+  "tag": "v1.7.2",
+  "name": "خُذُوا عَنِّي مَنَاسِكَكُمْ",
+  "notes": "إصلاح التقريب السينمائي في محاكي الجمرات الثلاث (انتقال سلس بين الصغرى والوسطى والعقبة الكبرى) وإصلاح زر إلغاء التقريب ليعيد العرض الكامل فوراً.",
+  "apk_url": "https://github.com/hashim4120932-svg/khudhu-anni-app/releases/latest/download/KhudhuAnni.apk"
 }
