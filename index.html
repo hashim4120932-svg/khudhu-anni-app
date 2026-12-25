@@ -784,7 +784,7 @@
     }
 
   
-/* === v1.7.0 SIMULATION SUITE === */
+/* === v1.7.2 SIMULATION SUITE === */
 .v170-sim-tabs {
   display: grid !important;
   grid-template-columns: repeat(3, 1fr);
@@ -999,6 +999,49 @@
 .lab-hotspot { cursor: pointer; }
 .lab-hotspot:hover circle { stroke-width: 7; }
 
+
+/* === v1.7.3 PROMINENT EXIT BUTTON & MODAL Z-INDEX === */
+.btn-exit-top {
+  background: #c0392b !important;
+  color: #ffffff !important;
+  border: 1.5px solid #ff9b91 !important;
+  border-radius: 10px !important;
+  padding: 0 10px !important;
+  height: 36px !important;
+  min-width: auto !important;
+  font-size: 0.78rem !important;
+  font-weight: 900 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  white-space: nowrap !important;
+  box-shadow: 0 2px 8px rgba(192,57,43,0.45) !important;
+  cursor: pointer !important;
+}
+.btn-exit-top:active { transform: scale(0.95); background: #a93226 !important; }
+#btnDrawerExit {
+  background: #c0392b !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 12px !important;
+  margin: 10px 12px 14px !important;
+  width: calc(100% - 24px) !important;
+  justify-content: center !important;
+  text-align: center !important;
+  font-weight: 900 !important;
+  font-size: 0.96rem !important;
+  padding: 12px 14px !important;
+  box-shadow: 0 3px 10px rgba(192,57,43,0.35) !important;
+}
+#exitSharePromptModal, #shareCardModal {
+  z-index: 99999 !important;
+}
+#exitSharePromptModal:not(.hidden), #shareCardModal:not(.hidden) {
+  display: flex !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
 </style>
 </head>
 <body>
@@ -1027,6 +1070,7 @@
         </button>
         <button class="icon-btn lang-btn" id="btnLang" title="Language / اللغة" aria-label="Switch Language">EN</button>
         <button class="icon-btn" id="btnTheme" title="الوضع الليلي/النهاري" aria-label="الوضع الليلي/النهاري">◐</button>
+        <button type="button" class="btn-exit-top" id="btnTopExit" title="الخروج من البرنامج" aria-label="الخروج من البرنامج">✕ خروج</button>
       </div>
     </header>
     <nav class="topnav" aria-label="التنقل الرئيسي">
@@ -1230,7 +1274,7 @@
       <div id="simContent"></div>
     </section>
 
-    <!-- FIELD COUNTER (v1.7.2) -->
+    <!-- FIELD COUNTER (v1.7.3) -->
     <section id="viewCounter" class="hidden">
       <div class="sub-header">
         <button class="small-btn" data-nav="viewHome">→ الرئيسية</button>
@@ -1257,7 +1301,7 @@
       </div>
     </section>
 
-    <!-- FIDYAH & PROHIBITIONS CALCULATOR (v1.7.2) -->
+    <!-- FIDYAH & PROHIBITIONS CALCULATOR (v1.7.3) -->
     <section id="viewFidyah" class="hidden">
       <div class="sub-header">
         <button class="small-btn" data-nav="viewHome">→ الرئيسية</button>
@@ -1277,7 +1321,7 @@
       </div>
     </section>
 
-    <!-- QUICK FIELD MODE (v1.7.2) -->
+    <!-- QUICK FIELD MODE (v1.7.3) -->
     <section id="viewField" class="hidden">
       <div class="sub-header">
         <button class="small-btn" data-nav="viewHome">→ الرئيسية</button>
@@ -1288,7 +1332,7 @@
       <div id="fieldCard"></div>
     </section>
 
-    <!-- CHECKLIST (v1.7.2) -->
+    <!-- CHECKLIST (v1.7.3) -->
     <section id="viewChecklist" class="hidden">
       <div class="sub-header">
         <button class="small-btn" data-nav="viewHome">→ الرئيسية</button>
@@ -1413,10 +1457,12 @@
     <button class="drawer-item" data-dnav="viewBookmarks">★ المفضلة والعلامات</button>
     <button class="drawer-item" data-dnav="viewSources">⌖ المصادر والأسئلة الشائعة</button>
     <div style="height:1px; background:var(--border); margin:10px 0;"></div>
-    <button class="drawer-item" id="btnDrawerChangelog">✦ الجديد والتحديثات (v1.7.2)</button>
+    <button class="drawer-item" id="btnDrawerChangelog">✦ الجديد والتحديثات (v1.7.3)</button>
     <button class="drawer-item" id="btnDrawerSettings">⌖ إعدادات التطبيق</button>
     <button class="drawer-item" id="btnOpenAbout">◈ حول البرنامج</button>
+    <button class="drawer-item" id="btnDrawerShare">◈ مشاركة التطبيق</button>
     <button class="drawer-item" id="btnResetProgress" style="color:var(--danger);">↺ إعادة ضبط التقدّم</button>
+    <button type="button" class="drawer-item" id="btnDrawerExit">✕ خروج من البرنامج</button>
   </aside>
 
   <!-- ABOUT MODAL -->
@@ -1428,7 +1474,7 @@
       </div>
       <div style="width:56px; height:56px; margin:0 auto 10px; border-radius:16px; background:linear-gradient(135deg,#0f4c3a,#176b52); color:#f2d179; display:grid; place-items:center; font-size:26px; font-weight:800;">۞</div>
       <h3 style="margin:0 0 4px; color:var(--primary);">خُذُوا عَنِّي مَنَاسِكَكُمْ</h3>
-      <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:10px;">الإصدار 1.7.2 • ثنائي اللغة (العربية / الإنجليزية)</div>
+      <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:10px;">الإصدار 1.7.3 • ثنائي اللغة (العربية / الإنجليزية)</div>
       <p style="font-size:0.88rem; line-height:1.7; margin:0 0 12px;">
         موسوعة تعليمية تفاعلية لمناسك الحج والعمرة على هدي نبينا محمد ﷺ، تجمع بين الشرح المبسّط للمبتدئين والتأصيل الموثّق لطلاب العلم والمحاكاة البصرية التفاعلية.
       </p>
@@ -1608,7 +1654,7 @@
   <div class="update-banner" id="updateBanner" role="status" aria-live="polite">
     <div class="ub-head">
       <span class="ub-title" id="ubTitle">✦ يتوفر تحديث جديد</span>
-      <span class="ub-badge" id="ubBadge">v1.7.2</span>
+      <span class="ub-badge" id="ubBadge">v1.7.3</span>
     </div>
     <p class="ub-notes" id="ubNotes"></p>
     <div class="ub-actions">
@@ -1621,18 +1667,7 @@
 
   
 
-  <div id="shareCardModal" class="share-backdrop hidden" role="dialog" aria-modal="true">
-    <div class="share-box">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <strong style="color:var(--primary);">▣ بطاقة جاهزة للمشاركة</strong>
-        <button type="button" class="small-btn" id="btnCloseShareCard">✕ إغلاق</button>
-      </div>
-      <img id="shareCardPreviewImg" alt="بطاقة مشاركة" />
-      <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
-        <button type="button" class="small-btn gold" id="btnDownloadShareCard">↓ تحميل الصورة</button>
-        <button type="button" class="small-btn" id="btnNativeShareCard">◈ مشاركة</button>
-      </div>
-    </div>
+  
   </div>
 
 <script>
@@ -2539,7 +2574,7 @@ const SOURCES = {
 };
 
 /* ================= STATE ================= */
-const APP_VERSION = "1.7.2";
+const APP_VERSION = "1.7.3";
 const DEFAULT_STATE = {
   lang: "ar",
   theme: "light",
@@ -2560,7 +2595,8 @@ const DEFAULT_STATE = {
   counterLap: 0,
   sfxEnabled: true,
   hapticsEnabled: true,
-  tawafPractice7: false
+  tawafPractice7: false,
+  hasSharedApp: false
 };
 let state = { ...DEFAULT_STATE };
 try {
@@ -3554,7 +3590,7 @@ function startMapPlaylist(fromIdx) {
       if (!syncActive || syncMode !== "map") return;
       stopSyncedEngine();
       applyMapActiveDayUI(idx);
-      showToast("تعذّر تشغيل صوت هذا اليوم");
+      showToast("المعاينة البصرية لا تضم الصوت — افتح ملف ZIP لتشغيل الصوت الكامل");
     };
     MASTER_AUDIO.play().then(() => {
       startActiveRAF();
@@ -4848,7 +4884,7 @@ function applyLanguage() {
     viewSources: en ? "⌖ Sources & FAQ" : "⌖ المصادر والأسئلة الشائعة"
   };
   document.querySelectorAll("[data-dnav]").forEach(b => { if (dMap[b.dataset.dnav]) b.textContent = dMap[b.dataset.dnav]; });
-  setText("#btnDrawerChangelog", en ? "✦ What's New (v1.7.2)" : "✦ الجديد والتحديثات (v1.7.2)");
+  setText("#btnDrawerChangelog", en ? "✦ What's New (v1.7.3)" : "✦ الجديد والتحديثات (v1.7.3)");
   setText("#btnDrawerSettings", en ? "⌖ App Settings" : "⌖ إعدادات التطبيق");
   setText("#btnOpenAbout", en ? "◈ About App" : "◈ حول البرنامج");
   setText("#btnResetProgress", en ? "↺ Reset Progress" : "↺ إعادة ضبط التقدّم");
@@ -7049,7 +7085,7 @@ renderTawafSim = function() {
 
 
 /* =====================================================================
- *  v1.7.0 — FULL 10-FEATURE INTERACTIVE SIMULATION SUITE
+ *  v1.7.2 — FULL 10-FEATURE INTERACTIVE SIMULATION SUITE
  *  (Zero human emojis • 100% offline • Strict scholarly accuracy)
  * ===================================================================== */
 
@@ -7302,6 +7338,7 @@ function enhanceMainSimViews(mode) {
         walkStepIdx = (walkStepIdx + 1) % WALK_STEPS[mode].length;
         walkAnswered = null;
         simVibrate(18);
+        showToast("تم الانتقال إلى الخطوة التالية ✓");
         renderSim();
       });
     }
@@ -7375,7 +7412,7 @@ function renderJamaratSim() {
       <svg viewBox="0 0 640 360" aria-label="محاكي رمي الجمرات الثلاث">
         <text x="320" y="34" text-anchor="middle" font-size="18" font-weight="900" fill="#0f4c3a">◆ الترتيب الصحيح: الصغرى ← الوسطى ← العقبة</text>
         <!-- Qiblah Arrow (after Sughra & Wusta) -->
-        <g opacity="${(!isNahr && jamActiveIdx < 2 && jamCounts[jamActiveIdx] === 7) ? "1" : "0.28"}">
+        <g id="jamaratQiblahArrow" style="cursor:pointer;" opacity="${(!isNahr && jamActiveIdx < 2 && jamCounts[jamActiveIdx] === 7) ? "1" : "0.45"}">
           <line x1="120" y1="112" x2="120" y2="62" stroke="#148c56" stroke-width="6" />
           <polygon points="120,48 106,72 134,72" fill="#148c56" />
           <text x="195" y="84" font-size="14" font-weight="800" fill="#0f4c3a">اتجاه القبلة (للدعاء بعد الصغرى والوسطى)</text>
@@ -7440,6 +7477,10 @@ function renderJamaratSim() {
       showToast(`اكتمل رمي ${names[jamActiveIdx]} ✓`);
     }
     renderJamaratSim();
+  });
+  document.getElementById("jamaratQiblahArrow")?.addEventListener("click", () => {
+    simVibrate(15);
+    showToast("اتجاه القبلة: بعد الصغرى والوسطى قف وادعُ طويلاً، ولا يُوقف للدعاء بعد العقبة.");
   });
   document.getElementById("btnResetJamarat")?.addEventListener("click", () => {
     jamCounts = [0,0,0]; jamActiveIdx = isNahr ? 2 : 0; renderJamaratSim();
@@ -7721,7 +7762,7 @@ function renderIhramSim() {
   document.getElementById("btnIhramNext")?.addEventListener("click", () => { ihramStep = (ihramStep + 1) % 4; simVibrate(15); renderIhramSim(); });
 }
 
-// --- 8. Inject v1.7.0 Changelog Card inside Changelog Modal ---
+// --- 8. Inject v1.7.2 Changelog Card inside Changelog Modal ---
 document.addEventListener("DOMContentLoaded", () => {
   const clModal = document.querySelector("#changelogModal .modal-body, #changelogModal .card, #changelogModal");
   if (clModal && !document.getElementById("clV170")) {
@@ -7730,7 +7771,7 @@ document.addEventListener("DOMContentLoaded", () => {
     div.className = "what-box";
     div.style.marginBottom = "10px";
     div.innerHTML = `
-      <strong>✦ الجديد في الإصدار v1.7.2 — قفزة المحاكاة التفاعلية:</strong>
+      <strong>✦ الجديد في الإصدار v1.7.3 — قفزة المحاكاة التفاعلية:</strong>
       <ul style="margin:6px 0 0; padding-right:18px; line-height:1.75; font-size:0.88rem;">
         <li>محاكي «رمي الجمرات الثلاث» الجديد مع عدّاد 7 حصيات وسهم اتجاه القبلة للدعاء.</li>
         <li>مختبر «اكتشف الخطأ على الخريطة» (6 مواقف تطبيقية مع نتيجة فورية وتصحيح بالدليل).</li>
@@ -8189,6 +8230,419 @@ startActiveRAF = function() {
   }
 };
 
+
+/* =====================================================================
+ *  v1.7.3 — EXIT BUTTON + ONE-TIME SHARE SADAQAH JARIYAH PROMPT
+ * ===================================================================== */
+const KHUDHU_APK_URL = "https://github.com/hashim4120932-svg/khudhu-anni-app/releases/latest/download/KhudhuAnni.apk";
+let _exitFlowActive = false;
+
+function markAppShared() {
+  state.hasSharedApp = true;
+  saveState();
+  const note = document.getElementById("sharedDoneNote");
+  if (note) note.classList.remove("hidden");
+}
+
+function getShareMessageText() {
+  const ta = document.getElementById("shareIntroText");
+  return ta ? ta.value : `تطبيق «خُذُوا عَنِّي مَنَاسِكَكُمْ»\n${KHUDHU_APK_URL}`;
+}
+
+function closeDrawerIfOpen() {
+  const d = document.getElementById("drawer");
+  const ov = document.getElementById("drawerOverlay");
+  if (d) d.classList.remove("open");
+  if (ov) ov.classList.remove("open");
+}
+
+function openShareCardModal(fromExit = false) {
+  _exitFlowActive = !!fromExit;
+  const ex = document.getElementById("exitSharePromptModal");
+  if (ex) ex.classList.add("hidden");
+  const sc = document.getElementById("shareCardModal");
+  if (sc) sc.classList.remove("hidden");
+  const exAfter = document.getElementById("btnExitAfterShare");
+  if (exAfter) exAfter.classList.toggle("hidden", !fromExit);
+  const note = document.getElementById("sharedDoneNote");
+  if (note) note.classList.toggle("hidden", !state.hasSharedApp);
+}
+
+function closeShareCardModal() {
+  const sc = document.getElementById("shareCardModal");
+  if (sc) sc.classList.add("hidden");
+  _exitFlowActive = false;
+}
+
+function performActualAppClose() {
+  const ex = document.getElementById("exitSharePromptModal");
+  const sc = document.getElementById("shareCardModal");
+  if (ex) ex.classList.add("hidden");
+  if (sc) sc.classList.add("hidden");
+  if (typeof stopSyncedEngine === "function") stopSyncedEngine();
+
+  // 1) Native Android WebView bridge (if wired in MainActivity.kt)
+  if (window.AndroidBridge && typeof window.AndroidBridge.closeApp === "function") {
+    window.AndroidBridge.closeApp();
+    return;
+  }
+  // 2) Standard close attempt
+  try { window.close(); } catch(e) {}
+  // 3) Polite fallback inside browser / Canvas preview
+  setTimeout(() => {
+    if (typeof showToast === "function") {
+      showToast("تم تنفيذ أمر الخروج (داخل المتصفح أغلق علامة التبويب يدوياً).");
+    }
+  }, 180);
+}
+
+function handleAppExitRequest() {
+  closeDrawerIfOpen();
+  // If the user has ALREADY shared once, skip the share prompt and exit immediately!
+  if (state.hasSharedApp) {
+    performActualAppClose();
+    return;
+  }
+  const ex = document.getElementById("exitSharePromptModal");
+  if (ex) ex.classList.remove("hidden");
+}
+
+// Exposed for Android MainActivity.kt OnBackPressedCallback
+window.khudhuHandleBackPress = function() {
+  const sc = document.getElementById("shareCardModal");
+  if (sc && !sc.classList.contains("hidden")) { closeShareCardModal(); return true; }
+  const ex = document.getElementById("exitSharePromptModal");
+  if (ex && !ex.classList.contains("hidden")) { ex.classList.add("hidden"); return true; }
+  const home = document.getElementById("viewHome");
+  if (home && home.classList.contains("hidden")) {
+    if (typeof navTo === "function") navTo("viewHome");
+    return true;
+  }
+  handleAppExitRequest();
+  return true;
+};
+
+// Intercept browser / Android PWA Back button via History API
+try {
+  if (!history.state || !history.state.khudhuRoot) {
+    history.replaceState({ khudhuRoot: true }, "");
+    history.pushState({ khudhuGuard: true }, "");
+  }
+  window.addEventListener("popstate", () => {
+    window.khudhuHandleBackPress();
+    try { history.pushState({ khudhuGuard: true }, ""); } catch(e) {}
+  });
+} catch(e) {}
+
+// Wire all buttons cleanly
+document.getElementById("btnDrawerShare")?.addEventListener("click", () => {
+  closeDrawerIfOpen();
+  openShareCardModal(false);
+});
+document.getElementById("btnDrawerExit")?.addEventListener("click", () => {
+  handleAppExitRequest();
+});
+document.getElementById("btnExitPromptShare")?.addEventListener("click", () => {
+  openShareCardModal(true);
+});
+document.getElementById("btnExitPromptNow")?.addEventListener("click", () => {
+  performActualAppClose();
+});
+document.getElementById("btnExitPromptCancel")?.addEventListener("click", () => {
+  document.getElementById("exitSharePromptModal")?.classList.add("hidden");
+});
+document.getElementById("btnCloseShareCard")?.addEventListener("click", () => {
+  closeShareCardModal();
+});
+document.getElementById("btnExitAfterShare")?.addEventListener("click", () => {
+  performActualAppClose();
+});
+
+document.getElementById("btnDoNativeShare")?.addEventListener("click", async () => {
+  const txt = getShareMessageText();
+  markAppShared();
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: "خُذُوا عَنِّي مَنَاسِكَكُمْ", text: txt, url: KHUDHU_APK_URL });
+      if (typeof showToast === "function") showToast("جزاك الله خيراً على المشاركة ✓");
+      return;
+    } catch(e) {
+      // User dismissed native sheet — keep card open
+      return;
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(txt);
+    if (typeof showToast === "function") showToast("تم نسخ رسالة النشر والرابط ✓");
+  } catch(e) {
+    if (typeof showToast === "function") showToast("اضغط زر النسخ أو واتساب للمشاركة.");
+  }
+});
+
+document.getElementById("btnDoWhatsappShare")?.addEventListener("click", () => {
+  markAppShared();
+  const txt = encodeURIComponent(getShareMessageText());
+  window.open("https://wa.me/?text=" + txt, "_blank", "noopener");
+});
+
+document.getElementById("btnDoCopyShare")?.addEventListener("click", async () => {
+  const txt = getShareMessageText();
+  markAppShared();
+  try {
+    await navigator.clipboard.writeText(txt);
+    if (typeof showToast === "function") showToast("تم نسخ رسالة النشر والرابط بنجاح ✓");
+  } catch(e) {
+    const ta = document.getElementById("shareIntroText");
+    if (ta) { ta.select(); document.execCommand("copy"); }
+    if (typeof showToast === "function") showToast("تم نسخ رسالة النشر ✓");
+  }
+});
+
+
+/* === v1.7.3 BULLETPROOF EXIT & SHARE DELEGATION === */
+function handleAppExitRequestV174() {
+  if (typeof closeDrawerIfOpen === "function") closeDrawerIfOpen();
+  const ex = document.getElementById("exitSharePromptModal");
+  if (!ex) {
+    if (typeof showToast === "function") showToast("تعذّر فتح نافذة الخروج — أعد تحميل التطبيق.");
+    return;
+  }
+  const titleEl = document.getElementById("exitShareTitle");
+  const msgEl = ex.querySelector("p");
+  const shareBtn = document.getElementById("btnExitPromptShare");
+  if (state && state.hasSharedApp) {
+    if (titleEl) titleEl.textContent = "تأكيد الخروج من البرنامج";
+    if (msgEl) msgEl.innerHTML = "هل تريد إغلاق تطبيق <strong>خُذُوا عَنِّي مَنَاسِكَكُمْ</strong> الآن؟";
+    if (shareBtn) shareBtn.textContent = "✦ مشاركة التطبيق مرة أخرى";
+  } else {
+    if (titleEl) titleEl.textContent = "قبل إغلاق البرنامج";
+    if (msgEl) msgEl.innerHTML = "شارك التطبيق مع غيرك، فهو <strong>صدقة جارية</strong> لكل من ساهم في نشره وتعلّم به الناس مناسك الحج والعمرة.";
+    if (shareBtn) shareBtn.textContent = "✦ مشاركة التطبيق (صدقة جارية)";
+  }
+  ex.classList.remove("hidden");
+  ex.classList.add("open");
+  ex.style.display = "flex";
+}
+
+// Override handleAppExitRequest so Back button + all callers use the upgraded version
+window.handleAppExitRequest = handleAppExitRequestV174;
+handleAppExitRequest = handleAppExitRequestV174;
+
+// Bulletproof document-level click delegation (works regardless of script/DOM timing)
+document.addEventListener("click", (e) => {
+  if (e.target.closest("#btnTopExit") || e.target.closest("#btnDrawerExit")) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    handleAppExitRequestV174();
+    return;
+  }
+  if (e.target.closest("#btnExitPromptShare")) {
+    e.preventDefault();
+    const ex = document.getElementById("exitSharePromptModal");
+    if (ex) { ex.classList.add("hidden"); ex.classList.remove("open"); ex.style.display = ""; }
+    if (typeof openShareCardModal === "function") openShareCardModal(true);
+    return;
+  }
+  if (e.target.closest("#btnExitPromptNow") || e.target.closest("#btnExitAfterShare")) {
+    e.preventDefault();
+    if (typeof performActualAppClose === "function") performActualAppClose();
+    return;
+  }
+  if (e.target.closest("#btnExitPromptCancel")) {
+    e.preventDefault();
+    const ex = document.getElementById("exitSharePromptModal");
+    if (ex) { ex.classList.add("hidden"); ex.classList.remove("open"); ex.style.display = ""; }
+    return;
+  }
+  if (e.target.closest("#btnCloseShareCard")) {
+    e.preventDefault();
+    if (typeof closeShareCardModal === "function") closeShareCardModal();
+    return;
+  }
+  if (e.target.closest("#btnDrawerShare")) {
+    e.preventDefault();
+    if (typeof closeDrawerIfOpen === "function") closeDrawerIfOpen();
+    if (typeof openShareCardModal === "function") openShareCardModal(false);
+    return;
+  }
+}, true);
+
+
+/* === BULLETPROOF DELEGATED SHARE MODAL BUTTONS (v1.7.3) === */
+(function() {
+  function safeCopyText(txt) {
+    return new Promise((resolve) => {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => resolve(true)).catch(() => {
+          resolve(legacyCopy(txt));
+        });
+      } else {
+        resolve(legacyCopy(txt));
+      }
+    });
+  }
+  function legacyCopy(txt) {
+    try {
+      const ta = document.getElementById("shareIntroText");
+      if (ta) {
+        ta.value = txt;
+        ta.removeAttribute("readonly");
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, txt.length);
+        const ok = document.execCommand("copy");
+        if (ok) return true;
+      }
+      const tmp = document.createElement("textarea");
+      tmp.value = txt;
+      tmp.style.position = "fixed";
+      tmp.style.opacity = "0";
+      document.body.appendChild(tmp);
+      tmp.focus();
+      tmp.select();
+      const ok2 = document.execCommand("copy");
+      document.body.removeChild(tmp);
+      return !!ok2;
+    } catch(e) {
+      return false;
+    }
+  }
+  function getMsg() {
+    if (typeof getShareMessageText === "function") return getShareMessageText();
+    const ta = document.getElementById("shareIntroText");
+    return ta ? ta.value : "تطبيق خُذُوا عَنِّي مَنَاسِكَكُمْ:\nhttps://github.com/hashim4120932-svg/khudhu-anni-app/releases/latest/download/KhudhuAnni.apk";
+  }
+  function notify(msg) {
+    if (typeof showToast === "function") showToast(msg);
+  }
+  function markShared() {
+    if (typeof markAppShared === "function") markAppShared();
+    const note = document.getElementById("sharedDoneNote");
+    if (note) note.classList.remove("hidden");
+  }
+
+  document.addEventListener("click", async (e) => {
+    // Native Share button
+    const btnNative = e.target.closest("#btnDoNativeShare");
+    if (btnNative) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      const txt = getMsg();
+      const apkUrl = (typeof KHUDHU_APK_URL !== "undefined") ? KHUDHU_APK_URL : "https://github.com/hashim4120932-svg/khudhu-anni-app/releases/latest/download/KhudhuAnni.apk";
+      markShared();
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: "خُذُوا عَنِّي مَنَاسِكَكُمْ", text: txt, url: apkUrl });
+          notify("جزاك الله خيراً على المشاركة ✓");
+          return;
+        } catch(err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+      const copied = await safeCopyText(txt);
+      notify(copied ? "تم نسخ رسالة النشر والرابط (يمكنك لصقها في أي تطبيق) ✓" : "اضغط مطولاً على النص لنسخه ومشاركته.");
+      return;
+    }
+
+    // WhatsApp Share button
+    const btnWA = e.target.closest("#btnDoWhatsappShare");
+    if (btnWA) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      markShared();
+      const txt = getMsg();
+      const waUrl = "https://wa.me/?text=" + encodeURIComponent(txt);
+      const win = window.open(waUrl, "_blank", "noopener");
+      if (!win) {
+        const a = document.createElement("a");
+        a.href = waUrl;
+        a.target = "_blank";
+        a.rel = "noopener";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      }
+      notify("جارٍ فتح واتساب للمشاركة...");
+      return;
+    }
+
+    // Copy Share Message button
+    const btnCopy = e.target.closest("#btnDoCopyShare");
+    if (btnCopy) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      const txt = getMsg();
+      markShared();
+      const ok = await safeCopyText(txt);
+      if (ok) {
+        const oldTxt = btnCopy.textContent;
+        btnCopy.textContent = "✓ تم نسخ رسالة النشر والرابط";
+        setTimeout(() => { btnCopy.textContent = oldTxt; }, 2200);
+        notify("تم نسخ رسالة النشر والرابط بنجاح ✓");
+      } else {
+        notify("اضغط مطولاً على الرسالة أعلاه واختر نسخ.");
+      }
+      return;
+    }
+
+    // Close button on share modal
+    const btnClose = e.target.closest("#btnCloseShareCard");
+    if (btnClose) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      const m = document.getElementById("shareCardModal");
+      if (m) { m.classList.add("hidden"); m.classList.remove("open"); m.style.display = "none"; }
+      return;
+    }
+  }, true);
+})();
+
 </script>
+
+<!-- EXIT SHARE PROMPT MODAL (v1.7.3) -->
+<div id="exitSharePromptModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="exitShareTitle">
+  <div class="modal-box" style="max-width:420px; width:100%; text-align:center; background:var(--surface, #ffffff); color:var(--text, #18221e); border-radius:20px; padding:22px 18px; box-shadow:0 16px 48px rgba(0,0,0,0.35); border:2px solid #d9a319;">
+    <div style="font-size:1.5rem; color:#d9a319; margin-bottom:6px;">◈</div>
+    <h3 id="exitShareTitle" style="margin:0 0 8px; color:var(--primary); font-size:1.15rem;">قبل إغلاق البرنامج</h3>
+    <p style="margin:0 0 14px; line-height:1.8; font-size:0.95rem;">
+      شارك التطبيق مع غيرك، فهو <strong>صدقة جارية</strong> لكل من ساهم في نشره وتعلّم به الناس مناسك الحج والعمرة.
+    </p>
+    <div style="display:flex; flex-direction:column; gap:8px;">
+      <button type="button" class="small-btn gold" id="btnExitPromptShare" style="width:100%; padding:11px; font-size:0.95rem;">✦ مشاركة التطبيق</button>
+      <button type="button" class="small-btn" id="btnExitPromptNow" style="width:100%; padding:10px; color:var(--danger);">✕ خروج الآن</button>
+      <button type="button" class="small-btn" id="btnExitPromptCancel" style="width:100%; padding:8px; opacity:0.8;">→ العودة للتطبيق</button>
+    </div>
+  </div>
+</div>
+
+<!-- SHARE CARD MODAL WITH QR & INTRO MESSAGE (v1.7.3) -->
+<div id="shareCardModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="shareCardTitle">
+  <div class="modal-box" style="max-width:440px; width:100%; max-height:92vh; overflow-y:auto; background:var(--surface, #ffffff); color:var(--text, #18221e); border-radius:20px; padding:18px; box-shadow:0 16px 48px rgba(0,0,0,0.35); border:2px solid #0f4c3a;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h3 id="shareCardTitle" style="margin:0; color:var(--primary); font-size:1.08rem;">◈ مشاركة تطبيق خُذُوا عَنِّي مَنَاسِكَكُمْ</h3>
+      <button type="button" class="small-btn" id="btnCloseShareCard">×</button>
+    </div>
+    <div style="background:rgba(15,76,58,0.06); border:1.5px solid var(--primary); border-radius:14px; padding:12px; text-align:center; margin-bottom:10px;">
+      <img src="data:image/png;base64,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" alt="رمز QR لتحميل تطبيق خُذُوا عَنِّي مَنَاسِكَكُمْ" style="width:168px; height:168px; border-radius:10px; background:#fff; padding:6px; border:1px solid var(--border); display:block; margin:0 auto 8px;" />
+      <div style="font-size:0.8rem; font-weight:800; color:var(--primary);">امسح الرمز للتحميل المباشر (APK أوفلاين)</div>
+    </div>
+    <textarea id="shareIntroText" readonly style="width:100%; min-height:132px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:var(--text); font-family:inherit; font-size:0.84rem; line-height:1.7; padding:10px; box-sizing:border-box; direction:rtl;">تطبيق «خُذُوا عَنِّي مَنَاسِكَكُمْ» — موسوعة الحج والعمرة التفاعلية (تعمل دون إنترنت بعد التثبيت).
+مناسك تتعلمها بالدليل، وتفهمها بالمحاكاة، وتؤديها على هدي نبينا محمد ﷺ.
+
+رابط التحميل المباشر (أندرويد APK):
+https://github.com/hashim4120932-svg/khudhu-anni-app/releases/latest/download/KhudhuAnni.apk
+
+إعداد وتطوير: أبو مالك هاشم بلقصير الحضرمي (واتساب: 777759521)
+صدقة جارية لوجه الله تعالى — ساهم في نشره.</textarea>
+    <div style="display:flex; flex-direction:column; gap:7px; margin-top:10px;">
+      <button type="button" class="small-btn gold" id="btnDoNativeShare" style="width:100%; padding:10px;">✦ مشاركة عبر تطبيقات الهاتف</button>
+      <button type="button" class="small-btn" id="btnDoWhatsappShare" style="width:100%; padding:10px; border-color:#148c56; color:#0f4c3a; font-weight:800;">▣ مشاركة عبر واتساب</button>
+      <button type="button" class="small-btn" id="btnDoCopyShare" style="width:100%; padding:9px;">◈ نسخ رسالة النشر والرابط</button>
+      <button type="button" class="small-btn hidden" id="btnExitAfterShare" style="width:100%; padding:9px; color:var(--danger);">✕ إغلاق البرنامج الآن</button>
+    </div>
+    <p id="sharedDoneNote" class="hidden" style="margin:8px 0 0; font-size:0.8rem; text-align:center; color:#148c56; font-weight:800;">✓ جزاك الله خيراً! لن تظهر رسالة طلب المشاركة عند الإغلاق مرة أخرى.</p>
+  </div>
+</div>
+
 </body>
 </html>
