@@ -784,7 +784,7 @@
     }
 
   
-/* === v1.7.0 SIMULATION SUITE === */
+/* === v1.7.1 SIMULATION SUITE === */
 .v170-sim-tabs {
   display: grid !important;
   grid-template-columns: repeat(3, 1fr);
@@ -7049,7 +7049,7 @@ renderTawafSim = function() {
 
 
 /* =====================================================================
- *  v1.7.0 — FULL 10-FEATURE INTERACTIVE SIMULATION SUITE
+ *  v1.7.1 — FULL 10-FEATURE INTERACTIVE SIMULATION SUITE
  *  (Zero human emojis • 100% offline • Strict scholarly accuracy)
  * ===================================================================== */
 
@@ -7721,7 +7721,7 @@ function renderIhramSim() {
   document.getElementById("btnIhramNext")?.addEventListener("click", () => { ihramStep = (ihramStep + 1) % 4; simVibrate(15); renderIhramSim(); });
 }
 
-// --- 8. Inject v1.7.0 Changelog Card inside Changelog Modal ---
+// --- 8. Inject v1.7.1 Changelog Card inside Changelog Modal ---
 document.addEventListener("DOMContentLoaded", () => {
   const clModal = document.querySelector("#changelogModal .modal-body, #changelogModal .card, #changelogModal");
   if (clModal && !document.getElementById("clV170")) {
@@ -7730,7 +7730,7 @@ document.addEventListener("DOMContentLoaded", () => {
     div.className = "what-box";
     div.style.marginBottom = "10px";
     div.innerHTML = `
-      <strong>✦ الجديد في الإصدار v1.7.0 — قفزة المحاكاة التفاعلية:</strong>
+      <strong>✦ الجديد في الإصدار v1.7.1 — قفزة المحاكاة التفاعلية:</strong>
       <ul style="margin:6px 0 0; padding-right:18px; line-height:1.75; font-size:0.88rem;">
         <li>محاكي «رمي الجمرات الثلاث» الجديد مع عدّاد 7 حصيات وسهم اتجاه القبلة للدعاء.</li>
         <li>مختبر «اكتشف الخطأ على الخريطة» (6 مواقف تطبيقية مع نتيجة فورية وتصحيح بالدليل).</li>
